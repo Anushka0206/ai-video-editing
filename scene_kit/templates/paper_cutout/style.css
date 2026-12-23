@@ -1,0 +1,6 @@
+.paper{position:absolute;inset:0;background:var(--paper)}
+.paper .glow{position:absolute;width:1120px;height:1120px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0 26%,transparent 66%)}
+.paper_cutout .type,.paper_cutout .accent{color:var(--ink)}
+.paper_cutout .small{font-weight:500}
+.paper_cutout .line{justify-content:flex-start}
+.paper_cutout .big,.paper_cutout .serif{margin:8px 0 8px .1em}

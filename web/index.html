@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Video Editor</title>
+<style>
+:root{--bg:#0d0e10;--panel:#15171b;--line:#262a31;--text:#f3f4f1;--soft:#9aa0a9;--accent:#e9ff3f;--bad:#ff7a6b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 80% -10%,rgba(233,255,63,.09),transparent),var(--bg);color:var(--text);font:15px/1.5 "Segoe UI",system-ui,sans-serif;min-height:100vh}
+main{max-width:1060px;margin:0 auto;padding:40px 22px 70px}
+h1{font-size:34px;letter-spacing:-.02em;margin:0}
+h1 span{color:var(--accent)}
+.lead{color:var(--soft);margin:6px 0 28px}
+h2{font-size:17px;margin:0 0 14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+#drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:250px;width:100%;border:2px dashed #3a3f48;border-radius:14px;background:transparent;color:inherit;font:inherit;cursor:pointer;text-align:center;padding:24px;transition:.15s}
+#drop:hover,#drop:focus-visible,#drop.over{border-color:var(--accent);background:rgba(233,255,63,.05);outline:none}
+#drop svg{width:46px;height:46px;color:var(--accent);margin-bottom:8px}
+#drop b{font-size:19px}
+#drop small{color:var(--soft)}
+.row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+select,.btn{font:inherit;border-radius:10px;padding:10px 16px;border:1px solid var(--line);background:#1d2025;color:var(--text);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.main{background:var(--accent);color:#141500;border-color:var(--accent);font-weight:700}
+.btn:disabled{opacity:.4;cursor:default}
+.push{margin-left:auto}
+ol{list-style:none;padding:0;margin:0}
+li.step{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--soft)}
+li.step i{width:24px;height:24px;border-radius:50%;border:2px solid #3a3f48;display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+li.step.done{color:var(--text)}
+li.step.done i{background:var(--accent);border-color:var(--accent);color:#141500}
+li.step.done i::after{content:"\2713";font-weight:700}
+li.step.now{color:var(--text);font-weight:600}
+li.step.now i{border-color:var(--accent);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:8px;background:#24272d;border-radius:9px;overflow:hidden;margin:12px 0}
+.bar div{height:100%;width:0;background:var(--accent);transition:width .3s}
+.note{border-radius:12px;padding:12px 16px;margin-bottom:18px;border:1px solid var(--bad);color:var(--bad);white-space:pre-wrap;overflow-wrap:anywhere}
+video{width:100%;height:62vh;min-height:320px;border-radius:12px;background:#000;display:block}
+details{margin-top:14px;color:var(--soft)}
+pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding:12px;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.item{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.item div{min-width:0;flex:1}
+.item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.item small{color:var(--soft)}
+.item .btn{padding:6px 12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>AI Video <span>Editor</span></h1>
+  <p class="lead">Add a talking-head video. The AI director plans the edit, and you download the finished reel.</p>
+  <div class="note" id="health" hidden></div>
+  <div class="grid">
+    <section>
+      <div class="panel" id="pick">
+        <button id="drop" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 5 5m-5-5-5 5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <b id="dropTitle">Drag and drop your video here</b>
+          <small id="dropHint">or click to choose a file from your computer (MP4, MOV, MKV, WEBM)</small>
+        </button>
+        <input type="file" id="file" accept=".mp4,.mov,.m4v,.mkv,.webm,video/*" hidden>
+        <div class="row">
+          <label for="language">Spoken language</label>
+          <select id="language"><option value="">Auto detect</option><option value="en">English</option><option value="hi">Hindi / Hinglish</option></select>
+          <button class="btn main push" id="go" type="button" disabled>Edit video</button>
+        </div>
+        <div id="uploading" hidden><div class="bar"><div id="upbar"></div></div><small id="uptext"></small></div>
+      </div>
+
+      <div class="panel" id="work" hidden>
+        <h2 id="workTitle">Editing</h2>
+        <ol id="steps"></ol>
+        <div class="row"><span id="clock"></span><button class="btn push" id="cancel" type="button">Cancel</button></div>
+        <details><summary>Show details</summary><pre id="log"></pre></details>
+      </div>
+
+      <div class="panel" id="result" hidden>
+        <h2 id="resultTitle">Your video is ready</h2>
+        <video id="player" controls playsinline></video>
+        <div class="row">
+          <a class="btn main" id="download">Download video</a>
+          <button class="btn" id="again" type="button">Edit another video</button>
+          <small id="qc" class="push"></small>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>Finished videos</h2>
+      <div id="list"></div>
+    </aside>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const STEPS = ["Listening to the speech", "Finding the face and shots", "AI director plans the edit", "Laying out the scenes", "Drawing motion graphics", "Putting the video together", "Quality check"];
+let chosen = null, busy = false, timer = 0, watching = false;
+
+STEPS.forEach(s => { const li = document.createElement("li"); li.className = "step"; li.append(document.createElement("i"), s); $("steps").append(li); });
+
+const show = name => ["pick", "work", "result"].forEach(id => $(id).hidden = id !== name);
+const warn = text => { $("health").textContent = text; $("health").hidden = !text; };
+const mb = bytes => (bytes / 1048576).toFixed(1) + " MB";
+const api = async (path, options) => (await fetch(path, options)).json();
+
+function choose(file) {
+  if (!file || busy) return;
+  if (!/\.(mp4|mov|m4v|mkv|webm)$/i.test(file.name)) return warn("That is not a video file. Use MP4, MOV, M4V, MKV or WEBM.");
+  warn("");
+  chosen = file;
+  $("dropTitle").textContent = file.name;
+  $("dropHint").textContent = mb(file.size) + " selected. Click to change.";
+  $("go").disabled = false;
+}
+
+$("drop").onclick = () => $("file").click();
+$("file").onchange = e => choose(e.target.files[0]);
+["dragenter", "dragover"].forEach(n => $("drop").addEventListener(n, e => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach(n => $("drop").addEventListener(n, () => $("drop").classList.remove("over")));
+["dragover", "drop"].forEach(n => window.addEventListener(n, e => e.preventDefault()));  // a file dropped outside the box must not open it
+$("drop").addEventListener("drop", e => choose(e.dataTransfer.files[0]));
+
+$("go").onclick = () => {
+  const x = new XMLHttpRequest();
+  busy = true; $("go").disabled = true; $("uploading").hidden = false; warn("");
+  const failed = message => { busy = false; $("go").disabled = false; $("uploading").hidden = true; warn(message); };
+  x.open("POST", "/api/upload?" + new URLSearchParams({ name: chosen.name, language: $("language").value }));
+  x.setRequestHeader("X-App", "1");
+  x.upload.onprogress = e => { const p = Math.round(100 * e.loaded / e.total); $("upbar").style.width = p + "%"; $("uptext").textContent = "Adding your video: " + p + "%"; };
+  x.onload = () => {
+    let answer = {};
+    try { answer = JSON.parse(x.responseText); } catch { }
+    if (x.status !== 200) return failed(answer.error || "The upload failed.");
+    $("uploading").hidden = true;
+    watch();
+  };
+  x.onerror = () => failed("Cannot reach the app. Is the window running app.py still open?");
+  x.send(chosen);
+};
+
+function draw(s) {
+  [...$("steps").children].forEach((li, i) => li.className = "step" + (i < s.done ? " done" : s.state === "running" && i === Math.max(s.step, s.done + 1) - 1 ? " now" : ""));
+  $("workTitle").textContent = "Editing " + s.name;
+  $("clock").textContent = Math.floor(s.seconds / 60) + " min " + s.seconds % 60 + " s. A short clip usually takes 8 to 15 minutes.";
+  $("log").textContent = s.log.join("\n");
+}
+
+function watch() {
+  clearTimeout(timer);
+  watching = true; busy = true; show("work");
+  const tick = async () => {
+    let s;
+    try { s = await api("/api/status"); } catch { warn("Lost the connection to the app. Is the window running app.py still open?"); timer = setTimeout(tick, 4000); return; }
+    if (s.state === "running") { warn(""); draw(s); timer = setTimeout(tick, 1500); return; }
+    watching = false; busy = false;
+    if (s.state === "done") { open(s.video, s.name, s.qc); list(); return; }
+    reset();
+    if (s.state === "failed") warn("The edit stopped: " + s.error + "\n\n" + s.log.slice(-8).join("\n"));
+  };
+  tick();
+}
+
+function open(id, name, qc) {
+  const url = "/video?id=" + encodeURIComponent(id);
+  $("player").src = url;
+  $("download").href = url + "&download=1";
+  $("resultTitle").textContent = name;
+  $("qc").textContent = qc ? "Quality check: " + qc : "";
+  show("result");
+}
+
+function reset() {
+  chosen = null; busy = false; $("file").value = ""; $("go").disabled = true; $("upbar").style.width = "0";
+  $("dropTitle").textContent = "Drag and drop your video here";
+  $("dropHint").textContent = "or click to choose a file from your computer (MP4, MOV, MKV, WEBM)";
+  $("player").pause(); show("pick");
+}
+
+async function list() {
+  const items = await api("/api/videos");
+  $("list").replaceChildren(...items.map(v => {
+    const row = document.createElement("div"), info = document.createElement("div"), name = document.createElement("b"), detail = document.createElement("small");
+    const view = document.createElement("button"), get = document.createElement("a");
+    row.className = "item";
+    name.textContent = v.name; name.title = v.name;
+    detail.textContent = new Date(v.made * 1000).toLocaleString() + " · " + mb(v.size);
+    info.append(name, detail);
+    view.className = get.className = "btn"; view.textContent = "Play"; get.textContent = "Download";
+    view.onclick = () => { if (watching) return warn("An edit is running. You can download here, or play videos after it ends."); open(v.id, v.name, ""); };
+    get.href = "/video?download=1&id=" + encodeURIComponent(v.id);
+    row.append(info, view, get);
+    return row;
+  }));
+  if (!items.length) $("list").textContent = "Nothing yet. Your edited videos will appear here.";
+}
+
+$("cancel").onclick = () => api("/api/cancel", { method: "POST", headers: { "X-App": "1" } });
+$("again").onclick = reset;
+
+(async () => {
+  const h = await api("/api/health");
+  warn(h.problems.join("\n"));
+  list();
+  if ((await api("/api/status")).state === "running") watch();
+})();
+</script>
+</body>
+</html>

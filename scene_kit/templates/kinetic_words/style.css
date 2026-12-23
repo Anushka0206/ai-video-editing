@@ -1,0 +1,4 @@
+.kin{position:absolute;width:0;height:0;color:var(--accent)}
+.kin .copy{position:absolute;left:0;top:0;opacity:0}
+.kin .disp{font-size:1em;text-shadow:0 8px 34px rgba(0,0,0,.4)}
+.giant .disp{font-size:1em}

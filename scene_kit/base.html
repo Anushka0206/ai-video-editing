@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="hi" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/lottie_light.min.js"></script>
+<style>
+@font-face{font-family:KitSans;font-weight:100 900;font-display:block;src:url("assets/fonts/{{SANS}}") format("truetype")}
+@font-face{font-family:KitSans;font-weight:100 900;font-display:block;src:url("assets/fonts/{{HINDI}}") format("truetype");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+A8E0-A8FF}
+@font-face{font-family:KitSerif;font-style:italic;font-display:block;src:url("assets/fonts/{{HINDI}}") format("truetype");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+A8E0-A8FF}
+@font-face{font-family:KitSerif;font-style:italic;font-display:block;src:url("assets/fonts/{{SERIF}}") format("truetype")}
+@font-face{font-family:KitDisplay;font-weight:100 900;font-display:block;src:url("assets/fonts/{{DISPLAY}}") format("truetype")}
+@font-face{font-family:KitDisplay;font-weight:100 900;font-display:block;src:url("assets/fonts/{{HINDI}}") format("truetype");unicode-range:U+0900-097F,U+200C-200D,U+20B9,U+A8E0-A8FF}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparent}
+#root{position:relative;font-family:KitSans}
+/* front = over the speaker, back = between the room and the cut-out speaker. Each is rendered as its own video. */
+.layer{position:absolute;inset:0}
+#root[data-layer=front] .layer.back,#root[data-layer=back] .layer.front{display:none}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.type{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center}
+.line{position:relative;display:flex;justify-content:center;gap:.24em;white-space:nowrap}
+.line span{display:inline-block}
+.small{font:600 66px/1.2 KitSans;letter-spacing:-.03em}
+.big{font:800 158px/1 KitSans;letter-spacing:-.055em}
+.serif{font:italic 400 184px/.92 KitSerif;letter-spacing:-.035em;padding-bottom:.08em}
+.small+.big,.small+.serif{margin-top:14px}
+.big+.small,.serif+.small{margin-top:20px}
+.accent{color:var(--accent)}
+.pill{font:italic 400 166px/1 KitSerif;letter-spacing:-.03em;margin-top:26px;padding:4px 58px 30px;border-radius:140px;background:var(--accent);color:var(--ink)}
+/* highlighter behind a line */
+.line i.mark{position:absolute;left:-.12em;right:-.12em;top:.1em;bottom:.02em;background:var(--accent);border-radius:.08em;transform-origin:0 50%;z-index:-1}
+/* tall poster letters. The squeeze makes a normal bold font narrow; a real condensed font sets it to 1 in brand.json */
+.disp{display:inline-block;font:900 100px/.86 KitDisplay;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap;transform:scaleX(var(--squeeze))}
+.ground{position:absolute;inset:0;background:var(--paper)}
+.ground::after,.paper::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.055) 1px,transparent 1.5px);background-size:7px 7px}
+.flood{position:absolute;left:390px;top:850px;width:300px;height:300px;border-radius:50%;background:var(--accent);visibility:hidden;z-index:90}
+.cover{position:absolute;background:var(--accent);visibility:hidden;z-index:90}
+.bar{position:absolute;top:0;width:150px;height:1920px;background:var(--accent);z-index:95}
+.hair{position:absolute;background:rgba(255,255,255,.75);z-index:96}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:80}
+{{CSS}}
+/* diagrams composed by the director */
+.dg{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:KitSans;color:#fff}
+.dg,.dg *{white-space:normal}
+.dg .bar{white-space:nowrap!important}
+.dg .segs{display:flex;gap:10px;width:860px}
+.dg .segs b{flex:1;height:54px;border-radius:10px;background:rgba(255,255,255,.28)}
+.dg .rule{width:340px;height:12px;border-radius:9px;background:var(--accent)}
+.dg .panel{border:2px solid rgba(255,255,255,.16);background:rgba(14,15,12,.82);border-radius:30px;box-shadow:0 26px 60px -20px rgba(0,0,0,.7)}
+.dg .h{font-size:42px;font-weight:700;text-shadow:0 3px 14px rgba(0,0,0,.8);text-align:center}
+.dg .big{font-size:230px;font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--accent);text-shadow:0 12px 40px rgba(0,0,0,.55)}
+.dg .bar{width:800px;padding:26px 36px;border-radius:60px;background:#fff;color:#141512;font-size:40px;font-weight:600;white-space:nowrap;overflow:hidden}
+.dg .row{width:720px;height:62px;display:flex;align-items:center;gap:18px;padding:0 26px;border-radius:20px}
+.dg .row i{width:26px;height:26px;border-radius:50%;background:var(--accent)}
+.dg .row b{height:12px;border-radius:9px;background:rgba(255,255,255,.55)}
+.dg .line{display:flex;align-items:center}
+.dg .node{width:176px;height:176px;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:30px;font-weight:800;padding:8px;box-sizing:border-box;line-height:1.1}
+.dg .node.on{background:var(--accent);color:var(--ink)}
+.dg .link{width:54px;height:6px;background:var(--accent);transform-origin:0 50%}
+.dg .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;width:150px;font-size:26px;font-weight:700;text-align:center;text-shadow:0 2px 8px #000}
+.dg .col b{width:82px;border-radius:16px;background:rgba(255,255,255,.75);transform-origin:50% 100%}
+.dg .col.hi b{background:var(--accent)}
+.dg .grid{display:grid;grid-template-columns:repeat(10,38px);gap:20px;padding:30px}
+.dg .grid b{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.3)}
+.dg .msg{width:780px;padding:24px 32px;font-size:38px;font-weight:600;display:flex;gap:22px;align-items:center}
+.dg .msg i{flex:none;width:54px;height:54px;border-radius:50%;background:var(--accent)}
+.dg .tick{flex:none;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--ink);font-size:34px;font-weight:800;font-style:normal;display:flex;align-items:center;justify-content:center}
+.dg .tick.no{background:#ff5a4f;color:#fff}
+.dg .side{width:400px;flex:none;overflow-wrap:anywhere;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-size:44px;font-weight:800;line-height:1.15}
+.dg .side.hi{background:var(--accent);color:var(--ink)}
+/* b-roll: a picture card; the speaker stays on screen around it */
+.broll{position:absolute;border-radius:34px;overflow:hidden;background:#111;border:6px solid var(--accent);box-shadow:0 34px 70px -18px rgba(0,0,0,.7)}
+.broll img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.broll.under .tag{bottom:auto;top:18px}
+.broll.under::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(transparent,rgba(0,0,0,.82) 75%)}
+.broll .soft{filter:blur(26px) brightness(.55);transform:scale(1.2)}
+.broll .tag{position:absolute;left:22px;bottom:22px;padding:10px 26px;border-radius:14px;background:var(--accent);color:var(--ink);font-family:KitSans;font-size:40px;font-weight:800;white-space:nowrap}
+.broll .by{position:absolute;right:14px;top:10px;font-family:KitSans;font-size:17px;color:#fff;text-shadow:0 1px 4px #000}
+</style>
+</head>
+<body>
+<div id="root" data-layer="{{LAYER}}" data-composition-id="main" data-start="0" data-duration="{{DURATION}}" data-fps="{{FPS}}" data-width="1080" data-height="1920"></div>
+<script>
+(function () {
+  const P = {{DATA}}, B = P.brand, T = {}, root = document.getElementById("root"), tl = gsap.timeline({ paused: true });
+  ["accent", "ink", "paper"].forEach(k => root.style.setProperty("--" + k, B[k]));
+  root.style.setProperty("--squeeze", B.squeeze || 1);
+  function el(cls, parent, text, tag) {
+    const e = document.createElement(tag || "div");
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    parent.appendChild(e);
+    return e;
+  }
+  const BACK = el("layer back", root), MID = el("layer mid", root), FRONT = el("layer front", root), NS = "http://www.w3.org/2000/svg";
+  // A box under the cut-out speaker for this scene. null when the video has no cutout: the template then draws beside the head.
+  function behind(s) {
+    if (!s.matte) return null;
+    const b = el("scene " + s.type, BACK);
+    tl.set(b, { visibility: "visible" }, s.start);
+    if (s.end < P.duration - .01) tl.set(b, { visibility: "hidden" }, s.end);
+    return b;
+  }
+  function svg(parent, box, html) {
+    const e = document.createElementNS(NS, "svg");
+    e.setAttribute("viewBox", box); e.setAttribute("fill", "none"); e.setAttribute("stroke", "currentColor");
+    e.setAttribute("stroke-width", "2"); e.setAttribute("stroke-linecap", "round"); e.setAttribute("stroke-linejoin", "round");
+    e.innerHTML = html;
+    parent.appendChild(e);
+    return e;
+  }
+  // Like fromTo, but the element keeps its CSS look until t (fromTo would show the "from" look from the first frame).
+  function at(e, from, to, t) { tl.set(e, from, t); tl.to(e, to, t + .001); }
+  // A gentle float that is over before `end`, so it never makes the timeline longer than the video.
+  function bob(e, t, end, dur, vars) {
+    const n = Math.floor((end - t) / dur) - 1;
+    if (n >= 0) tl.to(e, { ...vars, duration: dur, ease: "sine.inOut", yoyo: true, repeat: n }, t);
+  }
+  // How a hero word arrives. The scene plan names one per scene, so neighbouring scenes move differently.
+  const HERO = {
+    blur: (e, t) => tl.fromTo(e, { opacity: 0, scale: 1.18, filter: "blur(22px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .26, ease: "power4.out" }, t),
+    rise: (e, t) => tl.fromTo(e, { opacity: 0, yPercent: 62, rotation: 5 }, { opacity: 1, yPercent: 0, rotation: 0, duration: .36, ease: "expo.out" }, t),
+    slam(e, t) {
+      tl.fromTo(e, { opacity: 0, scale: 2.1, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: .15, ease: "power3.in" }, t);
+      tl.fromTo(e, { y: 0 }, { y: 8, duration: .045, ease: "sine.inOut", yoyo: true, repeat: 3 }, t + .15);
+    },
+    letters(e, t) {
+      if (/[^\x20-\x7e]/.test(e.textContent)) return HERO.rise(e, t);  // never split Devanagari: the matras would come apart
+      const chars = [...e.textContent];
+      e.textContent = "";
+      chars.forEach((c, i) => tl.fromTo(el("", e, c, "span"), { opacity: 0, yPercent: 45, scale: .6 }, { opacity: 1, yPercent: 0, scale: 1, duration: .3, ease: "back.out(2.2)" }, t + i * .022));
+    }
+  };
+  // One block of spoken words. Small words are ghosted and light up; hero words arrive on their own time.
+  // o: anim (a HERO name), left + width (a left-aligned column instead of the centred frame), mark (highlighter behind hero lines)
+  function type(parent, g, band, o) {
+    o = o || {};
+    const box = el("type", parent), hero = HERO[o.anim] || HERO.blur;
+    box.style.top = band[0] + "px"; box.style.height = band[1] - band[0] + "px";
+    if (o.width) box.style.cssText += `left:${o.left}px;width:${o.width}px;align-items:flex-start;text-align:left`;
+    tl.set(box, { opacity: 1 }, g.in);
+    g.lines.forEach(l => {
+      const line = el("line " + l.style + (l.accent ? " accent" : ""), box), pill = l.style === "pill";
+      line.style.fontSize = l.px + "px";
+      if (o.mark && l.style !== "small") tl.fromTo(el("mark", line, undefined, "i"), { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "power3.out" }, Math.max(g.in, l.words[0].start - .1));
+      if (pill) tl.fromTo(line, { scale: .5, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: .38, ease: "back.out(1.5)" }, l.words[0].start - .06);
+      l.words.forEach(w => {
+        const e = el("", line, w.text, "span");
+        if (l.style === "small") tl.fromTo(e, { opacity: .42 }, { opacity: 1, duration: .1, ease: "none" }, w.start);
+        else if (!pill) hero(e, Math.max(g.in, w.start - .05));
+      });
+    });
+    if (!g.hold) tl.to(box, { opacity: 0, filter: "blur(12px)", duration: .14, ease: "power2.in" }, g.out - .14);
+    return box;
+  }
+  // An icon that draws itself, or a number that rolls, exactly on its word.
+  function visual(box, s) {
+    const v = s.visual, w = el("visual " + v.place + (v.lottie ? " emoji" : ""), box), dur = v.out - v.at;
+    w.style.cssText = `left:${v.x - v.size / 2}px;top:${v.y - v.size / 2}px;width:${v.size}px;height:${v.size}px`;
+    const disc = el("disc", w), on = v.place === "large" ? s.start + .04 : v.at;
+    tl.fromTo(disc, { scale: 0, rotation: -14 }, { scale: 1, rotation: v.place === "badge" ? -5 : 0, duration: .42, ease: "back.out(1.6)" }, on);
+    if (v.digits) {
+      const n = el("number", w);
+      n.style.fontSize = v.px + "px"; n.style.marginTop = -v.px / 2 + "px";
+      tl.fromTo(n, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .22, ease: "power3.out" }, v.at);
+      [...v.digits].forEach((c, i) => {
+        if (c < "0" || c > "9") return el("", n, c, "span");
+        const strip = el("", el("slot", n)), count = 11 + +c;
+        for (let k = 0; k < count; k++) el("", strip, String(k % 10), "span");
+        tl.fromTo(strip, { yPercent: 0 }, { yPercent: -100 * (count - 1) / count, duration: Math.min(.75, dur * .6) + i * .08, ease: "power3.out" }, v.at);
+      });
+    } else if (v.lottie) {
+      // an animated emoji, moved frame by frame by the timeline so every render is identical
+      const art = el("art", w), data = v.lottie, frames = Math.max(1, data.op - data.ip), at = { t: 0 };
+      const anim = window.lottie.loadAnimation({ container: art, renderer: "svg", loop: false, autoplay: false, animationData: data });
+      tl.fromTo(art, { scale: .3, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: "back.out(2)" }, v.at);
+      tl.fromTo(at, { t: 0 }, { t: dur, duration: dur, ease: "none", onUpdate: () => anim.goToAndStop(Math.floor(at.t * data.fr) % frames, true) }, v.at);
+      anim.goToAndStop(0, true);
+    } else {
+      const art = el("art", w), pic = svg(art, "0 0 24 24", "");
+      pic.setAttribute("stroke-width", v.place === "large" ? "1.5" : "2");
+      v.paths.forEach((d, i) => {
+        const p = document.createElementNS(NS, "path"), t = v.at + .06 + i * .05;
+        p.setAttribute("d", d); p.setAttribute("pathLength", "1"); p.setAttribute("stroke-dasharray", "1 1");
+        pic.appendChild(p);
+        tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: .02 }, t);
+        tl.fromTo(p, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .36, ease: "power2.out" }, t);
+      });
+      const t = v.at + .4, rest = Math.max(.3, dur - .4), beats = n => Math.max(1, 2 * Math.floor(rest / n / 2) + 1);
+      ({
+        spin: () => tl.fromTo(art, { rotation: 0 }, { rotation: 70 * rest, duration: rest, ease: "sine.inOut" }, t),
+        swing: () => tl.fromTo(art, { rotation: -9 }, { rotation: 9, duration: .42, ease: "sine.inOut", yoyo: true, repeat: beats(.42) }, v.at),
+        shake: () => tl.fromTo(art, { x: 0, rotation: 0 }, { x: v.size * .035, rotation: 5, duration: .07, ease: "sine.inOut", yoyo: true, repeat: 7 }, t),
+        pulse: () => tl.fromTo(art, { scale: 1 }, { scale: 1.16, duration: .3, ease: "sine.inOut", yoyo: true, repeat: beats(.3) }, t),
+        rise: () => tl.fromTo(art, { y: v.size * .14 }, { y: -v.size * .04, duration: Math.min(1.2, dur), ease: "power3.out" }, v.at),
+        slide: () => tl.fromTo(art, { x: -v.size * .22 }, { x: v.size * .05, duration: Math.min(1.4, dur), ease: "power2.out" }, v.at),
+        flip: () => tl.fromTo(art, { rotationY: 0 }, { rotationY: 360, duration: .8, ease: "power2.inOut" }, t),
+        pop: () => tl.fromTo(art, { scale: .55 }, { scale: 1, duration: .5, ease: "back.out(2.6)" }, v.at)
+      })[v.motion]();
+    }
+    if (!s.fullscreen && !s.exit) tl.to(w, { opacity: 0, scale: .8, duration: .14, ease: "power2.in" }, v.out - .14);
+  }
+  // The first frame: accent bars at both edges and hairlines, which open like a shutter.
+  function intro() {
+    [0, 1].forEach(k => {
+      const b = el("bar", FRONT);
+      b.style[k ? "right" : "left"] = 0;
+      tl.fromTo(b, { scaleX: 1, transformOrigin: k ? "100% 50%" : "0% 50%" }, { scaleX: 0, duration: .3, ease: "power3.inOut" }, .05);
+    });
+    [["left:150px;top:0;width:2px;height:1920px", "scaleY"], ["left:928px;top:0;width:2px;height:1920px", "scaleY"], ["left:0;top:330px;width:1080px;height:2px", "scaleX"], ["left:0;top:1310px;width:1080px;height:2px", "scaleX"]].forEach(([css, axis], i) => {
+      const h = el("hair", FRONT);
+      h.style.cssText = css;
+      tl.fromTo(h, { [axis]: 1, opacity: 1 }, { [axis]: 0, opacity: 0, duration: .24, ease: "power2.in" }, .1 + i * .02);
+    });
+  }
+{{JS}}
+  // cover: the accent colour takes the whole frame and becomes the next scene's ground
+  function cover(css, from, to, s, dur) {
+    const d = el("cover", FRONT);
+    d.style.cssText = css;
+    tl.set(d, { visibility: "visible" }, s.end - dur);
+    tl.fromTo(d, from, { ...to, duration: dur, ease: "power3.in" }, s.end - dur);
+    tl.set(d, { visibility: "hidden" }, s.end + .02);
+  }
+  const EXIT = {
+    // an accent disc grows out of the speaker
+    circle(box, s) {
+      const d = el("flood", FRONT);
+      tl.set(d, { visibility: "visible" }, s.end - .34);
+      tl.fromTo(d, { scale: 0 }, { scale: 8.2, duration: .34, ease: "power3.in" }, s.end - .34);
+      tl.set(d, { visibility: "hidden" }, s.end + .02);
+    },
+    // a slanted accent sheet sweeps up from below
+    wipe(box, s) { cover("left:-400px;top:0;width:1880px;height:2500px", { y: 2150, rotation: -9 }, { y: -290, rotation: -9 }, s, .34); },
+    // two accent doors close from the edges
+    bars(box, s) {
+      [0, 1].forEach(k => cover(`left:${k * 540}px;top:0;width:541px;height:1920px`, { scaleX: 0, transformOrigin: k ? "100% 50%" : "0% 50%" }, { scaleX: 1 }, s, .3));
+    },
+    // the camera flies through the pill
+    zoom_through(box, s) {
+      const last = [...box.querySelectorAll(".type")].pop(), pill = last.querySelector(".pill");
+      const r = pill.offsetTop + pill.offsetHeight / 2;
+      tl.set(last, { transformOrigin: `540px ${r}px` }, 0);
+      tl.fromTo(last, { scale: 1 }, { scale: 11, duration: .36, ease: "power3.in" }, s.end - .36);
+      tl.to(pill.children, { opacity: 0, duration: .14, ease: "none" }, s.end - .16);
+    },
+    // the white scene melts into the speaker
+    dissolve(box, s) { tl.fromTo(box, { opacity: 1 }, { opacity: 0, duration: .3, ease: "power1.in" }, s.end - .26); },
+    // reveal: the full-screen scene leaves and the speaker is behind it
+    slide_up(box, s) { tl.fromTo(box, { y: 0 }, { y: -1960, duration: .3, ease: "power3.in" }, s.end - .26); },
+    // a hole opens at the speaker's face
+    iris(box, s) {
+      const [x, y] = s.eye || [540, 620];
+      box.style.webkitMaskImage = `radial-gradient(circle at ${x}px ${y}px,transparent calc(var(--r)*1px),#000 calc(var(--r)*1px + 3px))`;
+      tl.fromTo(box, { "--r": -4 }, { "--r": 1750, duration: .32, ease: "power3.in" }, s.end - .28);
+    },
+    // the scene closes to a line, like a camera shutter
+    shutter(box, s) { tl.fromTo(box, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(50% 0% 50% 0%)", duration: .3, ease: "power3.in" }, s.end - .26); }
+  };
+  // one diagram for one line: parts arrive one after another across the first part of the scene
+  function graphic(box, s) {
+    const g = s.graphic, root = el("dg", box), span = Math.max(.6, (g.out - g.at) * .6), items = g.items || [];
+    root.style.cssText = `left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px`;
+    const when = (i, n) => g.at + i * span / Math.max(1, n);
+    const pop = (e, t, from) => tl.fromTo(e, { opacity: 0, scale: .6, y: 40, ...from }, { opacity: 1, scale: 1, y: 0, x: 0, duration: .36, ease: "back.out(1.7)" }, t);
+    if (g.title && !["search", "stat"].includes(g.kind)) pop(el("h", root, g.title), g.at);
+    if (g.kind === "search") {
+      const bar = el("bar", root, ""), n = g.title.length, p = { k: 0 };
+      pop(bar, g.at);
+      tl.fromTo(p, { k: 0 }, { k: n, duration: Math.min(1.3, span), ease: "none", onUpdate: () => bar.textContent = "\u2315  " + g.title.slice(0, Math.round(p.k)) + "|" }, g.at + .1);
+      items.slice(0, 3).forEach((t, i) => { const r = el("row panel", root); el("", r, "", "i"); el("", r, t, "span").style.fontSize = "30px"; pop(r, g.at + Math.min(1.3, span) + i * .16); });
+    } else if (g.kind === "flow") {
+      const line = el("line", root);
+      items.forEach((t, i) => {
+        if (i) { const k = el("link", line); tl.fromTo(k, { scaleX: 0 }, { scaleX: 1, duration: .24 }, when(i, items.length) - .2); }
+        const n = el("node panel", line, t);
+        pop(n, when(i, items.length));
+        tl.call(() => {}, [], when(i, items.length));
+        tl.to(n, { backgroundColor: getComputedStyle(document.getElementById("root")).getPropertyValue("--accent").trim(), color: "#14150f", duration: .2 }, when(i, items.length) + .2);
+      });
+    } else if (g.kind === "bars") {
+      const line = el("line", root); line.style.alignItems = "flex-end"; line.style.gap = "34px";
+      const top = Math.max(120, g.h - 170);
+      items.forEach((t, i) => {
+        const c = el("col" + (i === g.highlight ? " hi" : ""), line), v = Math.max(8, Math.min(100, (g.values || [])[i] ?? (i === g.highlight ? 95 : 45)));
+        const b = el("", c, "", "b"); b.style.height = (top * v / 100) + "px"; el("", c, t, "span");
+        tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: .5, ease: "expo.out" }, when(i, items.length));
+      });
+    } else if (g.kind === "dots") {
+      const grid = el("grid panel", root), share = Math.max(1, Math.min(50, Math.round(parseFloat(g.value) / 2)));
+      pop(grid, g.at);
+      for (let i = 0; i < 50; i++) { const d = el("", grid, "", "b"); if (i < share) tl.to(d, { backgroundColor: getComputedStyle(document.getElementById("root")).getPropertyValue("--accent").trim(), duration: .1 }, g.at + .35 + i * Math.min(.05, span / share)); }
+      pop(el("h", root, g.value), g.at + .5);
+    } else if (g.kind === "progress") {
+      const total = Math.max(2, Math.min(30, parseInt(g.value) || 2)), count = el("big", root, "1"), segs = el("segs", root), p = { k: 1 };
+      pop(count, g.at, { scale: 1.6 });
+      tl.fromTo(p, { k: 1 }, { k: total, duration: span, ease: "power1.inOut", onUpdate: () => count.textContent = Math.round(p.k) }, g.at + .15);
+      for (let i = 0; i < total; i++) tl.to(el("", segs, "", "b"), { backgroundColor: getComputedStyle(document.getElementById("root")).getPropertyValue("--accent").trim(), duration: .08 }, g.at + .15 + i * span / total);
+    } else if (g.kind === "stat") {
+      const big = el("big", root, g.value), m = g.value.match(/^(\D*)(\d+)(\D*)$/);
+      big.style.fontSize = Math.min(230, 1400 / Math.max(4, g.value.length)) + "px";
+      pop(big, g.at, { scale: 1.6 });
+      if (m && +m[2] > 3) { const p = { k: 0 }; tl.fromTo(p, { k: 0 }, { k: +m[2], duration: .6, ease: "power2.out", onUpdate: () => big.textContent = m[1] + Math.round(p.k) + m[3] }, g.at); }
+      tl.fromTo(el("rule", root), { scaleX: 0 }, { scaleX: 1, duration: .45, ease: "expo.out" }, g.at + .3);
+      if (g.title) pop(el("h", root, g.title), g.at + .25);
+    } else if (g.kind === "cards" || g.kind === "checklist") {
+      items.forEach((t, i) => {
+        const r = el("msg panel", root);
+        if (g.kind === "cards") el("", r, "", "i"); else el("tick" + (g.bad ? " no" : ""), r, g.bad ? "\u2715" : "\u2713", "i");
+        el("", r, t, "span");
+        pop(r, when(i, items.length), { x: i % 2 ? 260 : -260, y: 0 });
+      });
+    } else if (g.kind === "versus") {
+      const line = el("line", root); line.style.gap = "40px";
+      items.slice(0, 2).forEach((t, i) => pop(el("side panel" + (i ? " hi" : ""), line, t), when(i, 2), { x: i ? 200 : -200, y: 0 }));
+    }
+    tl.fromTo(root, { y: 14 }, { y: -14, duration: Math.max(.3, g.out - g.at - .2), ease: "sine.inOut" }, g.at);
+    const need = [...root.children].reduce((sum, c) => sum + c.offsetHeight + 22, -22);
+    if (need > g.h) [...root.children].forEach(c => c.style.zoom = g.h / need); // a tall diagram shrinks to its space
+    tl.to(root, { opacity: 0, y: -50, duration: .16, ease: "power2.in" }, g.out - .18);
+  }
+  // the card swings up, the picture drifts, the name slides in, then the card drops away
+  function broll(box, s) {
+    const b = s.broll, card = el("broll" + (b.under ? " under" : ""), box);
+    box.insertBefore(card, box.firstChild); // the words stay in front of the picture
+    card.style.cssText = `left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px`;
+    const img = el("", card, "", "img");
+    img.src = b.src;
+    const tag = el("tag", card, b.label);
+    if (b.credit) el("by", card, b.credit);
+    tl.set(card, { visibility: "hidden" }, 0);
+    tl.set(card, { visibility: "visible" }, b.at);
+    if (b.whole) { const im = card.querySelector("img"); if (im) { const soft = im.cloneNode(); soft.className = "soft"; card.insertBefore(soft, im); im.style.objectFit = "contain"; } }
+    const n = P.scenes.filter(x => x.broll && x.start < s.start).length % 3;
+    const from = [{ y: 260, scale: .6, rotation: -9 }, { x: -900, rotation: -14 }, { scale: 1.7, rotation: 7 }][n];
+    if (n === 2) { card.style.borderColor = "#fff"; card.style.borderRadius = "10px"; card.style.borderWidth = "14px"; }
+    tl.fromTo(card, { ...from, opacity: 0 }, { x: 0, y: 0, scale: 1, rotation: [-1.5, 1.5, -3][n], opacity: 1, duration: .5, ease: "back.out(1.4)" }, b.at);
+    tl.fromTo(img, { scale: 1.22 }, { scale: 1.02, duration: Math.max(.3, b.out - b.at), ease: "none" }, b.at);
+    tl.fromTo(tag, { x: -90, opacity: 0 }, { x: 0, opacity: 1, duration: .32, ease: "expo.out" }, b.at + .22);
+    tl.to(card, { y: 120, scale: .86, rotation: 4, opacity: 0, duration: .18, ease: "power2.in" }, b.out - .2);
+    tl.set(card, { visibility: "hidden" }, b.out);
+  }
+  if (P.intro) intro();
+  P.scenes.forEach((s, i) => {
+    const reveal = ["slide_up", "iris", "shutter"].includes(s.exit), box = el("scene " + s.type, FRONT), tail = reveal ? .05 : 0;
+    box.style.zIndex = reveal ? 50 : 10 + i;
+    tl.set(box, { visibility: "visible" }, s.start);
+    if (s.type !== "outro") T[s.type](box, s);
+    if (s.visual) visual(box, s);
+    if (s.broll) broll(box, s);
+    if (s.graphic) graphic(box, s);
+    if (s.exit) EXIT[s.exit](box, s);
+    if (s.swap === "flash") {  // a warm light leak across the cut
+      const f = el("cover", FRONT);
+      f.style.cssText = "left:0;top:0;width:1080px;height:1920px;z-index:95;background:radial-gradient(circle at 30% 30%,#fff 0,#fff3d6 45%,rgba(255,214,150,.75) 100%)";
+      tl.set(f, { visibility: "visible" }, s.end - .12);
+      tl.fromTo(f, { opacity: 0 }, { opacity: .92, duration: .12, ease: "power2.in" }, s.end - .12);
+      tl.to(f, { opacity: 0, duration: .2, ease: "power2.out" }, s.end);
+      tl.set(f, { visibility: "hidden" }, s.end + .22);
+    }
+    if (s.end < P.duration - .01) tl.set(box, { visibility: "hidden" }, s.end + tail);
+  });
+  window.lottie = undefined; // GSAP drives Lottie here, so hide it from HyperFrames' own Lottie adapter
+  tl.set({}, {}, P.duration);
+  window.__timelines = window.__timelines || {};
+  window.__timelines.main = tl;
+  tl.seek(0);
+{{PREVIEW}}
+})();
+</script>
+</body>
+</html>

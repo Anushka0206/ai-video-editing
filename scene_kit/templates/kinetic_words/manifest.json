@@ -1,0 +1,13 @@
+{
+  "name": "kinetic_words",
+  "use_for": "Tall poster words jump in around the speaker one after another, each at a new place, and replace each other. Use when the speaker fires off short parallel words: question words (why, how, what, which / kyun, kaise, kya), a rapid list, or two or three words that are stressed one by one. Every emphasis becomes one poster word: give 2 to 4 emphasis spans of one word each. The whole sentence also stays small under the face.",
+  "fullscreen": false,
+  "seconds": [1.1, 5],
+  "band": [985, 1425],
+  "styles": ["big", "serif"],
+  "hero": "all",
+  "most": 4,
+  "echo": true,
+  "under_face": true,
+  "visual": false
+}

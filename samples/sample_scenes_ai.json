@@ -1,0 +1,210 @@
+{
+ "source": "ai",
+ "scenes": [
+  {
+   "template": "speaker_title",
+   "first": 0,
+   "last": 14,
+   "emphasis": [
+    {
+     "first": 4,
+     "last": 4,
+     "style": "big"
+    },
+    {
+     "first": 8,
+     "last": 10,
+     "style": "serif"
+    }
+   ],
+   "quote": null,
+   "reason": "hook: the guy who doesn't feel comfortable where he is"
+  },
+  {
+   "template": "fullscreen_text",
+   "first": 15,
+   "last": 25,
+   "emphasis": [
+    {
+     "first": 17,
+     "last": 18,
+     "style": "big"
+    },
+    {
+     "first": 24,
+     "last": 25,
+     "style": "pill"
+    }
+   ],
+   "quote": null,
+   "reason": "strongest instruction: the only place to go is action immediately"
+  },
+  {
+   "template": "phone_comments",
+   "first": 26,
+   "last": 43,
+   "emphasis": [
+    {
+     "first": 28,
+     "last": 28,
+     "style": "big"
+    }
+   ],
+   "quote": {
+    "first": 35,
+    "last": 43
+   },
+   "reason": "quotes the comments he gets all the time"
+  },
+  {
+   "template": "blur_text",
+   "first": 44,
+   "last": 58,
+   "emphasis": [
+    {
+     "first": 46,
+     "last": 47,
+     "style": "big"
+    },
+    {
+     "first": 52,
+     "last": 53,
+     "style": "serif"
+    }
+   ],
+   "quote": null,
+   "reason": "the question the talk turns on: what's the first step"
+  },
+  {
+   "template": "speaker_title",
+   "first": 59,
+   "last": 70,
+   "emphasis": [
+    {
+     "first": 66,
+     "last": 66,
+     "style": "big"
+    },
+    {
+     "first": 70,
+     "last": 70,
+     "style": "serif"
+    }
+   ],
+   "quote": null,
+   "reason": "personal line about looking in the mirror"
+  },
+  {
+   "template": "giant_word",
+   "first": 71,
+   "last": 84,
+   "emphasis": [
+    {
+     "first": 75,
+     "last": 75,
+     "style": "big"
+    },
+    {
+     "first": 84,
+     "last": 84,
+     "style": "serif"
+    }
+   ],
+   "quote": null,
+   "reason": "the word everything turns on: uncomfortable"
+  },
+  {
+   "template": "speaker_title",
+   "first": 85,
+   "last": 100,
+   "emphasis": [
+    {
+     "first": 91,
+     "last": 92,
+     "style": "big"
+    },
+    {
+     "first": 96,
+     "last": 96,
+     "style": "serif"
+    }
+   ],
+   "quote": null,
+   "reason": "joke about stealing a shot of Michael"
+  },
+  {
+   "template": "paper_cutout",
+   "first": 101,
+   "last": 112,
+   "emphasis": [
+    {
+     "first": 102,
+     "last": 104,
+     "style": "big"
+    },
+    {
+     "first": 108,
+     "last": 108,
+     "style": "serif"
+    }
+   ],
+   "quote": null,
+   "reason": "calm final statement of the quote"
+  }
+ ],
+ "zooms": [
+  {
+   "word": 4,
+   "move": "punch",
+   "reason": "stress on the guy he describes"
+  },
+  {
+   "word": 63,
+   "move": "push",
+   "reason": "tension builds as he sets up the mirror line"
+  },
+  {
+   "word": 70,
+   "move": "close_up",
+   "reason": "emotional word uncomfortable"
+  },
+  {
+   "word": 91,
+   "move": "punch",
+   "reason": "stress on the Hormozi name"
+  },
+  {
+   "word": 96,
+   "move": "punch",
+   "reason": "joke lands on steal"
+  }
+ ],
+ "visuals": [
+  {
+   "word": 24,
+   "icon": "emoji:1f680",
+   "concept": "rocket",
+   "score": 1.3,
+   "reason": "taking action immediately"
+  },
+  {
+   "word": 66,
+   "icon": "emoji:1faa9",
+   "concept": "mirror",
+   "score": 0.82,
+   "reason": "looking in the mirror"
+  },
+  {
+   "word": 108,
+   "icon": "emoji:1f9be",
+   "concept": "flexed arm",
+   "score": 0.62,
+   "reason": "pain being stronger"
+  }
+ ],
+ "theme": "acid",
+ "warnings": [
+  "AI: scene 5 (words 59-70): emphasis 63-66 is outside the scene or longer than 3 words",
+  "visual tabler:phone on word 28 skipped"
+ ]
+}

@@ -1,0 +1,10 @@
+.phone_steps .wire{position:absolute;left:320px;top:250px;width:440px;height:780px;border:5px solid var(--ink);border-radius:64px;background:#fff;overflow:hidden;color:var(--ink);box-shadow:0 60px 90px -50px rgba(0,0,0,.4)}
+.phone_steps .ear{position:absolute;left:50%;top:26px;width:110px;height:12px;margin-left:-55px;border-radius:8px;background:var(--ink)}
+.phone_steps .step{position:absolute;left:36px;width:360px;height:96px;display:flex;align-items:center;gap:20px}
+.phone_steps .step svg{flex:none;width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.phone_steps .step b{height:22px;border-radius:11px;background:var(--ink)}
+.phone_steps .step u{display:flex;justify-content:flex-end;align-items:center;width:100%;height:78px;padding-right:18px;border-radius:40px;background:var(--ink);color:var(--accent)}
+.phone_steps .step em{width:100%;height:96px;border-radius:22px;background:#dcd9d0}
+.phone_steps .tap{position:absolute;left:28px;width:70px;height:70px;border-radius:50%;background:var(--accent);opacity:0}
+.phone_steps .rest{position:absolute;left:60px;right:60px;height:10px;border-radius:5px;background:#dcd9d0}
+.phone_steps .type,.phone_steps .accent,.stack_cards .type,.stack_cards .accent{color:var(--ink)}

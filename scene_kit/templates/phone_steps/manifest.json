@@ -1,0 +1,9 @@
+{
+  "name": "phone_steps",
+  "use_for": "A clean paper scene replaces the speaker: an outlined phone screen fills up part by part, one part on each emphasised word, with the words below it. Use when the speaker explains what somebody sees or does on a phone, website, page, app, profile or search result. Give 2 to 4 emphasis spans: each one adds a part to the screen.",
+  "fullscreen": true,
+  "seconds": [1.8, 6.5],
+  "band": [1150, 1560],
+  "styles": ["big", "serif"],
+  "visual": false
+}

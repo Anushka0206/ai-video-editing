@@ -1,0 +1,21 @@
+{
+  "name": "text_roll",
+  "use_for": "A dark full-screen type scene: a reel of words that rolls up and highlights each one as it is spoken. Use for a list of 2 to 4 short things said one after another (habits, steps, excuses). Every emphasis is one item: give 2 to 4 emphasis spans of 1 or 2 words.",
+  "fullscreen": true,
+  "seconds": [
+    1.4,
+    5
+  ],
+  "band": [
+    1190,
+    1440
+  ],
+  "styles": [
+    "big",
+    "serif"
+  ],
+  "hero": "all",
+  "echo": true,
+  "visual": false,
+  "textfx": true
+}

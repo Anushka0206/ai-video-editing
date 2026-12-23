@@ -1,0 +1,140 @@
+import json
+# one entry per reference video studied: what kind of talk it is, and every important edit as [what was said, what the editor did, why]
+V = []
+def v(n, kind, *moments): V.append(dict(video=n, content=kind, moments=[dict(said=a, edit=b, why=c) for a, b, c in moments]))
+v(1, "storytelling lesson with film examples",
+  ("do you guys watch this director's films", "b-roll of the director as a cut-out sticker, then each film still with its title", "names mean little until the viewer sees them; recognition keeps them"),
+  ("a simple formula", "one giant condensed word behind the speaker", "the promise of the video is the one thing to remember"),
+  ("character, problem, conflict, solution", "each word pops beside the speaker as it is said, one at a time", "a formula is learned step by step"),
+  ("the character has a problem, then a conflict", "film scene as b-roll with the matching formula word over it", "shows the abstract idea happening in a story everyone knows"))
+v(2, "three checks to fix reach",
+  ("is your reach falling", "a falling line graphic beside the head", "shows the pain before any advice"),
+  ("first, second, third", "giant 01 02 03 behind the head, new background angle for each point", "the viewer always knows where they are in the list"),
+  ("saves", "bookmark icon pops as the word is said", "the icon is the exact app action being asked for"),
+  ("send it to someone", "the verb large beside the speaker", "the action is the lesson"),
+  ("how long are people watching", "blur then a retention style graphic", "a question gets a pause, the metric gets a picture"))
+v(3, "posting less but better",
+  ("scheduled content", "full screen calendar with the hook word over it", "opens on the object everyone recognises"),
+  ("less is probably faster", "large words around the speaker, key word in another colour", "the contrarian claim is the hook"),
+  ("training your audience to scroll past you", "the speaker shrinks into a phone feed", "the viewer sees themselves scrolling"),
+  ("a clear goal, a clear hook, a reason", "three numbered white cards build above the head", "three parts become three objects"),
+  ("one post beats five posts", "huge number with a small label", "a comparison is read fastest as numbers"),
+  ("plain talk between points", "only small yellow captions, camera angle change", "quiet moments make the graphics hit"))
+v(4, "followers are not the problem",
+  ("500 followers ... 5000 followers", "huge number behind the head with 'Followers'", "the scale of the number is the argument"),
+  ("10 times", "giant 10x", "multiplication is the punchline"),
+  ("three things", "giant 3, then 1st 2nd 3rd behind the head", "lists are numbered on screen"),
+  ("the wrong kind", "picture turns black and white, 'Wrong' large", "a mistake drains the colour"),
+  ("lacks authority, lack of trust", "two-weight word block: small italic lead, big yellow key word", "the key word carries the line"))
+v(5, "four signals that content works",
+  ("none of them are working", "halftone black and white, scattered words", "failure looks printed and dead"),
+  ("here are four signals", "four yellow sticky notes numbered around the speaker on white", "previews the structure so the viewer stays"),
+  ("share rate 2%", "giant 02% behind the head", "the benchmark is the takeaway"),
+  ("audiences it hasn't reached", "bubbles labelled Audiences grow outward", "reach is shown as spreading"),
+  ("not from ads, not from stories, but one post", "the words drift past large and are crossed over by the real answer", "negation is shown, then replaced"))
+v(6, "how to make a content calendar",
+  ("sixty minutes", "black bars letterbox and a big '60 min'", "the time promise is the hook"),
+  ("map last month's top three posts", "a curve draws itself with three thumbnails on its peaks", "'top performing' is a peak on a chart"),
+  ("four weeks", "'04 weeks' beside the head then calendar blocks", "the plan becomes a grid"),
+  ("assign a pillar", "three tall pillars rise behind the speaker with the word", "a metaphor is drawn literally"),
+  ("write all your 20 hooks", "'all your 20 Hooks' stacked behind the head", "the workload is one number"),
+  ("save this reel", "bookmark icon grows", "the call to action points at the button"))
+v(7, "consistency beats budget",
+  ("your competitor", "speaker in a browser window among other profiles on white", "comparison needs both sides on screen"),
+  ("on budget", "wallet icon beside the word", "money gets a money object"),
+  ("content calendar", "real calendar screen over the speaker", "show the tool that is named"),
+  ("same message, same value, same time", "the repeated word 'same' stays while the second word changes", "repetition in speech becomes repetition on screen"),
+  ("does not remember your best post", "floating profile pictures, big 'not'", "the audience is shown forgetting"))
+v(8, "research finding about search keywords",
+  ("why do your highest traffic keywords bring your worst customers", "big question words above the head, picture blurred", "open with the question"),
+  ("we pulled search data from companies", "grid of data icons above the head", "evidence looks like many data points"),
+  ("converted at 0.17 percent, 1 in 500", "the percentage huge, then a grid of dots with one lit, then '1 in 500'", "a ratio is felt when one dot is alone"),
+  ("shoes ... best running shoes for flat feet", "a search bar types both queries and shows result rows", "the difference between vague and specific is typed out"),
+  ("keyword tools ignore them", "bar chart: few tall bars, long tail of dots highlighted", "where the money hides is the tail"),
+  ("questions asked to ChatGPT", "a chat bubble with the question and an answer being written", "show the interface where it happens"))
+v(9, "AI is deciding which brands get seen",
+  ("comparisons on AI overview or ChatGPT", "answer card above, brand name chip below", "name the product exactly where it is said"),
+  ("59 percent buy through AI", "grid of dots filling to the percentage", "a survey share is people lighting up"),
+  ("AI is deciding which brands they see", "flow: brands, then AI spark, then a person", "a middleman is drawn as the middle node"),
+  ("win the sale twice", "two nodes joined, one then the other lights", "sequence shown left to right"),
+  ("six AI platforms, ranked highest on five", "six pairs of bars, five leaders lit", "a study result is a chart"),
+  ("they launched a checkout button", "product card grows a cart button, then a search button", "the product change is animated as a UI change"),
+  ("comparison before buying", "flow from chart to cart with an arrow", "order of events"))
+v(10, "new SEO idea: information gain",
+  ("Google", "the logo in a ring above the head", "a named company is its logo"),
+  ("adding something new instead of repeating", "grey message bubbles stack, then one yellow bubble with a plus", "new versus repeated is one colour among grey"),
+  ("raw, unique, human", "a grid with a magnifier finding one lit tile", "Google searching for the different one"),
+  ("opinions, stories, failures, lessons", "four icon tiles appear one by one, each lit on its word", "each item gets its own object at its own moment"),
+  ("follow these three steps", "three numbered icon circles, the current one rings", "progress through steps is visible"),
+  ("entirely yours", "row of identical dots, one with a flag", "standing out"))
+v(11, "real estate content and AI citations",
+  ("if your content answers what is a premium project", "speaker inside a phone reel with the question as headline", "it is about their own posts"),
+  ("AI will never cite you", "'NEVER' huge behind the head", "the hard claim"),
+  ("harder questions: the project, the developer, your situation", "a progress bar and a question pill that gains a new icon per detail", "a question getting specific is built piece by piece"),
+  ("it keeps looking", "a dashed orbit with a spark going round", "searching is a loop"),
+  ("your best client asked last month", "two person icons and a timeline of ticks", "people and time"),
+  ("ChatGPT, Google AI overview", "each logo large above the head with its name", "brand names get their marks"))
+v(12, "website content structure for AI",
+  ("not ranking because of content", "website windows fly past, 'NOT RANKING' over the speaker", "shows many sites losing"),
+  ("skims it like a journalist on deadline", "full screen paper: a page wireframe, a scan line moving down it, a stopwatch", "skimming under time pressure is drawn exactly"),
+  ("buried in sentence 4", "six text blocks with a magnifier", "buried means hard to find"),
+  ("lead with the answer", "document card with the first line highlighted yellow", "the fix is visible in the layout"),
+  ("make every key line quotable", "card with ticked lines", "a checklist of done"))
+v(13, "SEO tools find problems but do not fix them",
+  ("every SEO tool", "giant 'seo' with small words around it", "the category is the subject"),
+  ("title too long, description missing, homepage slow", "full screen paper: audit rows gain warning triangles one at a time", "each complaint lands on its own word"),
+  ("between what's wrong and fixed", "two documents with a gap between, then a bridge", "the gap is literal"),
+  ("more expensive than two years ago", "two bars, the second much taller with a price tag", "cost over time is two bars"),
+  ("write the fix and apply it", "two nodes joined by a line, search then pencil", "process"))
+v(14, "keyword on the wrong page type",
+  ("you are ranking", "word framed by corner brackets", "a target"),
+  ("how do you pick the keyword", "full screen search bar typing the query", "searching is shown by searching"),
+  ("a completely different page", "two page wireframes side by side with a dot between", "a contrast of two page types"),
+  ("the 10 second check", "a stopwatch ring filling around the head", "duration is a ring"),
+  ("clinic pages, to book, guides", "stacked result rows, the matching one turns black with a tick", "sorting what ranks"),
+  ("people expect to find", "small bar chart and ranked list on paper", "evidence"))
+v(15, "why a brand is not cited by AI: reviews and old details",
+  ("most brands", "product listing page screenshot, zoomed", "real evidence beats words"),
+  ("Gemini reads the reviews and compares", "Gemini logo, then a star rating with two short review quotes", "show what the AI reads"),
+  ("complaints", "three chat complaint bubbles on a dark gradient", "complaints look like messages"),
+  ("outdated details", "business info card with an old 'last updated' date", "stale data is a date"),
+  ("4.5 star rating, best property", "rating card slides over an older one, tagged AI pick", "the winner visibly replaces"),
+  ("reply with what you fixed", "forum thread where a reply is typed", "the action to take, performed"))
+v(16, "competitor with a worse product ranks above you",
+  ("your competitor, worse than you", "speaker framed in yellow then in a grid of tiles", "opening on a frame change stops the scroll"),
+  ("shows up above you on Google", "two ranking rows, the other one glowing at number 1, Google logo between the words", "ranking is a list"),
+  ("before you scroll, the service", "full screen paper phone that fills with blocks as each part is named", "a page is built piece by piece"),
+  ("yours says welcome to our website", "the phrase zooms huge and soft, then quoted large over blurred speaker", "mocking a weak headline by making it big"),
+  ("reviews this month, theirs a year old", "review rows with stars and calendar marks", "freshness is a date on a review"),
+  ("pages you already own", "a browser card filling with lines", "it is already theirs"))
+v(17, "behind the scenes story: a video delivered in 24 hours (Hinglish)",
+  ("16 people, 32, 1 video, 24 hours", "one giant number per count behind the speaker, label under it", "the scale of the job is the hook"),
+  ("toxic", "one huge word filling a yellow frame", "a joke beat"),
+  ("150 year old mandir", "real footage in a dashed frame with a star badge '150 year old'", "story b-roll, the fact stuck on it"),
+  ("start at five, then nine", "footage card with a time stamp that changes", "a timeline needs clock times"),
+  ("light setup, set design, rehearsal", "split screen: speaker on one side, footage on the other, word across", "shows the work while keeping the teller"),
+  ("chaos", "full footage with motion blur", "the feeling, not a graphic"))
+v(18, "case study: 27 reels in 5 days (Hinglish)",
+  ("we delivered 27 reels", "giant 27 with a moving strip of the reel thumbnails below", "proof appears with the claim"),
+  ("5 days, 45 degree heat", "tally marks and large numbers", "effort is countable"),
+  ("made the moodboard", "full screen scrolling moodboard grid", "show the artefact"),
+  ("found a beautiful haveli, the models, the shoot", "real footage, one shot for each step", "a story is shown, not diagrammed"),
+  ("data sorted, editors started", "editing timeline and team footage", "the process"),
+  ("when is your next shoot", "back to the speaker, only captions", "end on the person asking"))
+
+PRINCIPLES = [
+ "The house style, approved by the owner: a rich edit with many transitions. In every 30 seconds use a blur moment, at least one full-screen quote scene, one paper_cutout scene for a turning line, photo cards for named things and moments, icons, diagrams and zooms, with plain caption scenes between them. All words stay inside the Instagram Reels frame.",
+ "Understand the whole talk first. A phrase means what the story makes it mean, never what one word of it means alone; a wrong picture is worse than none.",
+ "Instagram Reels covers the bottom and top of the frame: keep every word between y=220 and y=1440 of 1080x1920.",
+ "Edit by meaning: for each line ask what the viewer should SEE to understand it. A count gets a number, a comparison gets two things side by side, a process gets connected nodes, a place or event gets real footage, an app action gets its interface.",
+ "A new picture every 2 to 4 seconds, but with breathing space: between graphics leave short stretches of speaker with captions only.",
+ "Graphics live above the head or below the chin and never cover the face. B-roll is a card or a part of the frame while the teller stays visible.",
+ "One idea per graphic, built in step with the words: each item appears on the word that names it.",
+ "Blur the speaker briefly for a question, a turn, or a quote; black and white for a mistake or failure.",
+ "Never show the same kind of graphic twice in a row, and do not use one kind more than twice in a video.",
+ "The first two seconds get the strongest edit (a frame change, a giant word or number). The end returns to the speaker.",
+ "Lessons and advice are diagrams; stories and case studies are footage.",
+ "Moving-type text effects (font_wave, font_letters, type_spread, scramble_swap, typewriter, text_roll) are all to be used: a different one wherever a line fits it (each once), not one favourite; not every scene needs one, and never just for decoration.",
+]
+json.dump(dict(principles=PRINCIPLES, videos=V), open(__file__.replace("examples.py", "examples.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print(len(V), sum(len(x["moments"]) for x in V))

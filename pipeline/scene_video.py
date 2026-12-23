@@ -1,0 +1,868 @@
+"""Scene mode, picture: scene cut -> typeset words, camera and transitions -> graphics (HyperFrames) + speaker (OpenCV) -> final.mp4 + QC."""
+import json
+import math
+import shutil
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+from itertools import islice
+from pathlib import Path
+from types import SimpleNamespace
+
+import cv2
+import numpy as np
+from PIL import ImageFont
+
+from . import broll, graphic, learned, compose, media, qc, render, scene_director, scene_library, scene_matte, scene_theme, scene_visuals
+from .fill_templates import DEVANAGARI
+from .rulebook import CLAUSE_END, SENTENCE_END, norm
+from .schema import ROOT, QCReport, read_json, write_json
+
+KIT = scene_director.KIT
+MAX_W = 900
+# Instagram Reels draws its caption, buttons and header over the video: all words stay between these lines of the 1080x1920 frame
+SAFE_TOP, SAFE_BOTTOM = 220, 1440
+
+
+def safe(band):
+    low = min(band[1], SAFE_BOTTOM)
+    return [max(SAFE_TOP, min(band[0], low - 200)), low]
+# preferred size, smallest size, letter spacing (em), line height (em), font, weight
+STYLE = dict(small=(66, 48, -.03, 1.2, "sans", 600), big=(158, 92, -.055, 1.0, "sans", 800), serif=(184, 104, -.035, 1.0, "serif", None), pill=(166, 96, -.03, 1.42, "serif", None), display=(300, 96, -.01, .86, "display", 900))
+ZOOM = dict(punch=.16, close_up=.32, pull_back=0.0)
+COVER = ("circle", "wipe", "bars")  # to a full-screen scene: the accent colour takes the frame
+REVEAL = ("slide_up", "iris", "shutter", "dissolve")  # back to the speaker
+SWAP = ("punch", "defocus", "flash")  # from one speaker scene to the next, as in the reference reels
+# how the hero words arrive, in turn, so two scenes of the same kind do not move the same way
+ANIM = {None: ("rise", "blur", "letters"), "speaker_title": ("blur", "rise", "letters"), "fullscreen_text": ("rise", "slam", "letters"), "blur_text": ("blur", "slam"),
+        "visual_scene": ("rise", "blur"), "giant_word": ("rise",), "phone_comments": ("blur",)}
+
+
+# ---------- type ----------
+@lru_cache(None)
+def font(name, weight):
+    f = ImageFont.truetype(str(ROOT / "assets" / "fonts" / name), 200)
+    if weight:
+        try:
+            f.set_variation_by_axes([weight])
+        except OSError:
+            pass  # not a variable font
+    return f
+
+
+def width(text, style, brand):
+    """Width in em, words .24 em apart as in base.html."""
+    if " " in text:
+        parts = text.split(" ")
+        return sum(width(p, style, brand) for p in parts) + .24 * (len(parts) - 1)
+    _, _, space, _, family, weight = STYLE[style]
+    total = 0
+    for k, part in enumerate(DEVANAGARI.split(text)):
+        if part:
+            total += font(brand["hindi"], None).getlength(part) / 200 if k % 2 else font(brand.get(family) or brand["sans"], weight).getlength(part) / 200
+    return (total + space * len(text)) * (brand.get("squeeze", 1) if family == "display" else 1)
+
+
+def make_lines(idx, words, style_of, brand, max_w=MAX_W):
+    """Neighbouring words with the same style share a line; a line that is too wide is divided."""
+    runs = []
+    for i in idx:
+        key = style_of.get(i, ("small", None))
+        if runs and runs[-1][0] == key:
+            runs[-1][1].append(i)
+        else:
+            runs.append((key, [i]))
+    lines = []
+    for (style, _), run in runs:
+        preferred, smallest, *_ = STYLE[style]
+        limit = max_w - (116 if style == "pill" else 0)
+        em = lambda part: width(" ".join(show(words[i].text) for i in part), style, brand)
+        rows = [run]
+        while any(em(r) * (preferred if style == "small" else smallest * 1.25) > limit * (.62 if style == "small" and len(r) > 5 else 1) and len(r) > 1 for r in rows) and len(rows) < len(run):
+            count = len(rows) + 1
+            cuts = [round(k * len(run) / count) for k in range(count + 1)]
+            rows = [run[a:b] for a, b in zip(cuts, cuts[1:]) if b > a]
+        px = min(preferred, *(limit / max(.01, em(r)) for r in rows))
+        lines += [dict(style=style, accent=style == "serif", px=round(px, 1), idx=r) for r in rows]
+    return lines
+
+
+def show(text):
+    return text.strip(" .,;:…") or text
+
+
+def tall(lines):
+    return sum(l["px"] * STYLE[l["style"]][3] + 18 for l in lines)
+
+
+def make_groups(first, last, scene, words, band, brand, skip=(), max_w=MAX_W):
+    """Words that are on screen together. Every word of the scene is in exactly one group."""
+    style_of = {i: (e.style, n) for n, e in enumerate(scene.emphasis) for i in range(e.first, e.last + 1)}
+    room = band[1] - band[0]
+    chunks, cur = [], []
+    for i in range(first, last + 1):
+        if i not in skip:  # a rolling number or a hero element replaces its word
+            cur.append(i)
+        if not cur:
+            continue
+        inside = i < last and i in style_of and style_of.get(i + 1) == style_of[i]  # never break inside an emphasis
+        pause = i < last and words[i + 1].start - words[i].end > .45
+        if i == last or (not inside and (SENTENCE_END.search(words[i].text) or pause or (CLAUSE_END.search(words[i].text) and len(cur) >= 3))):
+            chunks.append(cur)
+            cur = []
+
+    def fits(idx):
+        lines = make_lines(idx, words, style_of, brand, max_w)
+        return tall(lines) <= room and len(lines) <= 5 and len(idx) <= 10 and sum(l["style"] != "small" for l in lines) <= 3
+
+    def split(idx):
+        if len(idx) == 1 or fits(idx):
+            return [idx]
+        cuts = [k for k in range(1, len(idx)) if not (idx[k] in style_of and style_of.get(idx[k - 1]) == style_of[idx[k]])] or list(range(1, len(idx)))
+        after_hero = lambda k: idx[k - 1] in style_of
+        k = min(cuts, key=lambda k: abs(k - len(idx) / 2) - (1.5 if after_hero(k) else 0))
+        return split(idx[:k]) + split(idx[k:])
+
+    parts = [p for c in chunks for p in split(c)]
+    # a flash of a word or two is hard to read: join it to a neighbour when there is room
+    i = 0
+    while i < len(parts):
+        nxt = words[parts[i][-1] + 1].start if parts[i][-1] + 1 < len(words) else words[parts[i][-1]].end + .5
+        if len(parts) > 1 and nxt - words[parts[i][0]].start < .65:
+            for a, b in ((i, i + 1), (i - 1, i)):
+                if 0 <= a and b < len(parts) and fits(parts[a] + parts[b]):
+                    parts[a:b + 1] = [parts[a] + parts[b]]
+                    i = max(0, a - 1)
+                    break
+            else:
+                i += 1
+            continue
+        i += 1
+    # a group with only small words looks empty: its longest meaningful word becomes big
+    for p in parts:
+        options = [i for i in p if len(norm(words[i].text)) >= 4 and norm(words[i].text) not in scene_director.WEAK]
+        if options and not any(i in style_of for i in p):
+            i = max(options, key=lambda i: (len(norm(words[i].text)), i))
+            style_of[i] = ("big", f"auto{i}")
+            if not fits(p):
+                del style_of[i]
+    return [make_lines(p, words, style_of, brand, max_w) for p in parts]
+
+
+def enlarge(lines, band, brand, words, most=1.3):
+    """Centred scenes have the whole frame, so their type grows until it reaches the margins."""
+    def widest(l):
+        return width(" ".join(show(words[i].text) for i in l["idx"]), l["style"], brand) * l["px"] + (116 if l["style"] == "pill" else 0)
+    k = min([most, (band[1] - band[0]) / tall(lines)] + [MAX_W / widest(l) for l in lines])
+    for l in lines:
+        l["px"] = round(l["px"] * max(1, k), 1)
+
+
+# ---------- plan ----------
+def wave_width(text, wdth=100, spacing=0.0):
+    """Width of the text in the effect font at 100 px; spacing is extra letter spacing in em."""
+    f = ImageFont.truetype(str(ROOT / "assets" / "fonts" / "Anybody.ttf"), 100)
+    f.set_variation_by_axes([{b"Weight": 800, b"Width": wdth}.get(a["name"], a["default"]) for a in f.get_variation_axes()])
+    return max(1, f.getlength(text.upper()) + spacing * 100 * len(text))
+
+
+def wave_size(text):
+    """Size and number of the repeated lines of font_wave: the widest form (wdth 125) fills the frame between y 240 and 1160."""
+    px = min(260, round(1000 * 100 / wave_width(text, 125)))
+    lines = max(3, min(11, int(920 // (px * .86))))
+    return dict(px=px, lines=lines, top=round(700 - lines * px * .86 / 2))
+
+
+def spread_size(text):
+    """The lines of type_spread at their widest letter spacing."""
+    px = min(170, round(1000 * 100 / wave_width(text, 100, .5)))
+    lines = max(3, min(6, int(900 // (px * 1.15))))
+    return dict(px=px, lines=lines, top=round(700 - lines * px * 1.15 / 2))
+
+
+def lifted(place, head, H):
+    """(spot, lift). A card under the chin needs room: the speaker is moved up by `lift` pixels, keeping the hair below the top."""
+    spot = place(head, H)
+    if spot and not spot["band"]:
+        return spot, 0  # above the hair: nobody has to move
+    hh = head["chin"] - head["top"]
+    lift = max(0, min(260, round(head["top"] - .45 * hh - 90)))
+    moved = place({**head, "top": head["top"] - lift, "chin": head["chin"] - lift}, H)
+    return (moved, lift) if moved else (spot, 0)
+
+
+def shot_faces(faces, shots, W, H):
+    """Per source shot: where the main face sits in the output frame at zoom 1, and the crop offset."""
+    k = max(W / faces.width, H / faces.height)
+    sw, sh, out = faces.width * k, faces.height * k, []
+    for s in shots.shots:
+        boxes = [max(f.boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])) for f in faces.frames if s.start <= f.t < s.end and f.boxes]
+        x0, y0, x1, y1 = np.median(boxes, axis=0) if boxes else (.4, .2, .6, .4)
+        ox = min(0, max(W - sw, W / 2 - (x0 + x1) / 2 * sw))
+        oy = min(0, max(H - sh, H * .3 - (y0 + y1) / 2 * sh)) if sh > H + 1 else 0
+        worst = max((b[3] for b in boxes), default=y1)
+        out.append(dict(start=s.start, k=k, ox=float(ox), oy=float(oy), l=float(x0 * sw + ox), r=float(x1 * sw + ox), x=float((x0 + x1) / 2 * sw + ox), y=float((y0 + y1) / 2 * sh + oy),
+                        top=float(y0 * sh + oy), chin=float((worst + .12 * (y1 - y0)) * sh + oy), found=bool(boxes)))
+    return out
+
+
+def head_boxes(faces, heads, camera, t0, t1):
+    """Every head with hair and ears, in output pixels, as the moving camera shows it between two times."""
+    out = []
+    for f in faces.frames[::3]:
+        if t0 - .1 <= f.t <= t1 + .1:
+            h, z = face_at(heads, f.t), value(camera["zoom"], f.t)
+            sw, sh = faces.width * h["k"], faces.height * h["k"]
+            for x0, y0, x1, y1 in f.boxes:
+                w, tall_ = x1 - x0, y1 - y0
+                x0, x1, y0, y1 = (x0 - .3 * w) * sw + h["ox"], (x1 + .3 * w) * sw + h["ox"], (y0 - .5 * tall_) * sh + h["oy"], (y1 + .15 * tall_) * sh + h["oy"]
+                out.append([h["x"] + (x0 - h["x"]) * z, h["y"] + (y0 - h["y"]) * z, h["x"] + (x1 - h["x"]) * z, h["y"] + (y1 - h["y"]) * z])
+    return out
+
+
+def face_at(shots, t):
+    return next((s for s in reversed(shots) if t >= s["start"] - 1e-6), shots[0])
+
+
+def fit(text, style, brand, room, most):
+    """Font size at which the text is `room` pixels wide, at most `most`."""
+    return round(min(most, room / max(.01, width(text, style, brand))), 1)
+
+
+def cutout_column(head, W):
+    """paper_cutout: the speaker moves left and the words get a column beside the face. None when the face leaves no room."""
+    dx = round(max(-340, min(0, 250 - head["x"])))
+    left = round(head["r"] + .34 * (head["r"] - head["l"]) + dx + 44)  # past hair and ear
+    return dict(dx=dx, left=left, width=W - 56 - left) if W - 56 - left >= 330 else None
+
+
+def make_heroes(s, m, words, begin):
+    """The words a template shows as its own large element instead of in the text block."""
+    kind = m.get("hero")
+    if kind == "number":
+        found = scene_director.chapter(s.first, s.last, words)
+        spans = [(found[0], found[0], found[1])] if found else []
+    elif kind == "one" and s.emphasis:
+        e = max(s.emphasis, key=lambda e: max(len(norm(words[i].text)) for i in range(e.first, e.last + 1)))
+        spans = [(e.first, e.last, None)]
+    elif kind == "all":
+        spans = [(e.first, e.last, None) for e in sorted(s.emphasis, key=lambda e: e.first)][:m.get("most", 4)]
+    else:
+        return []
+    out = []
+    for a, b, label in spans:
+        ws = [dict(i=i, text=show(words[i].text), start=words[i].start) for i in range(a, b + 1)]
+        out.append(dict(text=label or " ".join(w["text"] for w in ws).strip("?!\"'“”"), words=ws, at=round(max(begin + .04, words[a].start - .06), 3)))
+    return out
+
+
+def make_beats(s, words, begin, end, least, most):
+    """Moments on which a template adds a part: the emphasised words, filled up evenly when there are too few."""
+    times = {round(max(begin + .12, words[e.first].start - .06), 3) for e in s.emphasis}
+    for k in range(1, least + 1):
+        if len(times) < least:
+            times.add(round(begin + (end - begin) * k / (least + 1), 3))
+    out = []
+    for t in sorted(times):
+        if t < end - .35 and (not out or t - out[-1] >= .2):
+            out.append(t)
+    return out[:most] or [round(begin + .12, 3)]
+
+
+def place_chips(beats, head, W):
+    """floating_cards: a row above the hair when there is room, else left and right of the head. [{t, x, y, size}], x and y are the top left corner."""
+    hh, wide = head["chin"] - head["top"], head["r"] - head["l"]
+    hair = head["top"] - .5 * hh
+    if hair - 36 - 150 >= 190:
+        left = min(max(head["x"], len(beats) * 86 + 40), W - len(beats) * 86 - 40) - (len(beats) * 172 - 22) / 2
+        return [dict(t=t, x=round(left + k * 172), y=round(hair - 186), size=150) for k, t in enumerate(beats)]
+    sides = [max(40, head["l"] - .34 * wide - 166), min(W - 190, head["r"] + .34 * wide + 16)]
+    return [dict(t=t, x=round(sides[k % 2]), y=round(max(200, head["top"] - .3 * hh) + (k // 2) * 186 + (k % 2) * 60), size=150) for k, t in enumerate(beats)]
+
+
+def lay_out(name, item, hero, head, band, brand, W, matte):
+    """Sizes and places of a template's own elements. Measured here, because the browser may not have the fonts yet when it builds the page."""
+    hh, end = head["chin"] - head["top"], item["end"]
+    if name in ("giant_word", "chapter_number"):
+        number, h = name == "chapter_number", hero[0]
+        texts = [h["text"]] if number else [w["text"] for w in h["words"]][:3]
+        lines = [dict(text=t, px=fit(t.upper(), "display", brand, 860 if number else 930, 900)) for t in texts]
+        total = sum(l["px"] * .86 for l in lines)
+        if total > 1100:
+            for l in lines:
+                l["px"] = round(l["px"] * 1100 / total, 1)
+            total = 1100
+        centre = head["top"] - hh * .3 if number else head["top"] + hh * .3  # a number rises from behind the head, a word stands behind the face
+        h.update(lines=lines, top=round(max(60, centre - total / 2)), x=round(head["x"]), y=round(head["y"]), r=round(hh * .9))
+        item.update(matte=True, outline=True, mono=not number)
+        if not number:  # most of the word must stand clear of the head
+            room = head["top"] + .25 * hh - 90
+            if room >= 300:
+                if total > room:
+                    for l in lines:
+                        l["px"] = round(l["px"] * room / total, 1)
+                    total = room
+                h.update(top=round(head["top"] + .25 * hh - total))
+            else:  # no room above the hair: the word stands in front of the chest
+                if total > 520:
+                    for l in lines:
+                        l["px"] = round(l["px"] * 520 / total, 1)
+                    total = 520
+                h.update(top=round(min(head["chin"] + 60, SAFE_BOTTOM - 260 - total)))
+                item.update(front=True, outline=False, band=safe([h["top"] + round(total) + 20, h["top"] + round(total) + 260]))
+    elif name in ("font_wave", "font_letters"):
+        hero[0].update(wave=wave_size(hero[0]["text"]))
+    elif name == "type_spread":
+        hero[0].update(wave=spread_size(hero[0]["text"]))
+    elif name in ("scramble_swap", "typewriter", "text_roll"):
+        for h in hero:  # fit: alone on one line; roll: in the reel, where the active word steps to the right
+            h.update(fit=min(220, round(960 * 100 / wave_width(h["text"]))), roll=min(130, round(930 * 100 / (wave_width(h["text"]) + 70))))
+    elif name == "kinetic_words":
+        for k, h in enumerate(hero):
+            right, em = k % 2 == 0, width(h["text"].upper(), "display", brand)
+            if matte:  # behind the speaker: the word may run under the head
+                px = fit(h["text"].upper(), "display", brand, 640, 400)
+                x = min(W - 45 - em * px / 2, head["r"] + em * px * .3) if right else max(45 + em * px / 2, head["l"] - em * px * .3)
+            else:  # in front: beside the head, or above it when the side is too narrow
+                room = (W - head["r"] if right else head["l"]) - 75
+                px = round(min(300, room / max(.01, em)), 1)
+                x = head["r"] + 30 + em * px / 2 if right else head["l"] - 30 - em * px / 2
+            y = head["y"] + (-.25, -1.0, -.62)[k % 3] * hh
+            if px < 96:
+                px = fit(h["text"].upper(), "display", brand, 900, 240)
+                x, y = W / 2, head["top"] - .5 * hh - px * .5
+            y = min(max(y, 190 + px * .43), band[0] - 60 - px * .43)
+            nxt = hero[k + 1]["at"] if k + 1 < len(hero) else end
+            h.update(x=round(x), y=round(y), px=px, rot=(-7, 6, -5, 8)[k % 4], dir=1 if right else -1, out=round(max(h["at"] + .3, nxt), 3))
+        item["matte"] = bool(matte)
+    elif name == "stack_cards":
+        top = 620 - (len(hero) * 170 + (len(hero) - 1) * 26) / 2
+        for k, h in enumerate(hero):
+            h.update(y=round(top + k * 196), px=fit(h["text"], "big", brand, 600, 76))
+
+
+def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False):
+    """matte: a cutout of the speaker will be made, so graphics may stand behind them."""
+    kit, sets = scene_director.templates(), scene_theme.themes()
+    brand = {**read_json(KIT / "brand.json"), **sets.get(cut.theme, sets[scene_theme.DEFAULT])}
+    W, H, fps = (rules["frame"][k] for k in ("width", "height", "fps"))
+    snap = lambda t: round(round(t * fps) / fps, 4)
+    heads, scenes, warnings, used = shot_faces(faces, shots, W, H), [], list(cut.warnings), {}
+    for i, s in enumerate(cut.scenes):
+        begin = 0.0 if i == 0 else scenes[-1]["end"]
+        if i + 1 < len(cut.scenes):
+            nxt = cut.scenes[i + 1].first
+            end = snap(max(words[nxt].start - .04, min(words[nxt - 1].end, words[nxt].start)))
+        else:
+            end = snap(duration)
+            if words[s.last].end < duration - 2:  # nobody speaks any more: do not freeze the last words on screen
+                end = snap(words[s.last].end + .8)
+        name, head = s.template, face_at(heads, begin + .01)
+        m = kit[name]
+        lift, card_spot, picture = 0, None, next((b for b in cut.brolls if s.first <= b.word <= s.last), None)
+        if picture and not m["fullscreen"] and not s.quote:
+            path, credit, note = broll.find(picture.subject, fetch, picture.query, picture.kind)
+            card_spot, lift = lifted(broll.place, head, H) if path else (None, 0)
+            warnings += [note] if note else []
+            if path and not card_spot:
+                warnings.append(f"{begin:.1f} s: no room beside the face for the picture of {picture.subject}")
+        hero = make_heroes(s, m, words, begin)
+        column = cutout_column(head, W) if name == "paper_cutout" else None
+        if ("matte" in m.get("needs", ()) and not matte) or (m.get("hero") and not hero) or (name == "paper_cutout" and not column) or (m.get("textfx") and not all(h["text"].isascii() or h["text"].replace("’", "'").isascii() for h in hero)):
+            warnings.append(f"{begin:.1f} s: {name} is not possible here, so the speaker is shown with a title")
+            name, hero, column = scene_director.SPEAKER, [], None
+            m = kit[name]
+        band, full, max_zoom = safe(m["band"]), m["fullscreen"], 1.42
+        if m.get("under_face"):
+            here = [h for k, h in enumerate(heads) if h["start"] < end and (heads[k + 1]["start"] if k + 1 < len(heads) else duration) > begin and h["found"]]
+            free = lambda z: all(h["y"] + (h["chin"] - h["y"]) * z <= band[0] for h in here)
+            if not free(1.0):  # the face sits low: use the space under it, else the space above it
+                low = max(h["chin"] for h in here) + 10
+                top = min(h["top"] - .45 * (h["chin"] - h["top"]) for h in here) - 10
+                bottom = min(SAFE_BOTTOM, round(rules["zones"]["bottom_unsafe"][0] * H))
+                if bottom - low >= 200:
+                    band = [round(low), bottom]
+                elif top - H * .1 >= 260:
+                    band = [round(H * .1), round(top)]
+                else:
+                    warnings.append(f"{begin:.1f} s: no free space for text beside the face")
+            while max_zoom > 1 and band[0] > H * .3 and not free(max_zoom):
+                max_zoom = round(max_zoom - .02, 2)
+        drawing, spot_g = next((g for g in cut.graphics if s.first <= g.word <= s.last), None), None
+        if drawing and not m["fullscreen"] and not s.quote and not card_spot:
+            spot_g, lift = lifted(graphic.place, head, H)
+            if not spot_g:
+                warnings.append(f"{begin:.1f} s: no room beside the face for the {drawing.kind} graphic")
+        max_w = MAX_W
+        if spot_g:
+            band, max_zoom = spot_g["band"] or band, min(max_zoom, 1.08)
+        if card_spot:
+            band, max_zoom = card_spot["band"] or band, min(max_zoom, 1.08)
+        if column:
+            band, max_w = [max(170, round(head["y"] - 380)), round(head["y"] + 380)], column["width"] - 40
+        band = safe(band)
+        last = s.quote.first - 1 if s.quote else s.last
+        look = None if m.get("visual") is False or card_spot or spot_g else next((v for v in cut.visuals or [] if s.first <= v.word <= s.last and (v.icon == scene_visuals.NUMBER or "number" not in v.icon)), None)
+        digits = scene_visuals.number(words[look.word].text) if look and look.icon == scene_visuals.NUMBER else None
+        echo = bool(m.get("echo"))  # the hero words are also in the text block, as plain words
+        skip = (set() if echo else {w["i"] for h in hero for w in h["words"]}) | ({look.word} if digits else set())
+        groups = make_groups(s.first, last, SimpleNamespace(emphasis=[]) if echo else s, words, band, brand, skip, max_w) if last >= s.first else []
+        order = ANIM.get(name, ANIM[None])
+        item = dict(type=name, start=begin, end=end, fullscreen=full, band=band, max_zoom=max_zoom, first=s.first, last=s.last, reason=s.reason, anim=order[used.get(name, 0) % len(order)], groups=[])
+        used[name] = used.get(name, 0) + 1
+        for g in groups:
+            if band[1] - band[0] > 700 and not column:
+                enlarge(g, band, brand, words)
+            item["groups"].append(dict(first=g[0]["idx"][0], lines=[dict(style=l["style"], accent=l["accent"], px=l["px"],
+                                  words=[dict(i=k, text=show(words[k].text), start=words[k].start) for k in l["idx"]]) for l in g]))
+        if hero:
+            lay_out(name, item, hero, head, band, brand, W, matte)
+            item["hero"] = hero
+            if item.get("front"):
+                item["groups"] = []
+                for g in make_groups(s.first, last, s, words, item["band"], brand, skip, max_w) if last >= s.first else []:
+                    item["groups"].append(dict(first=g[0]["idx"][0], lines=[dict(style=l["style"], accent=l["accent"], px=l["px"],
+                                          words=[dict(i=k, text=show(words[k].text), start=words[k].start) for k in l["idx"]]) for l in g]))
+        if column:
+            item.update(matte=True, shift=column["dx"], col=dict(left=column["left"], width=column["width"]), glow=[round(head["x"] + column["dx"]), round(head["y"])])
+        if name == "floating_cards":
+            item["chips"] = place_chips(make_beats(s, words, begin, end, 2, 3), head, W)
+        if name == "phone_steps":
+            item["beats"] = make_beats(s, words, begin, end, 2, 4)
+        if look:
+            item["visual"] = dict(word=look.word, icon=look.icon, at=round(max(begin + .1, words[look.word].start - .08), 3), out=end)
+            if digits:
+                item["visual"].update(digits=digits, px=round(min(430, 860 / (width(digits, "big", brand) + .05 * len(digits)))))
+            elif look.icon.startswith("emoji:"):
+                item["visual"].update(emoji=True)
+            else:
+                curated = scene_visuals.index().get(look.icon)
+                item["visual"].update(paths=scene_visuals.paths(look.icon) if curated else scene_library.paths(look.icon), motion=curated["motion"] if curated else "pop")
+        if spot_g:
+            at = max(begin + .08, words[drawing.word].start - .1)
+            at = max(begin + .08, min(at, end - 1.4))
+            item["graphic"] = dict(kind=drawing.kind, title=drawing.title, items=drawing.items, value=drawing.value, values=drawing.values, highlight=drawing.highlight,
+                                   bad=drawing.bad, at=round(at, 3), out=round(end, 3), **{k: spot_g[k] for k in ("x", "y", "w", "h")})
+        if lift:
+            item["lift"] = lift
+        if card_spot:
+            at = max(begin + .1, words[picture.word].start - .08)
+            at = max(begin + .1, min(at, end - 1.7))  # long enough to be seen
+            item["broll"] = dict(src=str(path), whole=picture.kind == "name", label=picture.subject.title(), credit=credit, at=round(at, 3), out=round(min(end, at + 3.6), 3),
+                                 **{k: card_spot[k] for k in ("x", "y", "w", "h")})
+        if s.quote:
+            card = [dict(i=k, text=words[k].text, start=words[k].start) for k in range(s.quote.first, s.quote.last + 1)]
+            letters = sum(len(w["text"]) + 1 for w in card)
+            item.update(card=card, card_px=82 if letters <= 46 else 68 if letters <= 80 else 56, feed_at=round(begin + .22, 3))
+        scenes.append(item)
+
+    if scenes[-1]["end"] < duration - .1:
+        scenes.append(dict(type="outro", start=scenes[-1]["end"], end=snap(duration), fullscreen=False, band=[0, 0], max_zoom=1.1, first=len(words), last=len(words) - 1, reason="no speech", groups=[]))
+
+    covers = reveals = swaps = len(words) % 12  # the transitions take turns; each video starts at another one
+    for i, s in enumerate(scenes):
+        nxt = scenes[i + 1] if i + 1 < len(scenes) else None
+        if nxt is None:
+            s["exit"] = None
+        elif nxt["fullscreen"]:
+            last_lines = s["groups"][-1]["lines"] if s["groups"] else []
+            if s["type"] == "fullscreen_text" and any(l["style"] == "pill" for l in last_lines):
+                s["exit"] = "zoom_through"
+            else:
+                s["exit"], covers = COVER[covers % len(COVER)], covers + 1
+        elif s["fullscreen"]:
+            s["exit"] = "slide_up" if nxt["type"] == "outro" else REVEAL[reveals % len(REVEAL)]
+            reveals += 1
+            if s["exit"] == "iris":
+                h = face_at(heads, nxt["start"] + .01)
+                s["eye"] = [round(h["x"]), round(h["y"])]
+        else:
+            s["exit"] = None
+            if nxt["type"] != "outro":
+                s["swap"], swaps = SWAP[swaps % len(SWAP)], swaps + 1
+        s["from_flood"] = i > 0 and scenes[i - 1]["exit"] in COVER + ("zoom_through",)
+        stop = s["card"][0]["start"] - .2 if "card" in s else s["end"]
+        for k, g in enumerate(s["groups"]):
+            g["in"] = s["start"] if k == 0 else round(max(s["start"], g["lines"][0]["words"][0]["start"] - .06), 3)
+        for k, g in enumerate(s["groups"]):
+            g["out"] = round(max(g["in"] + .2, s["groups"][k + 1]["in"] if k + 1 < len(s["groups"]) else stop), 3)
+            g["hold"] = k + 1 == len(s["groups"]) and "card" not in s and (s["exit"] is not None or nxt_is_end(s, duration))
+    camera = make_camera(scenes, cut.zooms, words)
+    for s in (s for s in scenes if "visual" in s):
+        v = s["visual"]
+        if s["type"] == scene_visuals.SCENE:
+            v.update(place="large", x=W // 2, y=690, size=620)
+        elif s["type"] in ("blur_text", "fullscreen_text"):
+            top = (s["band"][0] + s["band"][1] - max(tall(g["lines"]) for g in s["groups"])) / 2
+            v.update(place="badge", x=W // 2, y=round(top - 150), size=220)
+        else:
+            spot = scene_visuals.place_badge(head_boxes(faces, heads, camera, v["at"], v["out"]), s["band"][0], W)
+            room = s["band"][1] - s["band"][0] - max(tall(g["lines"]) for g in s["groups"]) if s["groups"] else 0
+            if spot:
+                v.update(place="badge", **spot)
+            elif room >= 120:  # a close-up: on top of the text, under the chin
+                size = min(190, round(room) - 14)
+                v.update(place="badge", x=W // 2, y=s["band"][0] + size // 2, size=size)
+                s["band"] = [s["band"][0] + size + 14, s["band"][1]]
+            else:
+                warnings.append(f"{v['at']:.1f} s: no free space beside the face for {v['icon']}")
+                del s["visual"]
+    cutout = [[s["start"], s["end"]] for s in scenes if s.get("matte")]
+    return dict(version=2, source=cut.source, theme=cut.theme or scene_theme.DEFAULT, width=W, height=H, fps=fps, duration=round(duration, 3), brand=brand, intro=True, scenes=scenes, camera=camera, faces=heads,
+                matte=cutout, zooms=[z.model_dump() | dict(t=words[z.word].start, text=words[z.word].text) for z in cut.zooms], warnings=warnings)
+
+
+def nxt_is_end(s, duration):
+    return s["end"] >= duration - .05
+
+
+def make_camera(scenes, zooms, words):
+    """Keyframes [time, value]. Zooms come from the chosen words; the speaker is already in place when a full-screen scene leaves.
+    mono = black and white, shift = pixels the speaker moves sideways, outline = the sticker line around the cutout."""
+    zoom, blur, dim, mono, shift, line, lift = [], [], [], [], [], [], []
+    for i, s in enumerate(scenes):
+        if s["fullscreen"]:
+            continue
+        before = scenes[i - 1] if i else None
+        t0, soft = s["start"] - (.4 if before and before["fullscreen"] else 0), s["type"] == "blur_text"
+        rest = 1.0 if i % 2 == 0 else 1.08
+        mine = [x for x in zooms if s["first"] <= x.word <= s["last"]]
+        if mine and mine[0].move == "pull_back":
+            rest = 1.2  # there must be something to pull back from
+        rest = min(rest, s["max_zoom"])
+        z = rest
+        came = before.get("swap") if before else None
+        if came == "punch":  # arrive close and settle
+            zoom += [[t0, min(z + .2, 1.42)], [t0 + .22, z]]
+        else:
+            zoom.append([t0, z])
+        for x in mine:
+            t = max(t0 + (.24 if came == "punch" else .02), words[x.word].start - .06)
+            zoom.append([t, z])
+            if x.move == "push":
+                z = min(z + .08, s["max_zoom"])
+                zoom.append([max(t + .3, s["end"] - .35), z])
+                continue
+            z = min(rest + ZOOM[x.move] if x.move != "pull_back" else 1.0, s["max_zoom"])
+            zoom.append([t + (.28 if x.move != "pull_back" else .45), z])
+        leaving = s["exit"] in COVER
+        if not mine:
+            z = min(z + .04, s["max_zoom"])  # never completely still
+        zoom.append([s["end"] - (.32 if leaving else .034), z])
+        if leaving:
+            zoom.append([s["end"], z + .3])
+        elif s.get("swap") == "punch":
+            zoom.append([s["end"], min(z + .22, 1.42)])
+        level = 28 if soft else 0
+        if came == "defocus":  # comes into focus
+            blur += [[t0, 24], [t0 + .2, level]]
+            dim.append([t0, .42 if soft else 0])
+        elif soft and before and not before["fullscreen"]:
+            blur += [[t0, 0], [t0 + .28, level]]
+            dim += [[t0, 0], [t0 + .28, .42]]
+        elif not soft and before and before["type"] == "blur_text":
+            blur += [[t0, 28], [t0 + .22, 0]]
+            dim += [[t0, .42], [t0 + .22, 0]]
+        else:
+            blur.append([t0, level])
+            dim.append([t0, .42 if soft else 0])
+        end = s["end"] - (.32 if leaving else .14 if s.get("swap") == "defocus" else .034)
+        blur.append([end, level])
+        dim.append([end, .42 if soft else 0])
+        if leaving:
+            blur.append([s["end"], max(14, level)])
+        elif s.get("swap") == "defocus":
+            blur.append([s["end"], 24])
+        on, off, dx = s["start"], s["end"] - .034, s.get("shift", 0)
+        mono += [[on, 0], [on + .07, 1], [off - .07, 1], [off, 0]] if s.get("mono") else [[on, 0]]  # snaps, never fades
+        up = s.get("lift", 0)
+        lift += [[on, 0], [on + .34, up], [off - .28, up], [off, 0]] if up else [[on, 0]]
+        shift += [[on, 0], [on + .34, dx], [off - .32, dx], [off, 0]] if dx else [[on, 0]]
+        line += [[on, 0], [on + .1, 1], [min(on + .7, off - .3), 1], [min(on + 1.0, off), 0]] if s.get("outline") else [[on, 0]]
+    clean = lambda keys: [[round(max(0, t), 3), round(v, 3)] for t, v in keys]
+    return dict(zoom=clean(zoom), blur=clean(blur), dim=clean(dim), mono=clean(mono), shift=clean(shift), outline=clean(line), lift=clean(lift))
+
+
+def value(keys, t):
+    if not keys:
+        return 0.0
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (a, x), (b, y) in zip(keys, keys[1:]):
+        if t < b:
+            u = max(0.0, (t - a) / max(1e-6, b - a))
+            return x + (y - x) * u * u * (3 - 2 * u)
+    return keys[-1][1]
+
+
+# ---------- picture ----------
+def write_project(plan, folder, layer="front", preview=False):
+    """layer: front = over the speaker, back = under the cut-out speaker, both = one page with a stand-in speaker, to look at in a browser."""
+    project = folder / ("project_scenes" + ("" if layer == "front" else "_" + layer))
+    if project.exists():
+        shutil.rmtree(project)
+    (project / "assets" / "fonts").mkdir(parents=True)
+    shutil.copytree(ROOT / "assets" / "vendor", project / "assets" / "vendor")
+    brand = {**plan["brand"], "display": plan["brand"].get("display") or plan["brand"]["sans"]}
+    shutil.copy(ROOT / "assets" / "fonts" / "Anybody.ttf", project / "assets" / "fonts")
+    for key in ("sans", "serif", "hindi", "display"):
+        shutil.copy(ROOT / "assets" / "fonts" / brand[key], project / "assets" / "fonts")
+    read = lambda name: "\n".join(p.read_text(encoding="utf-8") for p in sorted((KIT / "templates").glob(f"*/{name}")))
+    html = (KIT / "base.html").read_text(encoding="utf-8")
+    pages = []
+    for k, s in enumerate(plan["scenes"]):
+        if "broll" in s:  # the page gets its own copy of the picture
+            src = Path(s["broll"]["src"])
+            (project / "assets" / "broll").mkdir(exist_ok=True)
+            shutil.copy(src, project / "assets" / "broll" / f"{k}{src.suffix}")
+            s = {**s, "broll": {**s["broll"], "src": f"assets/broll/{k}{src.suffix}"}}
+        pages.append(s)
+    data = dict(brand=brand, scenes=pages, duration=plan["duration"], intro=plan.get("intro", False))
+    if preview:
+        data.update(camera=plan["camera"], faces=plan["faces"], fps=plan["fps"])
+    data["scenes"] = [{**s, "visual": {**s["visual"], "lottie": scene_library.lottie(s["visual"]["icon"])}} if s.get("visual", {}).get("emoji") else s for s in data["scenes"]]
+    for key, val in dict(SANS=brand["sans"], SERIF=brand["serif"], HINDI=brand["hindi"], DISPLAY=brand["display"], LAYER=layer, CSS=read("style.css"), JS=read("build.js"),
+                         PREVIEW=(KIT / "preview.js").read_text(encoding="utf-8") if preview else "",
+                         DURATION=plan["duration"], FPS=plan["fps"], DATA=json.dumps(data, ensure_ascii=False).replace("</", "<\\/")).items():
+        html = html.replace("{{" + key + "}}", str(val))
+    (project / "index.html").write_text(html, encoding="utf-8")
+    write_json(project / "meta.json", dict(id="scenes", name="scenes"))
+    return project
+
+
+def graphics(plan, folder, rules):
+    """{"front": webm, "back": webm}. The back layer is rendered only when a scene puts something behind the speaker."""
+    out = {}
+    for name in ["front"] + (["back"] if plan.get("matte") else []):
+        out[name] = folder / ("graphics_scenes.webm" if name == "front" else "graphics_scenes_back.webm")
+        render.render(write_project(plan, folder, name), out[name], {**rules, "render": {**rules["render"], "quality": "high"}}, 4)
+    return out
+
+
+def covered(plan):
+    """Times when a full-screen scene hides the speaker completely, so the speaker need not be drawn."""
+    scenes = plan["scenes"]
+    return [(s["start"] + .1, s["end"] + (.11 if i + 1 < len(scenes) and scenes[i + 1]["fullscreen"] else -.42)) for i, s in enumerate(scenes) if s["fullscreen"]]
+
+
+def speaker_frames(video, plan, back=None, model=None, matte=None):
+    """The speaker with camera, grade and, in the seconds that need it, the cutout: back layer under the speaker, black and white, outline."""
+    W, H, fps, cam = plan["width"], plan["height"], plan["fps"], plan["camera"]
+    info, total = media.probe(video), round(plan["duration"] * plan["fps"])
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    v = 1 - .42 * np.clip(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H * .4) / (H * .72)) ** 2, 0, 1)
+    vignette = cv2.merge([np.uint8(v * 255)] * 3)
+    grain = [cv2.merge([np.clip(np.random.default_rng(i).normal(128, 2.2, (H, W)), 0, 255).astype(np.uint8)] * 3) for i in range(6)]
+    hidden, black = covered(plan), bytes(W * H * 3)
+    cutout = plan.get("matte") or []
+    if cutout and matte is None:
+        if not model:
+            raise RuntimeError("this scene plan puts graphics behind the speaker, but no cutout model is installed (python fetch_model.py modnet)")
+        matte = scene_matte.Matte(model)
+    behind = media.frames(back, fps, W, H, "bgra") if back else None
+    accent = [int(plan["brand"]["accent"][k:k + 2], 16) for k in (5, 3, 1)]
+
+    def draw(job):
+        i, frame = job
+        t = i / fps
+        if any(a < t < b for a, b in hidden):
+            return None
+        f, z = face_at(plan["faces"], t), value(cam["zoom"], t)
+        k = f["k"] * z  # scale around the face, so it stays where it is
+        m = np.float32([[k, 0, f["x"] * (1 - z) + f["ox"] * z + value(cam.get("shift", []), t)], [0, k, f["y"] * (1 - z) + f["oy"] * z - value(cam.get("lift", []), t)]])
+        img = cv2.warpAffine(frame, m, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101 if value(cam.get("lift", []), t) > 1 else cv2.BORDER_REPLICATE)
+        px = value(cam["blur"], t)
+        if px > .5:
+            small = cv2.GaussianBlur(cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), px / 4)
+            img = cv2.addWeighted(img, max(0, 1 - px / 6), cv2.resize(small, (W, H), interpolation=cv2.INTER_CUBIC), min(1, px / 6), 0)
+        else:
+            img = cv2.addWeighted(img, 1.35, cv2.GaussianBlur(img, (0, 0), 2.2), -.35, 0)
+        curve = (np.arange(256) / 255) ** 1.12 * 255 * (1 - value(cam["dim"], t))
+        lut = np.dstack([np.clip(curve * c, 0, 255) for c in (.93, .98, 1.04)]).astype(np.uint8)
+        img = cv2.multiply(cv2.LUT(img, lut), vignette, scale=1 / 255)
+        return cv2.addWeighted(img, 1, grain[i % 6], 1, -128)
+
+    def finish(i, img, layer):
+        """One at a time and in order: the matte remembers the frame before."""
+        t = i / fps
+        if img is None:
+            return black
+        alpha = matte(img) if matte and any(a <= t < b for a, b in cutout) else None
+        grey = value(cam.get("mono", []), t)
+        if grey > .01:
+            img = scene_matte.grey(img, grey)
+        if alpha is not None:
+            if layer is not None and layer[..., 3].any():
+                img = scene_matte.under(img, layer, alpha)
+            ring = value(cam.get("outline", []), t)
+            if ring > .02:
+                img = scene_matte.outline(img, alpha, accent, ring)
+        elif matte:
+            matte.reset()
+        return img.tobytes()
+
+    jobs, last = enumerate(media.frames(video, fps, info["width"], info["height"])), None
+    count = 0
+    with ThreadPoolExecutor(5) as pool:
+        while count < total:
+            chunk = [(i, f) for i, f in islice(jobs, min(10, total - count))]
+            if not chunk:  # the source is a frame or two short
+                if last is None:
+                    raise RuntimeError("the source video has no frames")
+                chunk = [(count, last)]
+            last = chunk[-1][1]
+            for (i, _), img in zip(chunk, pool.map(draw, chunk)):
+                yield finish(i, img, next(behind, None) if behind else None)
+            count += len(chunk)
+
+
+def export(video, plan, layer, final, rules, back=None, model=None):
+    """Same stacking and export settings as compose.compose, with the scene camera. The back layer is put under the speaker in speaker_frames."""
+    cfg, info = rules["export"], media.probe(video)
+    cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{plan['width']}x{plan['height']}", "-r", str(plan["fps"]), "-i", "-",
+           *compose.layer_inputs({"front": layer}), "-i", str(video), "-filter_complex", compose.filter_graph({"front": layer}) + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]",
+           "-map", "[v]", "-map", "2:a:0?", "-t", str(plan["duration"]), "-c:v", "libx264", "-preset", cfg["preset"], "-crf", str(cfg["crf"]), "-maxrate", cfg["maxrate"], "-bufsize", cfg["bufsize"],
+           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", str(plan["fps"])]
+    cmd += ["-c:a", "copy"] if info["audio"] and info["audio"]["codec_name"] == "aac" else ["-c:a", "aac", "-b:a", cfg["audio_bitrate"]]
+    matte = scene_matte.Matte(model) if plan.get("matte") and model else None  # loaded first: a missing model must stop the run with its own message
+    enc = subprocess.Popen(cmd + ["-movflags", "+faststart", str(final)], stdin=subprocess.PIPE)
+    try:
+        for raw in speaker_frames(video, plan, back, model, matte):
+            enc.stdin.write(raw)
+        enc.stdin.close()
+    except (BrokenPipeError, OSError):
+        pass  # the exit code below says why
+    if enc.wait():
+        raise RuntimeError("FFmpeg could not write the final video (see the message above)")
+
+
+# ---------- checks ----------
+def check(final, video, layer, plan, words, rules, sheet):
+    fails, fps = [], plan["fps"]
+    checks = dict(stream=qc.check_stream(final, video, SimpleNamespace(**{k: plan[k] for k in ("width", "height", "fps", "duration")}), rules, fails))
+    shown = [w["i"] for s in plan["scenes"] for g in s["groups"] for l in g["lines"] for w in l["words"]] + [w["i"] for s in plan["scenes"] for w in s.get("card", [])]
+    shown += [s["visual"]["word"] for s in plan["scenes"] if s.get("visual", {}).get("digits")]
+    shown += [w["i"] for s in plan["scenes"] for h in s.get("hero", []) for w in h["words"] if w["i"] not in shown]
+    if sorted(shown) != list(range(len(words))):
+        fails.append(f"{len(set(range(len(words))) - set(shown))} spoken words are missing on screen or some appear twice")
+    hidden, see_through, wide, empty = covered(plan), 0, {}, {i: not s.get("matte") for i, s in enumerate(plan["scenes"])}
+    count = 0
+    for n, alpha in enumerate(media.frames(layer, fps, 270, 480, "gray", filters="alphaextract,")):
+        t, count = n / fps, n + 1
+        see_through += any(a < t < b for a, b in hidden) and alpha.min() < 245
+        k = next((k for k, s in enumerate(plan["scenes"]) if s["start"] <= t < s["end"]), None)
+        if k is not None and (alpha > 200).sum() > 60:
+            empty[k] = False
+        if k is not None and not plan["scenes"][k]["fullscreen"]:
+            s = plan["scenes"][k]
+            if s["start"] + .4 < t < s["end"] - .4 and max((alpha[:, :9] > 235).sum(), (alpha[:, -9:] > 235).sum()) > 3:
+                wide[k] = wide.get(k, 0) + 1
+    if count < plan["duration"] * fps - 2:
+        fails.append(f"the graphics have {count} frames, expected {plan['duration'] * fps:.0f}")
+    if see_through:
+        fails.append(f"the speaker shows through a full-screen scene on {see_through} frames")
+    fails += [f"scene {k + 1} at {plan['scenes'][k]['start']:.1f} s draws nothing" for k, e in empty.items() if e and plan["scenes"][k]["type"] != "outro"]
+    fails += [f"scene {k + 1} at {plan['scenes'][k]['start']:.1f} s: text runs into the side margin" for k in sorted(wide) if wide[k] > fps * .2]  # shorter is a flash frame
+    smallest = min((l["px"] for s in plan["scenes"] for g in s["groups"] for l in g["lines"]), default=99)
+    if smallest < rules["text"]["min_font_px"]:
+        fails.append(f"text is only {smallest:.0f} px")
+    full = sum(s["end"] - s["start"] for s in plan["scenes"] if s["fullscreen"])
+    checks.update(scenes=len(plan["scenes"]), templates_used=sorted({s["type"] for s in plan["scenes"]}), theme=plan["theme"], visuals=[s["visual"]["icon"] for s in plan["scenes"] if "visual" in s], zooms=len(plan["zooms"]), fullscreen_share=round(full / plan["duration"], 2), smallest_text_px=smallest,
+                  cutout_seconds=round(sum(b - a for a, b in plan.get("matte", [])), 1), transitions=sorted({s.get("exit") or s["swap"] for s in plan["scenes"] if s.get("exit") or s.get("swap")}))
+    times = [s["start"] + (s["end"] - s["start"]) * k for s in plan["scenes"] for k in (.45, .88)]
+    cap, tiles = cv2.VideoCapture(str(final)), []
+    for t in times:
+        cap.set(cv2.CAP_PROP_POS_FRAMES, round(t * fps))
+        ok, frame = cap.read()
+        if not ok or frame.mean() < 4:
+            fails.append(f"the frame at {t:.1f} s is black or unreadable")
+            continue
+        tile = cv2.resize(frame, (270, 480), interpolation=cv2.INTER_AREA)
+        cv2.putText(tile, f"{t:.1f}", (8, 28), cv2.FONT_HERSHEY_SIMPLEX, .8, (0, 0, 0), 5)
+        cv2.putText(tile, f"{t:.1f}", (8, 28), cv2.FONT_HERSHEY_SIMPLEX, .8, (255, 255, 255), 2)
+        tiles.append(tile)
+    cap.release()
+    if tiles:
+        tiles += [np.zeros_like(tiles[0])] * (-len(tiles) % 8)
+        cv2.imencode(".jpg", np.vstack([np.hstack(tiles[i:i + 8]) for i in range(0, len(tiles), 8)]))[1].tofile(str(sheet))
+    src, warnings = media.probe(video), list(plan["warnings"])
+    if src["width"] < 1080 or src["height"] < 1920:
+        warnings.append(f"Input {src['width']}x{src['height']} is below 1080x1920, so the speaker looks soft.")
+    return QCReport(passed=not fails, failures=fails, warnings=warnings, checks=checks)
+
+
+def describe(plan):
+    for s in plan["scenes"]:
+        text = " / ".join(" ".join(("*" + w["text"] + "*") if l["style"] != "small" else w["text"] for l in g["lines"] for w in l["words"]) for g in s["groups"])
+        text += "".join(f"  [{h['text'].upper()}]" for h in s.get("hero", []))
+        if "card" in s:
+            text += " [comment: " + " ".join(w["text"] for w in s["card"]) + "]"
+        if "graphic" in s:
+            text += f"  {{graphic: {s['graphic']['kind']} at {s['graphic']['at']:.1f} s}}"
+        if "broll" in s:
+            text += f"  {{picture: {s['broll']['label']} at {s['broll']['at']:.1f} s}}"
+        if "visual" in s:
+            text += f"  <{s['visual'].get('digits') or scene_library.label(s['visual']['icon'])} at {s['visual']['at']:.1f} s>"
+        print(f"        {s['start']:5.1f}-{s['end']:4.1f}s  {s['type']:<16} {text}" + (f"  -> {s['exit'] or s.get('swap')}" if s.get("exit") or s.get("swap") else ""))
+    for z in plan["zooms"]:
+        print(f"        {z['t']:5.1f}s  zoom {z['move']} on \"{z['text']}\"")
+
+
+def run(a, rules, step, analyse_cached, load_ai, load_env, Timing):
+    """Called by run.py --mode scenes."""
+    timing = Timing.model_validate(read_json(a.timing))
+    faces, shots = step("2 analyse (faces, shots)", analyse_cached, a.video, rules, a.max_seconds)
+    words = [w for w in timing.words if w.start < faces.duration]
+    if not words:
+        raise SystemExit("the timing file has no words inside the video")
+    seed = a.seed if a.seed is not None else 1
+    model = scene_matte.available(getattr(a, "mask_model", None))
+    kit = scene_director.templates(matte=bool(model))
+    out = ROOT / "output" / f"{a.video.stem}_scenes_{seed}"
+    while a.seed is None and (out / "final.mp4").exists():
+        seed += 1
+        out = ROOT / "output" / f"{a.video.stem}_scenes_{seed}"
+    if a.scenes_file:
+        cut = scene_director.SceneCut.model_validate(read_json(a.scenes_file))
+        cut.source, cut.warnings = "file", []
+        if cut.scenes[-1].last != len(words) - 1:
+            raise SystemExit(f"{a.scenes_file} covers {cut.scenes[-1].last + 1} words, but this video has {len(words)}: it belongs to another video or timing file")
+        cut = scene_director.repair(cut, words, kit)  # saved pictures are kept as they are
+        cut.theme = a.theme or cut.theme or scene_theme.DEFAULT
+    else:
+        cfg, seen = None, scene_theme.look(faces, shots)
+        if not a.no_ai and not a.ai_mock:
+            load_env()
+            cfg = load_ai()
+            cfg = cfg if cfg["enabled"] else None
+        cut = step("3 scene director", scene_director.decide, words, shots, cfg, a.ai_mock, picture=scene_theme.for_ai(seen, a.video.name), recent=scene_library.recent(a.video.name), matte=bool(model))
+        wanted = a.theme or read_json(KIT / "brand.json").get("theme")  # brand.json "theme": "auto" lets the AI choose
+        cut.theme, note = (wanted, None) if wanted and wanted != "auto" else scene_theme.choose(cut.theme, seen, a.video.name)
+        cut.warnings += [note] if note else []
+    out.mkdir(parents=True, exist_ok=True)
+    plan = step("4 scene plan", build, cut, words, faces, shots, rules, faces.duration, bool(model), None)
+    write_json(out / "scenes.json", cut)
+    write_json(out / "visuals.json", [dict(word=words[v.word].text, second=words[v.word].start, concept=v.concept, picture=scene_library.label(v.icon), id=v.icon, score=v.score) for v in cut.visuals or []])
+    write_json(out / "scene_plan.json", plan)
+    learned.remember(a.video.name, [s["graphic"]["kind"] for s in plan["scenes"] if "graphic" in s])
+    print(f"        scenes chosen by: {cut.source} | theme: {plan['theme']} | cutout: {model or 'none (scenes behind the speaker are off; install one with: python fetch_model.py modnet)'}")
+    describe(plan)
+    for w in plan["warnings"]:
+        print("        note:", w)
+    if a.plan_only:
+        print("scenes:", out / "scenes.json", "\nEdit it if you like, then render it with --scenes-file")
+        return 0
+    layers = step("5 graphics (HyperFrames)", graphics, plan, out, rules)
+    layer = layers["front"]
+    final = out / "final.mp4"
+    step("6 speaker, zoom, blur, cutout and export", export, a.video, plan, layer, final, rules, layers.get("back"), model)
+    report = step("7 QC", check, final, a.video, layer, plan, words, rules, out / "qc_sheet.jpg")
+    write_json(out / "qc.json", report)
+    if report.passed:
+        scene_theme.remember(a.video.name, plan["theme"])
+        scene_library.remember(a.video.name, [s["visual"]["icon"] for s in plan["scenes"] if "visual" in s and s["visual"]["icon"] != "number"])
+    print("\nQC:", "PASSED, now watch the video once yourself" if report.passed else "FAILED")
+    for f in report.failures:
+        print("  -", f)
+    print("video:", final, "\nsheet:", out / "qc_sheet.jpg")
+    return 0 if report.passed else 2

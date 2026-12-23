@@ -1,0 +1,272 @@
+"""Web page for the editor: put in a video, watch the steps, download the result.
+
+  python app.py            then open http://127.0.0.1:8000
+  python app.py --open     also opens the browser
+
+It runs `run.py --mode scenes` for each upload. It listens on this computer only and needs no extra packages.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import threading
+import time
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import parse_qs, quote, urlparse
+
+ROOT = Path(__file__).resolve().parent
+PAGE = ROOT / "web" / "index.html"
+UPLOADS = ROOT / "samples" / "uploads"
+OUTPUT = ROOT / "output"
+TYPES = {".mp4", ".mov", ".m4v", ".mkv", ".webm"}
+MOST_BYTES = 2 * 1024 ** 3
+STEP = re.compile(r"^\[\s*(\.\.\.|[\d.]+s)\s*\]\s*([1-7])\s")
+
+job = None  # the running or last edit; one at a time, rendering needs all the memory
+lock = threading.Lock()
+
+
+def key_set():
+    if os.environ.get("OPENROUTER_API_KEY", "").strip():
+        return True
+    env = ROOT / ".env"
+    return env.exists() and bool(re.search(r"^OPENROUTER_API_KEY=[ \t]*\S", env.read_text(encoding="utf-8", errors="ignore"), re.M))
+
+
+def problems():
+    """What is missing before an edit can work."""
+    out = [f"{name} is not installed or not on PATH" for name in ("ffmpeg", "ffprobe", "node") if not shutil.which(name)]
+    if not (ROOT / "node_modules").exists():
+        out.append("Graphics tools are not installed: run `npm ci` in the project folder")
+    if not key_set():
+        out.append("OPENROUTER_API_KEY is empty in .env, so the AI director cannot plan the edit")
+    return out
+
+
+def videos():
+    """Every finished video, newest first: {id: path}. Only these can be played or downloaded."""
+    if not OUTPUT.exists():
+        return {}
+    found = [*OUTPUT.glob("*/final.mp4"), *OUTPUT.glob("*.mp4")]
+    found.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    return {p.relative_to(OUTPUT).as_posix(): p for p in found}
+
+
+def title(path):
+    return f"{path.parent.name}.mp4" if path.name == "final.mp4" else path.name
+
+
+def follow(j):
+    """Reads what the editor prints and keeps the job up to date."""
+    buffer = b""
+    while True:
+        chunk = j["process"].stdout.read1(4096)
+        buffer += chunk
+        parts = re.split(rb"[\r\n]+", buffer)
+        buffer = parts.pop() if chunk else b""
+        for raw in parts:
+            line = re.sub(r"sk-[A-Za-z0-9_-]{8,}", "sk-***", raw.decode("utf-8", "replace")).rstrip()
+            if not line:
+                continue
+            m = STEP.match(line)
+            if m:
+                j["step"] = int(m.group(2))
+                if m.group(1) != "...":
+                    j["done"] = j["step"]
+            elif line.startswith("QC:"):
+                j["qc"] = line[3:].strip()
+            elif line.startswith("video:"):
+                j["final"] = Path(line[6:].strip())
+            j["log"] = (j["log"] + [line])[-150:]
+        if not chunk:
+            break
+    code = j["process"].wait()
+    final = j.get("final")
+    if final and final.is_file():
+        j.update(state="done", video=final.relative_to(OUTPUT).as_posix(), done=7)
+    elif j["state"] != "cancelled":
+        error = next((l for l in reversed(j["log"]) if l.strip() and not l.startswith("[")), f"the editor stopped with code {code}")
+        if "MemoryError" in error or "bad allocation" in error:
+            error = "Not enough free memory. Close Chrome tabs and other programs, then try again."
+        j.update(state="failed", error=error)
+    j["ended"] = time.time()
+
+
+def start(video, language):
+    command = [sys.executable, str(ROOT / "run.py"), "--mode", "scenes", "--video", str(video)]
+    if language in ("en", "hi"):
+        command += ["--language", language]
+    env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
+    process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    return dict(state="running", name=video.name, process=process, step=0, done=0, log=[], qc="", started=time.time())
+
+
+def stop(j):
+    """Stops the editor and the render programs it started."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/PID", str(j["process"].pid), "/T", "/F"], capture_output=True)
+    else:
+        j["process"].terminate()
+
+
+def status():
+    if not job:
+        return dict(state="idle")
+    seconds = int(job.get("ended", time.time()) - job["started"])
+    return {**{k: job.get(k) for k in ("state", "name", "step", "done", "qc", "video", "error")}, "seconds": seconds, "log": job["log"][-60:]}
+
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def local(self):
+        """Only a page on this computer may talk to the server (stops other websites from reaching it through the browser)."""
+        port = self.server.server_address[1]
+        allowed = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        origin = self.headers.get("Origin")
+        return self.headers.get("Host") in allowed and (not origin or urlparse(origin).netloc in allowed)
+
+    def send(self, code, body, kind="application/json"):
+        data = body if isinstance(body, bytes) else json.dumps(body).encode()
+        self.send_response(code)
+        self.send_header("Content-Type", kind)
+        self.send_header("Content-Length", str(len(data)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if not self.local():
+            return self.send(403, dict(error="not allowed"))
+        url = urlparse(self.path)
+        query = parse_qs(url.query)
+        if url.path == "/":
+            return self.send(200, PAGE.read_bytes(), "text/html; charset=utf-8")
+        if url.path == "/api/status":
+            return self.send(200, status())
+        if url.path == "/api/health":
+            return self.send(200, dict(problems=problems()))
+        if url.path == "/api/videos":
+            return self.send(200, [dict(id=i, name=title(p), size=p.stat().st_size, made=p.stat().st_mtime) for i, p in videos().items()])
+        if url.path == "/video":
+            path = videos().get(query.get("id", [""])[0])
+            return self.video(path, "download" in query) if path else self.send(404, dict(error="no such video"))
+        self.send(404, dict(error="not found"))
+
+    def video(self, path, download):
+        """Sends a video, in pieces when the player asks for a part of it (needed to seek)."""
+        size = path.stat().st_size
+        first, last = 0, size - 1
+        m = re.match(r"bytes=(\d*)-(\d*)$", self.headers.get("Range", ""))
+        if m and any(m.groups()):
+            if m.group(1):
+                first, last = int(m.group(1)), min(last, int(m.group(2) or last))
+            else:
+                first = max(0, size - int(m.group(2)))
+            if first > last:
+                return self.send(416, dict(error="range outside the file"))
+        else:
+            m = None
+        self.send_response(206 if m else 200)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(last - first + 1))
+        if m:
+            self.send_header("Content-Range", f"bytes {first}-{last}/{size}")
+        if download:
+            self.send_header("Content-Disposition", f"attachment; filename*=UTF-8''{quote(title(path))}")
+        self.end_headers()
+        try:
+            with open(path, "rb") as f:
+                f.seek(first)
+                left = last - first + 1
+                while left:
+                    block = f.read(min(left, 1 << 20))
+                    if not block:
+                        break
+                    self.wfile.write(block)
+                    left -= len(block)
+        except (ConnectionError, TimeoutError):
+            pass  # the player moved to another part of the video
+
+    def do_POST(self):
+        global job
+        # X-App cannot be added by another website without a permission this server never gives
+        if not self.local() or self.headers.get("X-App") != "1":
+            return self.send(403, dict(error="not allowed"))
+        url = urlparse(self.path)
+        if url.path == "/api/cancel":
+            if job and job["state"] == "running":
+                job["state"] = "cancelled"
+                stop(job)
+            return self.send(200, status())
+        if url.path != "/api/upload":
+            return self.send(404, dict(error="not found"))
+        query = parse_qs(url.query)
+        given = Path(query.get("name", ["video.mp4"])[0].replace("\\", "/")).name
+        ending = Path(given).suffix.lower()
+        size = int(self.headers.get("Content-Length") or 0)
+        if ending not in TYPES:
+            return self.refuse(400, f"Use a video file ({', '.join(sorted(TYPES))})")
+        if not 0 < size <= MOST_BYTES:
+            return self.refuse(400, "The file is empty or larger than 2 GB")
+        if not lock.acquire(blocking=False):
+            return self.refuse(409, "Another video is being uploaded or edited")
+        try:
+            if job and job["state"] == "running":
+                return self.refuse(409, "Another video is being edited. Wait for it or cancel it")
+            stem = re.sub(r"[^A-Za-z0-9_-]+", "-", Path(given).stem).strip("-")[:30] or "video"
+            UPLOADS.mkdir(parents=True, exist_ok=True)
+            video = UPLOADS / f"{stem}-{time.strftime('%m%d-%H%M%S')}{ending}"
+            left = size
+            with open(video, "wb") as f:
+                while left:
+                    block = self.rfile.read(min(left, 1 << 20))
+                    if not block:
+                        break
+                    f.write(block)
+                    left -= len(block)
+            if left:
+                video.unlink()
+                return self.send(400, dict(error="The upload stopped before the end"))
+            job = start(video, query.get("language", [""])[0])
+            threading.Thread(target=follow, args=(job,), daemon=True).start()
+            self.send(200, status())
+        finally:
+            lock.release()
+
+    def refuse(self, code, message):
+        """An answer before the file is read: the connection is closed so the rest is not taken for a new request."""
+        self.close_connection = True
+        self.send(code, dict(error=message))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--open", action="store_true", help="open the page in the browser")
+    a = ap.parse_args()
+    server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    address = f"http://127.0.0.1:{a.port}"
+    print(f"Video editor is running: {address}\nKeep this window open. Ctrl+C stops it.", flush=True)
+    for p in problems():
+        print("  missing:", p)
+    if a.open:
+        threading.Timer(.5, webbrowser.open, [address]).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if job and job["state"] == "running":
+            stop(job)
+
+
+if __name__ == "__main__":
+    main()

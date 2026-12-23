@@ -1,0 +1,21 @@
+{
+  "name": "font_wave",
+  "use_for": "A dark full-screen type scene: one key phrase repeated in many lines while a wave of narrow to wide letters runs through it. Use once in a video, for the name of the big idea or the line that should echo (1 to 3 words, the first emphasis).",
+  "fullscreen": true,
+  "seconds": [
+    1.4,
+    4
+  ],
+  "band": [
+    1190,
+    1440
+  ],
+  "styles": [
+    "big",
+    "serif"
+  ],
+  "hero": "one",
+  "echo": true,
+  "visual": false,
+  "textfx": true
+}

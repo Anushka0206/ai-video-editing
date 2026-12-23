@@ -1,0 +1,4 @@
+.chip{position:absolute;border-radius:22%;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 50%,#1b1c12),var(--accent) 80%);color:var(--ink);box-shadow:0 20px 44px -14px rgba(0,0,0,.65),inset 0 0 0 2px rgba(255,255,255,.28)}
+.chip svg{position:absolute;left:24%;top:14%;width:52%;height:52%}
+.chip .ln{position:absolute;left:20%;right:20%;bottom:20%;height:5%;border-radius:9px;background:var(--ink);opacity:.85}
+.chip .ln.two{right:42%;bottom:10%;opacity:.5}

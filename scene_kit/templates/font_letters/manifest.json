@@ -1,0 +1,21 @@
+{
+  "name": "font_letters",
+  "use_for": "A dark full-screen type scene: the phrase repeated in lines while every letter swells and shrinks on its own, like a ripple. Playful and energetic: use for excitement, movement, growth or something alive (1 or 2 words, the first emphasis).",
+  "fullscreen": true,
+  "seconds": [
+    1.4,
+    5
+  ],
+  "band": [
+    1190,
+    1440
+  ],
+  "styles": [
+    "big",
+    "serif"
+  ],
+  "hero": "one",
+  "echo": true,
+  "visual": false,
+  "textfx": true
+}

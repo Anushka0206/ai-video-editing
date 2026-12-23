@@ -1,0 +1,10 @@
+{
+  "name": "paper_cutout",
+  "use_for": "The room disappears: the speaker is cut out on clean paper with a glow of the accent colour, and the words stand beside the face with a highlighter on the key word. Use for the line that announces something ('now here is the reason', 'let me explain', 'the truth is') or a calm, important statement. Once or twice in a video, never two in a row.",
+  "fullscreen": false,
+  "seconds": [1.3, 5],
+  "band": [200, 960],
+  "styles": ["big", "serif"],
+  "needs": ["matte"],
+  "visual": false
+}

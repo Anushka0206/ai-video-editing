@@ -1,0 +1,263 @@
+"""B-roll: a real picture of what is being talked about (a person, a place, a thing, a moment), shown as a card while the speaker stays on screen.
+
+A picture comes from, in this order:
+  1. assets/broll/<name>.jpg|png|webp   your own files ("sylvester-stallone.jpg", "boxing-ring.png")
+  2. assets/broll/cache/                 pictures fetched before
+  3. Wikipedia                           for a name: the picture of its article, only when freely licensed
+  4. Pexels                              stock photos, when PEXELS_API_KEY is in .env (free key: pexels.com/api)
+  5. Wikimedia Commons search            free photos, no key needed
+Only the subject or search words are sent out. Switch the web off with "fetch": false in config/broll.json.
+Try it by hand: python tools/broll.py "boxing ring"."""
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+
+from .rulebook import norm
+from .schema import ROOT, read_json, write_json
+
+FOLDER = ROOT / "assets" / "broll"
+CACHE = FOLDER / "cache"
+CONFIG = ROOT / "config" / "broll.json"
+KINDS = (".jpg", ".jpeg", ".png", ".webp")
+API = "https://en.wikipedia.org/w/api.php?"
+AGENT = {"User-Agent": "ai-video-editor/1.0"}
+FREE = re.compile(r"^(cc[ -]?(by|0|zero)|public domain|pd\b|no restrictions|attribution|godl)", re.I)
+COMMONS = "https://commons.wikimedia.org/w/api.php?"
+PEXELS = "https://api.pexels.com/v1/search?"
+MOST, GAP = 8, 2.5  # pictures in one video, seconds between two
+
+
+def config():
+    return {"fetch": True, **(read_json(CONFIG) if CONFIG.exists() else {})}
+
+
+def slug(text):
+    return re.sub(r"[^\w]+", "-", text.strip().lower()).strip("-")[:60]
+
+
+def own_files():
+    """{'sylvester stallone': path} for the files the user put in assets/broll."""
+    if not FOLDER.is_dir():
+        return {}
+    return {p.stem.lower().replace("-", " ").replace("_", " "): p for p in sorted(FOLDER.iterdir()) if p.suffix.lower() in KINDS}
+
+
+def named_in(words):
+    """(word, subject) for every spoken name that has a file of its own, and for names written with capitals ('Sylvester Stallone')."""
+    said = [norm(w.text) for w in words]
+    out = []
+    for name in own_files():
+        parts = [norm(x) for x in name.split()]
+        out += [(i, name) for i in range(len(said) - len(parts) + 1) if said[i:i + len(parts)] == parts]
+    i = 0
+    while i < len(words):
+        run = []
+        while i + len(run) < len(words):
+            t = words[i + len(run)].text
+            if not re.match(r"[A-Z][a-z]+", t) or t.lower().startswith(("i'", "the", "and", "but", "so", "yeah")):
+                break
+            run.append(t.strip(".,!?;:\"'"))
+            if t[-1] in ".,!?;:":
+                break
+        if len(run) >= 2:
+            out.append((i, " ".join(run)))
+        i += max(1, len(run))
+    return out
+
+
+def choose(wanted, words):
+    """wanted: [dict(word, subject, query, kind)] from the AI and the rules. Keeps a few, well apart, each subject once."""
+    out, seen, last = [], set(), -GAP
+    for w in sorted(wanted, key=lambda w: w["word"]):
+        subject = " ".join(str(w["subject"]).split())[:60]
+        key, i = slug(subject), w["word"]
+        if not key or not 0 <= i < len(words) or any(key in k or k in key for k in seen) or words[i].start - last < GAP:
+            continue
+        out.append(dict(word=i, subject=subject, query=" ".join(str(w.get("query") or "").split())[:60], kind="photo" if w.get("kind") == "photo" else "name"))
+        seen.add(key)
+        last = words[i].start
+    return out[:MOST]
+
+
+def get(url, headers=None):
+    with urllib.request.urlopen(urllib.request.Request(url, headers={**AGENT, **(headers or {})}), timeout=20) as r:
+        return r.read(12_000_000)
+
+
+def ask(**query):
+    pages = json.loads(get(API + urllib.parse.urlencode(dict(action="query", format="json", redirects=1, **query))))["query"]["pages"]
+    return next(iter(pages.values()))
+
+
+def from_web(subject):
+    """(picture bytes, file ending, credit) or None."""
+    name = ask(titles=subject, prop="pageimages", piprop="name").get("pageimage")
+    if not name:
+        return None
+    page = ask(titles="File:" + name, prop="imageinfo", iiprop="url|extmetadata|mime", iiurlwidth=1280)
+    if page.get("imagerepository") != "shared":  # a file held by Wikipedia itself is usually not free (posters, film stills)
+        return None
+    info = page["imageinfo"][0]
+    meta = {k: re.sub(r"<[^>]+>", "", str(v.get("value", ""))).strip() for k, v in info.get("extmetadata", {}).items()}
+    licence, url = meta.get("LicenseShortName", ""), info.get("thumburl") or info["url"]
+    ending = "." + url.split("?")[0].rsplit(".", 1)[-1].lower()
+    if not FREE.match(licence) or ending not in KINDS:
+        return None
+    author = " ".join(meta.get("Artist", "").split())[:40] or "Wikimedia Commons"
+    return get(url), ending, dict(subject=subject, author=author, licence=licence, page=info.get("descriptionurl", ""))
+
+
+def from_pexels(query):
+    """Stock photo. Needs PEXELS_API_KEY; None without it."""
+    key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if not key:
+        return None
+    found = json.loads(get(PEXELS + urllib.parse.urlencode(dict(query=query, per_page=5, orientation="landscape")), {"Authorization": key}))["photos"]
+    if not found:
+        return None
+    p = found[0]
+    return get(p["src"]["large"]), ".jpg", dict(subject=query, author=str(p.get("photographer", "Pexels"))[:40], licence="Pexels", page=p.get("url", ""))
+
+
+def from_pixabay(query):
+    """Stock photo. Needs PIXABAY_API_KEY (free); None without it."""
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not key:
+        return None
+    q = dict(key=key, q=query, image_type="photo", orientation="horizontal", safesearch="true", per_page=5)
+    found = json.loads(get("https://pixabay.com/api/?" + urllib.parse.urlencode(q)))["hits"]
+    if not found:
+        return None
+    p = found[0]
+    return get(p["largeImageURL"]), ".jpg", dict(subject=query, author=str(p.get("user", "Pixabay"))[:40], licence="Pixabay", page=p.get("pageURL", ""))
+
+
+def from_openverse(query):
+    """Freely licensed photographs from many sites. No key; a few requests a minute and a daily limit."""
+    q = dict(q=query, license_type="commercial", category="photograph", page_size=12)
+    found = json.loads(get("https://api.openverse.org/v1/images/?" + urllib.parse.urlencode(q)))["results"]
+    words = re.findall(r"[a-z]{3,}", query.lower())
+    for p in found:
+        title = str(p.get("title") or "").lower()
+        about = title + " " + " ".join(str(x.get("name", "")) for x in p.get("tags") or []).lower()
+        if re.search(r"\b(dog|dogs|puppy|canine|breed|kennel|paws|hound)\b", about) and not {"dog", "dogs", "puppy"} & set(words):
+            continue
+        wide = (p.get("width") or 0) >= 700 and (p.get("width") or 0) >= .9 * (p.get("height") or 1)
+        if not wide or not all(w in about for w in words) or not any(w in title for w in words):
+            continue  # a picture that does not say it shows this is worse than no picture
+        try:
+            data = get(p["url"])
+        except OSError:
+            continue  # the site that holds it is down: the next one
+        ending = ".png" if data[:4] == b"\x89PNG" else ".jpg" if data[:2] == b"\xff\xd8" else None
+        if ending:
+            licence = ("CC " + p["license"].upper() + " " + str(p.get("license_version") or "")).strip()
+            return data, ending, dict(subject=query, author=str(p.get("creator") or "Openverse")[:40], licence=licence, page=p.get("foreign_landing_url", ""))
+    return None
+
+
+def shows(words, about):
+    """A two-word subject must be said as a phrase: 'business deal' is not 'Deal Business Park'."""
+    if "geograph" in about:  # a survey of places; its pictures are of the place, whatever the name says
+        return False
+    if len(words) < 2:
+        return all(w in about for w in words)
+    return bool(re.search(r"(?:\W+\w+){0,2}?\W+".join(re.escape(w) for w in words), about))
+
+
+def from_commons(query):
+    """The first freely licensed photograph that a search on Wikimedia Commons gives."""
+    q = dict(action="query", format="json", generator="search", gsrsearch=query + " filetype:bitmap", gsrnamespace=6, gsrlimit=10,
+             prop="imageinfo", iiprop="url|extmetadata|mime|size", iiurlwidth=1280)
+    answer = json.loads(get(COMMONS + urllib.parse.urlencode(q)))
+    if "error" in answer:  # "search is too busy" comes as an answer, not as a failure
+        raise OSError(answer["error"].get("info", "search failed"))
+    pages = answer.get("query", {}).get("pages", {})
+    for page in sorted(pages.values(), key=lambda p: p.get("index", 99)):
+        info = page["imageinfo"][0]
+        about = " ".join([page.get("title", ""), str(info.get("extmetadata", {}).get("ImageDescription", {}).get("value", ""))]).lower()
+        words, title = re.findall(r"[a-z]{3,}", query.lower()), page.get("title", "").lower()
+        if re.search(r"\b(dog|dogs|puppy|canine|breed|kennel|paws|hound)\b", about) and not {"dog", "dogs", "puppy"} & set(words):
+            continue
+        if not shows(words, about + " " + str(info.get("descriptionurl", "")).lower()) or not any(w in title for w in words):
+            continue  # a picture that does not say it shows this is worse than no picture
+        meta = {k: re.sub(r"<[^>]+>", "", str(v.get("value", ""))).strip() for k, v in info.get("extmetadata", {}).items()}
+        url = info.get("thumburl") or info["url"]
+        ending = "." + url.split("?")[0].rsplit(".", 1)[-1].lower()
+        wide = info.get("width", 0) >= 800 and info.get("width", 0) >= .9 * info.get("height", 1)  # no scans of pages, no slivers
+        if info.get("mime") in ("image/jpeg", "image/png") and wide and FREE.match(meta.get("LicenseShortName", "")) and ending in KINDS:
+            author = " ".join(meta.get("Artist", "").split())[:40] or "Wikimedia Commons"
+            return get(url), ending, dict(subject=query, author=author, licence=meta["LicenseShortName"], page=info.get("descriptionurl", ""))
+    return None
+
+
+def sources(kind):
+    """A name is looked up as an article first; a thing or a moment is searched as a photograph."""
+    stock = (from_pexels, from_pixabay, from_openverse, from_commons)
+    return (from_web, *stock) if kind == "name" else stock
+
+
+def is_code(data):
+    """True for a picture with a QR code in it: whoever scans it in the reel goes wherever a stranger pointed it."""
+    import cv2
+    import numpy as np
+    picture = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_GRAYSCALE)
+    return picture is not None and bool(cv2.QRCodeDetector().detect(picture)[0])
+
+
+def find(subject, fetch=None, query="", kind="name"):
+    """(path, credit line, note). path is None when there is no usable picture; a network problem never stops the render."""
+    key, search = slug(subject), query or subject
+    mine = own_files().get(key.replace("-", " "))
+    if mine:
+        return mine, "", None
+    for p in CACHE.glob(f"{key}.*") if CACHE.is_dir() else []:
+        if p.suffix in KINDS:
+            if is_code(p.read_bytes()):
+                p.unlink()  # fetched before this was checked
+                continue
+            c = read_json(CACHE / f"{key}.json") if (CACHE / f"{key}.json").exists() else {}
+            return p, f"{c['author']} · {c['licence']}" if c else "", None
+    if not (config()["fetch"] if fetch is None else fetch):
+        return None, "", f"no picture of {subject} in assets/broll (web search is off)"
+    found, problem = None, ""
+    for source in sources(kind):
+        asks = [subject] if source is from_web else list(dict.fromkeys([search, subject]))  # long search words find nothing: then the short label
+        for attempt, text in enumerate(asks + asks):
+            try:
+                found = source(text)
+            except (OSError, ValueError, KeyError, IndexError, StopIteration, TypeError) as e:
+                problem = f" ({e or type(e).__name__})"
+                time.sleep(2 + 3 * attempt)  # busy: wait and ask again
+            if found and is_code(found[0]):
+                found, problem = None, " (only a picture with a QR code)"
+                break  # this site would answer the same again: the next one
+            if found:
+                break
+        if found:
+            break
+    if not found:
+        return None, "", f"no free picture found for {subject}{problem}; put {key}.jpg in assets/broll to show your own"
+    data, ending, credit = found
+    CACHE.mkdir(parents=True, exist_ok=True)
+    (CACHE / (key + ending)).write_bytes(data)
+    write_json(CACHE / f"{key}.json", credit)
+    return CACHE / (key + ending), f"{credit['author']} · {credit['licence']}", None
+
+
+def place(head, H):
+    """Where the card goes so the face stays free: above the hair when there is room, else under the chin. None when neither fits."""
+    hh = head["chin"] - head["top"]
+    hair = head["top"] - .45 * hh
+    if hair - 170 >= 420:
+        return dict(x=190, y=150, w=700, h=round(min(540, hair - 170)), band=None)
+    y = round(head["chin"] + 50)
+    bottom = min(1440, round(.75 * H))  # the Reels safe line; the captions keep their own strip under the card
+    y = round(head["chin"] + 30)
+    h = min(520, bottom - 224 - y)  # the words keep their own strip under the card
+    if h < 240:
+        return None
+    return dict(x=170, y=y, w=740, h=h, band=[y + h + 14, bottom])

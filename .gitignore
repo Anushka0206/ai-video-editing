@@ -1,0 +1,25 @@
+.env
+.env.*
+.venv/
+node_modules/
+output/
+models/*
+!models/*.source.json
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# videos, transcripts and archives stay on this computer
+samples/*.mp4
+samples/*.words.json
+reference/
+*.zip
+runs/
+samples/uploads/
+*.mp4
+*.mov
+*.words.json
+models/whisper-large-v3-turbo/
+assets/broll/cache/
+tests/golden/**/*.png
+tests/golden/**/*.jpg

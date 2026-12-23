@@ -1,0 +1,23 @@
+// Poster letters under the cut-out speaker. Each line drops in from its own side and keeps drifting, so it never stands still.
+function giant(b, h, s, colour) {
+  const w = el("giant", b);
+  w.style.top = h.top + "px"; w.style.color = colour;
+  h.lines.forEach((l, i) => {
+    const row = el("row", w), t = h.at + i * .07;
+    row.style.fontSize = l.px + "px"; row.style.height = l.px * .86 + "px";
+    el("disp", row, l.text, "span");
+    tl.fromTo(row, { yPercent: i % 2 ? -55 : 55, opacity: 0, scale: 1.3 }, { yPercent: 0, opacity: 1, scale: 1, duration: .2, ease: "expo.out" }, t);
+    tl.fromTo(row, { x: i % 2 ? 16 : -16 }, { x: i % 2 ? -16 : 16, duration: Math.max(.2, s.end - t), ease: "none" }, t);
+  });
+  return w;
+}
+T.giant_word = (box, s) => {
+  const back = behind(s), h = s.hero[0], b = s.front ? box : back;
+  el("scrim", box);
+  if (b) {
+    if (back) el("shade", back);
+    giant(b, h, s, "#f6fff4");
+    at(el("flash", box), { opacity: .8 }, { opacity: 0, duration: .18, ease: "power2.out" }, h.at);  // one white frame sells the cut to black and white
+  }
+  s.groups.forEach(g => type(box, g, s.band, { anim: s.anim }));
+};

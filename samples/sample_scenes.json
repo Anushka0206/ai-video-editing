@@ -1,0 +1,12 @@
+{"source": "file", "theme": "acid", "warnings": [],
+ "scenes": [
+  {"template": "speaker_title", "first": 0, "last": 14, "emphasis": [{"first": 8, "last": 10, "style": "big"}], "reason": "hook"},
+  {"template": "giant_word", "first": 15, "last": 25, "emphasis": [{"first": 24, "last": 24, "style": "big"}, {"first": 25, "last": 25, "style": "serif"}], "reason": "the instruction"},
+  {"template": "phone_comments", "first": 26, "last": 43, "quote": {"first": 35, "last": 43}, "emphasis": [{"first": 28, "last": 28, "style": "big"}], "reason": "quotes a comment"},
+  {"template": "chapter_number", "first": 44, "last": 58, "emphasis": [{"first": 45, "last": 47, "style": "big"}, {"first": 58, "last": 58, "style": "serif"}], "reason": "the first step"},
+  {"template": "paper_cutout", "first": 59, "last": 70, "emphasis": [{"first": 66, "last": 66, "style": "big"}, {"first": 70, "last": 70, "style": "big"}], "reason": "the answer"},
+  {"template": "fullscreen_text", "first": 71, "last": 84, "emphasis": [{"first": 75, "last": 75, "style": "big"}, {"first": 84, "last": 84, "style": "pill"}], "reason": "the rule"},
+  {"template": "speaker_title", "first": 85, "last": 100, "emphasis": [{"first": 91, "last": 92, "style": "big"}], "reason": "aside"},
+  {"template": "kinetic_words", "first": 101, "last": 112, "emphasis": [{"first": 102, "last": 102, "style": "big"}, {"first": 104, "last": 104, "style": "big"}, {"first": 108, "last": 108, "style": "big"}], "reason": "the quote, word by word"}],
+ "zooms": [{"word": 10, "move": "punch"}, {"word": 52, "move": "punch"}, {"word": 91, "move": "close_up"}, {"word": 100, "move": "pull_back"}],
+ "visuals": []}

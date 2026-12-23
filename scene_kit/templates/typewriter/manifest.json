@@ -1,0 +1,21 @@
+{
+  "name": "typewriter",
+  "use_for": "A dark full-screen type scene: the phrase is typed letter by letter with a blinking cursor. Use for a search, a message, a question someone asks, a note to self or a quoted thought (1 to 3 words, the first emphasis).",
+  "fullscreen": true,
+  "seconds": [
+    1.4,
+    5
+  ],
+  "band": [
+    1190,
+    1440
+  ],
+  "styles": [
+    "big",
+    "serif"
+  ],
+  "hero": "one",
+  "echo": true,
+  "visual": false,
+  "textfx": true
+}
