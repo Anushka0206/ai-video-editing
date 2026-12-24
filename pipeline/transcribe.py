@@ -3,11 +3,12 @@ import os
 
 import numpy as np
 
-from . import hinglish
+from . import hinglish, proofread
 from .media import probe, run
 from .schema import ROOT, Timing, read_json, write_json
 
 MODEL = ROOT / "models" / "whisper-large-v3-turbo"
+HINGLISH = ROOT / "models" / "whisper-hinglish-apex"  # optional: trained on Hindi mixed with English, writes Roman letters
 
 # an example in the same language makes the model write full stops, commas and question marks
 PUNCTUATED = dict(en="So, what do you do first? You start. Then, you keep going, right? Yes.", hi="तो, सबसे पहले क्या करना है? शुरू करो। फिर, रुकना मत, ठीक है? हाँ।")
@@ -65,13 +66,26 @@ def word_list(segments, offset=0.0):
             for s in segments for w in s.words or [] if w.word.strip()]
 
 
-def second_listen(model, video, language, words):
+def no_loops(words, most=3):
+    """Without the runs of one word over and over that the model writes over noise or silence."""
+    out, run_ = [], []
+    for w in words + [None]:
+        if w and run_ and w["text"].lower() == run_[-1]["text"].lower():
+            run_.append(w)
+            continue
+        if len(run_) <= most:
+            out += run_
+        run_ = [w]
+    return out
+
+
+def second_listen(model, video, language, words, prompt=None):
     """One long reading can jump over whole sentences (Hindi mixed with English most of all), so speech without words is read again in short pieces."""
     from faster_whisper.vad import VadOptions, get_speech_timestamps
     audio = louder(video)
     speech = [(s["start"] / 16000, s["end"] / 16000) for s in get_speech_timestamps(audio, VadOptions(threshold=.35, min_silence_duration_ms=300, speech_pad_ms=200))]
     for a, b in missed(speech, words):
-        segments, _ = model.transcribe(audio[int(a * 16000):int(b * 16000)], language=language, initial_prompt=PUNCTUATED.get(language), word_timestamps=True, vad_filter=False, beam_size=5, condition_on_previous_text=False)
+        segments, _ = model.transcribe(audio[int(a * 16000):int(b * 16000)], language=language, initial_prompt=prompt, word_timestamps=True, vad_filter=False, beam_size=5, condition_on_previous_text=False)
         heard = word_list([s for s in segments if s.avg_logprob >= UNSURE and s.no_speech_prob < .6], a)
         # not the words the first reading already has
         words = words + [w for w in heard if all(abs(w["start"] - o["start"]) > .25 for o in words)]
@@ -89,13 +103,23 @@ def transcribe(video, language=None):
     if not (MODEL / "model.bin").exists():
         print("\nDownloading the speech model once (1.6 GB) ...", flush=True)
         download_model("large-v3-turbo", output_dir=str(MODEL))
-    model = WhisperModel(str(MODEL), device="cpu", compute_type="int8", cpu_threads=8)
+    def open_model(folder):
+        return WhisperModel(str(folder), device="cpu", compute_type="int8", cpu_threads=8)
+
+    hinglish_here = (HINGLISH / "model.bin").exists()
+    model = None if language == "hi" and hinglish_here else open_model(MODEL)
     audio = sound(video)
+    names = ", ".join(proofread.my_words()) or None  # the speaker's own names and terms (config/my_words.txt)
     language = language or model.detect_language(audio)[0]
     language = "hi" if language == "ur" else language  # spoken Hindi is often taken for Urdu, which would come in another script
-    segments, info = model.transcribe(audio, language=language, initial_prompt=PUNCTUATED.get(language), word_timestamps=True, vad_filter=True, beam_size=5, condition_on_previous_text=False)
+    prompt = PUNCTUATED.get(language)
+    if language == "hi" and hinglish_here:
+        model = None  # one model in memory at a time
+        model, prompt = open_model(HINGLISH), None  # a Devanagari example would push it back to Devanagari
+        print("        Hinglish speech model", flush=True)
+    segments, info = model.transcribe(audio, language=language, initial_prompt=prompt, hotwords=names, word_timestamps=True, vad_filter=True, beam_size=5, condition_on_previous_text=False)
     limit, words = probe(video)["duration"], []
-    for w in second_listen(model, video, language, word_list(segments)):
+    for w in no_loops(second_listen(model, video, language, word_list(segments), prompt)):
         start = max(w["start"], words[-1]["end"] if words else 0)
         if start < limit:
             words.append(dict(w, start=round(start, 3), end=round(min(limit, max(w["end"], start + .05)), 3)))
@@ -110,7 +134,13 @@ def load(video, language=None, again=False):
     if again or not path.exists() or path.stat().st_mtime < video.stat().st_mtime:
         write_json(path, transcribe(video, language))
     saved = read_json(path)
-    if hinglish.romanize(saved.get("words", [])):
+    changed = hinglish.romanize(saved.get("words", []))
+    if saved.get("language") == "hi" and not saved.get("proofread"):  # once, so words corrected by hand stay as they are
+        fixed = proofread.proofread(saved["words"])
+        if fixed is not None:
+            print(f"        proofreading: {fixed} misheard words corrected")
+            saved["proofread"], changed = True, True
+    if changed:
         write_json(path, saved)
     return Timing.model_validate(read_json(path)), path
 

@@ -11,7 +11,7 @@ def audio_packets(path):
     return [line.rsplit(",", 1)[1].strip() for line in text.splitlines() if line and not line.startswith("#")]
 
 
-def check_stream(final, video, plan, rules, fails):
+def check_stream(final, video, plan, rules, fails, enhanced=False):
     out, src = media.probe(final), media.probe(video)
     v, a = out["video"], out["audio"]
     num, den = map(int, v["r_frame_rate"].split("/"))
@@ -27,6 +27,8 @@ def check_stream(final, video, plan, rules, fails):
     if src["audio"] and not a:
         fails.append("the audio is missing")
         audio = "missing"
+    elif a and enhanced:  # the voice was cleaned (and music added) on purpose
+        audio = "enhanced"
     elif a and src["audio"]["codec_name"] == "aac":
         mine, original = audio_packets(final), audio_packets(video)
         same = bool(mine) and mine == original[:len(mine)]

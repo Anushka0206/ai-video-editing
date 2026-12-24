@@ -14,7 +14,7 @@ import cv2
 import numpy as np
 from PIL import ImageFont
 
-from . import ai_director, broll, graphic, learned, looks, compose, media, qc, render, scene_director, scene_library, scene_matte, scene_theme, scene_visuals
+from . import ai_director, broll, graphic, learned, light, looks, compose, media, music, qc, render, scene_director, scene_library, scene_matte, scene_theme, scene_visuals, sound_clean
 from .fill_templates import DEVANAGARI
 from .rulebook import CLAUSE_END, SENTENCE_END, norm
 from .schema import ROOT, QCReport, read_json, write_json
@@ -569,16 +569,16 @@ def make_camera(scenes, zooms, words):
         z = rest
         came = before.get("swap") if before else None
         out = s.get("swap")
-        whip += [[t0, 460 if came == "whip" else 0], [t0 + .18, 0], [s["end"] - .16, 0], [s["end"] - .001, -460 if out == "whip" else 0]]
-        glitch += [[t0, 1 if came == "glitch" else 0], [t0 + .16, 0], [s["end"] - .14, 0], [s["end"] - .001, 1 if out == "glitch" else 0]]
+        whip += [[t0, 460 if came == "whip" else 0], [t0 + .3, 0], [s["end"] - .26, 0], [s["end"] - .001, -460 if out == "whip" else 0]]
+        glitch += [[t0, 1 if came == "glitch" else 0], [t0 + .22, 0], [s["end"] - .2, 0], [s["end"] - .001, 1 if out == "glitch" else 0]]
         if came == "through":  # out of the zoom: from very close, settling
-            zoom += [[t0, 1.42], [t0 + .24, z]]
+            zoom += [[t0, 1.34], [t0 + .42, z]]
         elif came == "punch":  # arrive close and settle
-            zoom += [[t0, min(z + .2, 1.42)], [t0 + .22, z]]
+            zoom += [[t0, min(z + .16, 1.42)], [t0 + .38, z]]
         else:
             zoom.append([t0, z])
         for x in mine:
-            t = max(t0 + (.26 if came in ("punch", "through") else .02), words[x.word].start - .06)
+            t = max(t0 + (.44 if came in ("punch", "through") else .02), words[x.word].start - .06)
             zoom.append([t, z])
             if x.move == "push":
                 z = min(z + .08, s["max_zoom"])
@@ -598,18 +598,18 @@ def make_camera(scenes, zooms, words):
             zoom.append([s["end"], min(z + .22, 1.42)])
         level = 28 if soft else 0
         if came in ("defocus", "through"):  # comes into focus
-            blur += [[t0, 24], [t0 + .2, level]]
+            blur += [[t0, 22], [t0 + .34, level]]
             dim.append([t0, .42 if soft else 0])
         elif soft and before and not before["fullscreen"]:
-            blur += [[t0, 0], [t0 + .28, level]]
-            dim += [[t0, 0], [t0 + .28, .42]]
+            blur += [[t0, 0], [t0 + .4, level]]
+            dim += [[t0, 0], [t0 + .4, .42]]
         elif not soft and before and before["type"] == "blur_text":
-            blur += [[t0, 28], [t0 + .22, 0]]
-            dim += [[t0, .42], [t0 + .22, 0]]
+            blur += [[t0, 28], [t0 + .36, 0]]
+            dim += [[t0, .42], [t0 + .36, 0]]
         else:
             blur.append([t0, level])
             dim.append([t0, .42 if soft else 0])
-        end = s["end"] - (.32 if leaving else .14 if s.get("swap") in ("defocus", "through") else .034)
+        end = s["end"] - (.32 if leaving else .26 if s.get("swap") in ("defocus", "through") else .034)
         blur.append([end, level])
         dim.append([end, .42 if soft else 0])
         if leaving:
@@ -712,6 +712,9 @@ def speaker_frames(video, plan, back=None, model=None, matte=None):
             raise RuntimeError("this scene plan puts graphics behind the speaker, but no cutout model is installed (python fetch_model.py modnet)")
         matte = scene_matte.Matte(model)
     behind = media.frames(back, fps, W, H, "bgra") if back else None
+    bright = light.measure(video)
+    bright_curve = light.curve(bright) if bright < 1 else None
+    print(f"        lighting: {'dark video, brightened' if bright < 1 else 'fine, left as it is'} (gamma {bright})")
     accent = [int(plan["brand"]["accent"][k:k + 2], 16) for k in (5, 3, 1)]
 
     def draw(job):
@@ -719,6 +722,8 @@ def speaker_frames(video, plan, back=None, model=None, matte=None):
         t = i / fps
         if any(a < t < b for a, b in hidden):
             return None
+        if bright_curve is not None:  # badly lit footage is lifted first, so every style's grade starts from a good picture
+            frame = cv2.LUT(frame, bright_curve)
         f, z = face_at(plan["faces"], t), value(cam["zoom"], t)
         k = f["k"] * z  # scale around the face, so it stays where it is
         m = np.float32([[k, 0, f["x"] * (1 - z) + f["ox"] * z + value(cam.get("shift", []), t)], [0, k, f["y"] * (1 - z) + f["oy"] * z - value(cam.get("lift", []), t)]])
@@ -786,11 +791,24 @@ def speaker_frames(video, plan, back=None, model=None, matte=None):
 def export(video, plan, layer, final, rules, back=None, model=None):
     """Same stacking and export settings as compose.compose, with the scene camera. The back layer is put under the speaker in speaker_frames."""
     cfg, info = rules["export"], media.probe(video)
+    voice = None
+    if info["audio"]:
+        try:
+            voice = sound_clean.enhance(video, final.parent)
+            print(f"        sound: cleaned ({'DeepFilterNet' if sound_clean.DEEP.exists() else 'FFmpeg denoiser'})")
+        except (RuntimeError, OSError) as e:  # the video must still be made
+            print(f"        sound: could not be cleaned, the original is used ({e})")
+    if voice and plan.get("music"):
+        try:
+            voice = music.mix(voice, Path(plan["music"]), final.parent / "voice_music.wav", plan["duration"])
+        except (RuntimeError, OSError) as e:
+            print(f"        music: could not be added ({e})")
+    plan["enhanced_audio"] = bool(voice)  # the checks then expect different audio
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{plan['width']}x{plan['height']}", "-r", str(plan["fps"]), "-i", "-",
-           *compose.layer_inputs({"front": layer}), "-i", str(video), "-filter_complex", compose.filter_graph({"front": layer}) + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]",
-           "-map", "[v]", "-map", "2:a:0?", "-t", str(plan["duration"]), "-c:v", "libx264", "-preset", cfg["preset"], "-crf", str(cfg["crf"]), "-maxrate", cfg["maxrate"], "-bufsize", cfg["bufsize"],
+           *compose.layer_inputs({"front": layer}), "-i", str(video), *(["-i", str(voice)] if voice else []), "-filter_complex", compose.filter_graph({"front": layer}) + ",scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v]",
+           "-map", "[v]", "-map", "3:a:0" if voice else "2:a:0?", "-t", str(plan["duration"]), "-c:v", "libx264", "-preset", cfg["preset"], "-crf", str(cfg["crf"]), "-maxrate", cfg["maxrate"], "-bufsize", cfg["bufsize"],
            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", str(plan["fps"])]
-    cmd += ["-c:a", "copy"] if info["audio"] and info["audio"]["codec_name"] == "aac" else ["-c:a", "aac", "-b:a", cfg["audio_bitrate"]]
+    cmd += ["-c:a", "copy"] if not voice and info["audio"] and info["audio"]["codec_name"] == "aac" else ["-c:a", "aac", "-b:a", cfg["audio_bitrate"]]
     matte = scene_matte.Matte(model) if plan.get("matte") and model else None  # loaded first: a missing model must stop the run with its own message
     enc = subprocess.Popen(cmd + ["-movflags", "+faststart", str(final)], stdin=subprocess.PIPE)
     try:
@@ -806,7 +824,7 @@ def export(video, plan, layer, final, rules, back=None, model=None):
 # ---------- checks ----------
 def check(final, video, layer, plan, words, rules, sheet):
     fails, fps = [], plan["fps"]
-    checks = dict(stream=qc.check_stream(final, video, SimpleNamespace(**{k: plan[k] for k in ("width", "height", "fps", "duration")}), rules, fails))
+    checks = dict(stream=qc.check_stream(final, video, SimpleNamespace(**{k: plan[k] for k in ("width", "height", "fps", "duration")}), rules, fails, plan.get("enhanced_audio", False)))
     shown = [w["i"] for s in plan["scenes"] for g in s["groups"] for l in g["lines"] for w in l["words"]] + [w["i"] for s in plan["scenes"] for w in s.get("card", [])]
     shown += [s["visual"]["word"] for s in plan["scenes"] if s.get("visual", {}).get("digits")]
     shown += [w["i"] for s in plan["scenes"] for h in s.get("hero", []) for w in h["words"] if w["i"] not in shown]
@@ -929,6 +947,17 @@ def run(a, rules, step, analyse_cached, load_ai, load_env, Timing):
     layers = step("5 graphics (HyperFrames)", graphics, plan, out, rules)
     layer = layers["front"]
     final = out / "final.mp4"
+    key = None
+    if not a.no_ai and not a.ai_mock:
+        load_env()
+        key = load_ai()
+    mood = music.mood_of([w.text for w in words], key if key and key["enabled"] else None)
+    track = music.pick(mood)
+    plan["music"] = str(track)
+    note = music.credit(track)
+    if note:  # some licences ask for the artist to be named where the video is posted
+        (out / "credits.txt").write_text(note, encoding="utf-8")
+    print(f"        music: {mood} ({track.name})" + (f"; put this in the post: {note}" if note else ""))
     step("6 speaker, zoom, blur, cutout and export", export, a.video, plan, layer, final, rules, layers.get("back"), model)
     report = step("7 QC", check, final, a.video, layer, plan, words, rules, out / "qc_sheet.jpg")
     write_json(out / "qc.json", report)

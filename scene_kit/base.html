@@ -225,7 +225,7 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
     const d = el("cover", FRONT);
     d.style.cssText = css;
     tl.set(d, { visibility: "visible" }, s.end - dur);
-    tl.fromTo(d, from, { ...to, duration: dur, ease: "power3.in" }, s.end - dur);
+    tl.fromTo(d, from, { ...to, duration: dur, ease: "power2.inOut" }, s.end - dur);
     tl.set(d, { visibility: "hidden" }, s.end + .02);
   }
   const EXIT = {
@@ -237,10 +237,10 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
       tl.set(d, { visibility: "hidden" }, s.end + .02);
     },
     // a slanted accent sheet sweeps up from below
-    wipe(box, s) { cover("left:-400px;top:0;width:1880px;height:2500px", { y: 2150, rotation: -9 }, { y: -290, rotation: -9 }, s, .34); },
+    wipe(box, s) { cover("left:-400px;top:0;width:1880px;height:2500px", { y: 2150, rotation: -9 }, { y: -290, rotation: -9 }, s, .44); },
     // two accent doors close from the edges
     bars(box, s) {
-      [0, 1].forEach(k => cover(`left:${k * 540}px;top:0;width:541px;height:1920px`, { scaleX: 0, transformOrigin: k ? "100% 50%" : "0% 50%" }, { scaleX: 1 }, s, .3));
+      [0, 1].forEach(k => cover(`left:${k * 540}px;top:0;width:541px;height:1920px`, { scaleX: 0, transformOrigin: k ? "100% 50%" : "0% 50%" }, { scaleX: 1 }, s, .4));
     },
     // the camera flies through the pill
     zoom_through(box, s) {
@@ -251,14 +251,14 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
       tl.to(pill.children, { opacity: 0, duration: .14, ease: "none" }, s.end - .16);
     },
     // the white scene melts into the speaker
-    dissolve(box, s) { tl.fromTo(box, { opacity: 1 }, { opacity: 0, duration: .3, ease: "power1.in" }, s.end - .26); },
+    dissolve(box, s) { tl.fromTo(box, { opacity: 1 }, { opacity: 0, duration: .4, ease: "sine.inOut" }, s.end - .36); },
     // reveal: the full-screen scene leaves and the speaker is behind it
-    slide_up(box, s) { tl.fromTo(box, { y: 0 }, { y: -1960, duration: .3, ease: "power3.in" }, s.end - .26); },
+    slide_up(box, s) { tl.fromTo(box, { y: 0 }, { y: -1960, duration: .4, ease: "power2.inOut" }, s.end - .36); },
     // a hole opens at the speaker's face
     iris(box, s) {
       const [x, y] = s.eye || [540, 620];
       box.style.webkitMaskImage = `radial-gradient(circle at ${x}px ${y}px,transparent calc(var(--r)*1px),#000 calc(var(--r)*1px + 3px))`;
-      tl.fromTo(box, { "--r": -4 }, { "--r": 1750, duration: .32, ease: "power3.in" }, s.end - .28);
+      tl.fromTo(box, { "--r": -4 }, { "--r": 1750, duration: .42, ease: "power2.inOut" }, s.end - .38);
     },
     // the scene closes to a line, like a camera shutter
     shutter(box, s) { tl.fromTo(box, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(50% 0% 50% 0%)", duration: .3, ease: "power3.in" }, s.end - .26); }
@@ -375,11 +375,11 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
     if (s.exit) EXIT[s.exit](box, s);
     if (s.swap === "flash") {  // a warm light leak across the cut
       const f = el("cover", FRONT);
-      f.style.cssText = "left:0;top:0;width:1080px;height:1920px;z-index:95;background:radial-gradient(circle at 30% 30%,#fff 0,#fff3d6 45%,rgba(255,214,150,.75) 100%)";
-      tl.set(f, { visibility: "visible" }, s.end - .12);
-      tl.fromTo(f, { opacity: 0 }, { opacity: .92, duration: .12, ease: "power2.in" }, s.end - .12);
-      tl.to(f, { opacity: 0, duration: .2, ease: "power2.out" }, s.end);
-      tl.set(f, { visibility: "hidden" }, s.end + .22);
+      f.style.cssText = "left:0;top:0;width:1080px;height:1920px;z-index:95;opacity:0;background:radial-gradient(circle at 30% 30%,#fff 0,#fff3d6 45%,rgba(255,214,150,.75) 100%)";
+      tl.set(f, { visibility: "visible" }, s.end - .2);
+      tl.fromTo(f, { opacity: 0 }, { opacity: .75, duration: .2, ease: "sine.in" }, s.end - .2);
+      tl.to(f, { opacity: 0, duration: .32, ease: "sine.out" }, s.end);
+      tl.set(f, { visibility: "hidden" }, s.end + .34);
     }
     if (s.end < P.duration - .01) tl.set(box, { visibility: "hidden" }, s.end + tail);
   });

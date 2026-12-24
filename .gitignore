@@ -23,3 +23,5 @@ models/whisper-large-v3-turbo/
 assets/broll/cache/
 tests/golden/**/*.png
 tests/golden/**/*.jpg
+tools/*.exe
+assets/music/*/*.mp3

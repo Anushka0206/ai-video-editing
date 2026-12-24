@@ -1,0 +1,4 @@
+# Apne naam, brand aur khaas shabd yahan likhein, ek line mein ek. Speech model aur proofreader inhe sahi likhenge.
+# Example:
+# WhatsApp
+# raashi
