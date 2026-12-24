@@ -1,0 +1,20 @@
+{
+ "name": "headline_wall",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "A wall of newspaper strips slides in and the key word is the big highlighted headline in the middle. Use for a bold claim, a turning point, something everyone is talking about. 1 emphasis of 1 or 2 words.",
+ "fullscreen": true,
+ "seconds": [
+  1.5,
+  4.5
+ ],
+ "band": [
+  1220,
+  1440
+ ],
+ "hero": "one"
+}

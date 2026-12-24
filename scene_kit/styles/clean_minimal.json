@@ -1,0 +1,50 @@
+{
+ "name": "clean_minimal",
+ "use_for": "Calm explaining on white: how something works, a method, a product, a tutorial, mistakes to avoid.",
+ "learned_from": "reels 05, 16, 19, 20, 21, 26 (white pages, blue italic words, simple diagrams, soft cuts)",
+ "themes": [
+  "azure"
+ ],
+ "brand": {
+  "cap": "underline",
+  "bg": "grid",
+  "grade": "bright_clean"
+ },
+ "hero": "serif",
+ "swap": [
+  "punch",
+  "through",
+  "defocus"
+ ],
+ "cover": [
+  "wipe"
+ ],
+ "reveal": [
+  "dissolve",
+  "slide_up"
+ ],
+ "zooms": "few",
+ "showpieces": 3,
+ "avoid": [
+  "giant_word",
+  "headline_wall",
+  "couch_wall",
+  "kinetic_words",
+  "doodle_boil",
+  "font_wave",
+  "font_letters"
+ ],
+ "direction": "Show the structure: flow, checklist, versus, framework, chart_grow. One idea on screen at a time, lots of space, no shouting.",
+ "words": [
+  "how",
+  "step",
+  "mistake",
+  "method",
+  "edit",
+  "design",
+  "learn",
+  "process",
+  "first",
+  "second"
+ ]
+}

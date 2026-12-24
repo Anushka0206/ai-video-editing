@@ -97,10 +97,12 @@ def follow(j):
     j["ended"] = time.time()
 
 
-def start(video, language):
+def start(video, language, look=""):
     command = [sys.executable, str(ROOT / "run.py"), "--mode", "scenes", "--video", str(video)]
     if language in ("en", "hi"):
         command += ["--language", language]
+    if look in {p.stem for p in (ROOT / "scene_kit" / "styles").glob("*.json")}:
+        command += ["--look", look]
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
     process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     return dict(state="running", name=video.name, process=process, step=0, done=0, log=[], qc="", started=time.time())
@@ -235,7 +237,7 @@ class Handler(BaseHTTPRequestHandler):
             if left:
                 video.unlink()
                 return self.send(400, dict(error="The upload stopped before the end"))
-            job = start(video, query.get("language", [""])[0])
+            job = start(video, query.get("language", [""])[0], query.get("style", [""])[0])
             threading.Thread(target=follow, args=(job,), daemon=True).start()
             self.send(200, status())
         finally:

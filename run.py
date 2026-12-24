@@ -78,6 +78,7 @@ def main():
     ap.add_argument("--mode", choices=["graphics", "scenes", "edit"], default="graphics", help="scenes: the AI cuts the whole talk into designed scenes; edit: the rulebook engine (EDITING_RULES.md)")
     ap.add_argument("--language", help="spoken language for speech-to-text, for example hi or en; detected when left out")
     ap.add_argument("--new-words", action="store_true", help="listen to the video again and replace its saved .words.json")
+    ap.add_argument("--look", help="scene mode: editing style, a file name in scene_kit/styles; chosen from the words when left out")
     ap.add_argument("--theme", choices=sorted(scene_theme.themes()), help="colour theme for scene mode; the AI chooses when left out")
     ap.add_argument("--scenes-file", type=Path, help="scenes.json of an earlier run (scene mode)")
     ap.add_argument("--style", choices=schema.list_styles(), default="finance")

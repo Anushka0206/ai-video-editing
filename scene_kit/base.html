@@ -41,6 +41,8 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
 .hair{position:absolute;background:rgba(255,255,255,.75);z-index:96}
 .flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:80}
 {{CSS}}
+#root.caps .small,#root.caps .big{text-transform:uppercase}
+#root.glow .type .accent,#root.glow .type .big{text-shadow:0 0 18px var(--accent),0 0 46px var(--accent)}
 /* diagrams composed by the director */
 .dg{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:KitSans;color:#fff}
 .dg,.dg *{white-space:normal}
@@ -87,6 +89,8 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
   const P = {{DATA}}, B = P.brand, T = {}, root = document.getElementById("root"), tl = gsap.timeline({ paused: true });
   ["accent", "ink", "paper"].forEach(k => root.style.setProperty("--" + k, B[k]));
   root.style.setProperty("--squeeze", B.squeeze || 1);
+  ["caps", "glow"].forEach(k => B[k] && root.classList.add(k));
+  ["cap", "bg"].forEach(k => B[k] && root.classList.add(k + "-" + B[k]));
   function el(cls, parent, text, tag) {
     const e = document.createElement(tag || "div");
     if (cls) e.className = cls;
@@ -342,6 +346,23 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
     tl.to(card, { y: 120, scale: .86, rotation: 4, opacity: 0, duration: .18, ease: "power2.in" }, b.out - .2);
     tl.set(card, { visibility: "hidden" }, b.out);
   }
+  function frame(name) {
+    const f = el("fx fx-" + name, FRONT), put = (css, cls, text) => { const e = el(cls || "", f, text, "i"); e.style.cssText = css; return e; };
+    const corners = (size, gap) => [[gap, gap, "right", "bottom"], [1080 - gap - size, gap, "left", "bottom"], [gap, 1920 - gap - size, "right", "top"], [1080 - gap - size, 1920 - gap - size, "left", "top"]]
+      .forEach(([x, y, a, b]) => put(`left:${x}px;top:${y}px;border-${a}-color:transparent;border-${b}-color:transparent`));
+    if (name === "letterbox") { put("top:0"); put("bottom:0"); }
+    else if (name === "doublerule" || name === "ticker" || name === "progress") {
+      const first = put("");
+      if (name === "ticker") put("", "b");
+      if (name === "progress") tl.fromTo(first, { scaleX: 0 }, { scaleX: 1, duration: P.duration - .02, ease: "none" }, 0);
+    } else if (name === "corners") corners(120, 40);
+    else if (name === "viewfinder") { corners(90, 56); bob(put("", "dot"), 0, P.duration, .6, { opacity: .15 }); }
+    else if (name === "tape") { put("left:-60px;top:80px;transform:rotate(-38deg)"); put("right:-60px;top:80px;transform:rotate(38deg)"); }
+    else if (name === "film") { put("left:0"); put("right:0"); }
+    else if (name === "stickers") [["\u2726", 56, 150, -14], ["\u2737", 900, 250, 12], ["\u26A1", 60, 1560, 8], ["\u2726", 920, 1640, -10]]
+      .forEach(([t, x, y, r], i) => bob(put(`left:${x}px;top:${y}px;transform:rotate(${r}deg)`, "", t), i * .13, P.duration, .7, { y: -16, rotation: r + 9 }));
+  }
+  if (B.fx) frame(B.fx);
   if (P.intro) intro();
   P.scenes.forEach((s, i) => {
     const reveal = ["slide_up", "iris", "shutter"].includes(s.exit), box = el("scene " + s.type, FRONT), tail = reveal ? .05 : 0;

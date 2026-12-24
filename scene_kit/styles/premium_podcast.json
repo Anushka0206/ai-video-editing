@@ -1,0 +1,52 @@
+{
+ "name": "premium_podcast",
+ "use_for": "A serious interview or expert talking: money, investing, business, leadership, facts and figures.",
+ "learned_from": "reels 01, 22, 27 (dark room, gold and italic captions, number cards, slow pushes, very few effects)",
+ "themes": [
+  "gold"
+ ],
+ "brand": {
+  "cap": "serif",
+  "bg": "spotlight",
+  "fx": "doublerule",
+  "grade": "mono_warm"
+ },
+ "hero": "serif",
+ "swap": [
+  "defocus",
+  "flash"
+ ],
+ "cover": [
+  "circle"
+ ],
+ "reveal": [
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 1,
+ "avoid": [
+  "kinetic_words",
+  "giant_word",
+  "doodle_boil",
+  "orbit",
+  "font_wave",
+  "font_letters",
+  "type_spread",
+  "scramble_swap",
+  "green_screen",
+  "couch_wall"
+ ],
+ "direction": "Restraint. Let the speaker hold the frame; stat, progress and chart_grow only for figures really said; quiet italic emphasis.",
+ "words": [
+  "million",
+  "billion",
+  "money",
+  "invest",
+  "company",
+  "business",
+  "market",
+  "founder",
+  "deal",
+  "percent"
+ ]
+}

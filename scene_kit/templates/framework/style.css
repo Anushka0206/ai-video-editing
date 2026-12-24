@@ -1,0 +1,5 @@
+.fwlines{position:absolute;inset:0;width:1080px;height:1920px;color:var(--ink);stroke-width:9}
+.fwnode{position:absolute;white-space:nowrap;height:160px;display:flex;align-items:center;justify-content:center;border-radius:30px;font-family:KitSans;font-weight:800;color:var(--ink);box-shadow:0 26px 50px -22px rgba(0,0,0,.5)}
+.fwnode.root{left:110px;width:860px;background:var(--accent)}
+.fwnode.leaf{left:330px;width:660px;background:#fff;border:6px solid var(--ink)}
+.framework .type,.framework .accent{color:var(--ink)}

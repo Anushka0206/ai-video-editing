@@ -1,0 +1,52 @@
+{
+ "name": "bold_creator",
+ "use_for": "High-energy creator advice: hooks, lists, commands, a challenge to the viewer.",
+ "learned_from": "reels 07, 15, 17 (huge capitals behind the head, orange and blue words, fast punchy cuts)",
+ "themes": [
+  "tangerine",
+  "amber"
+ ],
+ "brand": {
+  "sans": "Poppins-ExtraBold.ttf",
+  "caps": true,
+  "cap": "outline",
+  "bg": "rays",
+  "fx": "progress",
+  "grade": "punchy"
+ },
+ "hero": "big",
+ "swap": [
+  "punch",
+  "whip",
+  "glitch"
+ ],
+ "cover": [
+  "bars",
+  "wipe"
+ ],
+ "reveal": [
+  "slide_up",
+  "shutter"
+ ],
+ "zooms": "many",
+ "showpieces": 3,
+ "avoid": [
+  "couch_wall",
+  "framework",
+  "typewriter",
+  "text_roll"
+ ],
+ "direction": "Loud: giant_word, kinetic_words, big capitals, orbit or cover_story, a zoom on every strong word, short scenes.",
+ "words": [
+  "you",
+  "stop",
+  "start",
+  "now",
+  "every",
+  "hook",
+  "viral",
+  "followers",
+  "clients",
+  "niche"
+ ]
+}

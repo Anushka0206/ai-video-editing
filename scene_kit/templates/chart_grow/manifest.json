@@ -1,0 +1,20 @@
+{
+ "name": "chart_grow",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "A clean chart that draws itself: bars and a line that climbs (or falls, when the words are about loss or going down), under one big word. No numbers are shown. Use for growth, progress, results, getting better or worse over time.",
+ "fullscreen": true,
+ "seconds": [
+  1.6,
+  5
+ ],
+ "band": [
+  1220,
+  1440
+ ],
+ "hero": "one"
+}

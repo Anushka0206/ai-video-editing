@@ -1,0 +1,6 @@
+.csmast{position:absolute;left:0;width:1080px;display:flex;justify-content:center;color:var(--accent)}
+.csframe{position:absolute;left:34px;top:34px;width:1012px;height:1852px;border:8px solid #fff}
+.cstag{position:absolute;left:70px;top:1450px;padding:12px 26px;background:var(--accent);color:var(--ink);font-family:KitSans;font-weight:800;font-size:38px;letter-spacing:.08em}
+.csbars{position:absolute;right:70px;top:1450px;height:66px;display:flex;gap:4px;background:#fff;padding:8px 12px}
+.csbars i{display:block;height:100%;background:#111}
+.cover_story .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.8)}

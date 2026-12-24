@@ -1,0 +1,7 @@
+.hwground{position:absolute;inset:0;background:#141512}
+.hwwall{position:absolute;inset:0;transform-origin:540px 760px}
+.hwstrip{position:absolute;left:-40px;width:1160px;height:108px;background:var(--paper);display:flex;align-items:center;gap:30px;padding:0 70px;color:var(--ink);box-shadow:0 16px 30px -14px rgba(0,0,0,.7)}
+.hwstrip.mid{height:240px;background:var(--accent);justify-content:center;z-index:2}
+.hwghost{font-size:62px;opacity:.45}
+.hwgrey{height:20px;border-radius:6px;background:rgba(0,0,0,.2)}
+.headline_wall .type{color:#fff}

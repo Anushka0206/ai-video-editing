@@ -1,0 +1,20 @@
+{
+ "name": "doodle_boil",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "Hand-drawn doodles (stars, arrows, sparks, a scribbled underline) wobble around the speaker's head like a stop-motion drawing. Use for a playful, excited or 'aha' line. Once or twice.",
+ "fullscreen": false,
+ "seconds": [
+  1.2,
+  5
+ ],
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true
+}

@@ -64,6 +64,8 @@ pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding
         </button>
         <input type="file" id="file" accept=".mp4,.mov,.m4v,.mkv,.webm,video/*" hidden>
         <div class="row">
+          <label for="style">Editing style</label>
+          <select id="style"><option value="">Auto (a new style every time)</option><option value="bold_creator">Bold Creator</option><option value="cinematic_story">Cinematic Story</option><option value="clean_minimal">Clean Minimal</option><option value="editorial_collage">Editorial Collage</option><option value="glass_modern">Glass Modern</option><option value="golden_hour">Golden Hour</option><option value="growth_green">Growth Green</option><option value="lofi_dream">Lofi Dream</option><option value="magazine_cover">Magazine Cover</option><option value="neon_tech">Neon Tech</option><option value="news_bulletin">News Bulletin</option><option value="noir">Noir</option><option value="notebook_study">Notebook Study</option><option value="pop_comic">Pop Comic</option><option value="premium_podcast">Premium Podcast</option><option value="signature">Signature</option><option value="street_sticker">Street Sticker</option><option value="sunset_vibe">Sunset Vibe</option><option value="vintage_film">Vintage Film</option><option value="yellow_pop">Yellow Pop</option></select>
           <label for="language">Spoken language</label>
           <select id="language"><option value="">Auto detect</option><option value="en">English</option><option value="hi">Hindi / Hinglish</option></select>
           <button class="btn main push" id="go" type="button" disabled>Edit video</button>
@@ -128,7 +130,7 @@ $("go").onclick = () => {
   const x = new XMLHttpRequest();
   busy = true; $("go").disabled = true; $("uploading").hidden = false; warn("");
   const failed = message => { busy = false; $("go").disabled = false; $("uploading").hidden = true; warn(message); };
-  x.open("POST", "/api/upload?" + new URLSearchParams({ name: chosen.name, language: $("language").value }));
+  x.open("POST", "/api/upload?" + new URLSearchParams({ name: chosen.name, language: $("language").value, style: $("style").value }));
   x.setRequestHeader("X-App", "1");
   x.upload.onprogress = e => { const p = Math.round(100 * e.loaded / e.total); $("upbar").style.width = p + "%"; $("uptext").textContent = "Adding your video: " + p + "%"; };
   x.onload = () => {

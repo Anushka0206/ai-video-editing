@@ -87,3 +87,14 @@ Photo queries say what a stock photo of it would be called, and name a person fo
 
 ## Hindi and Hinglish talks
 The transcript comes in Roman letters (Hinglish). Write all on-screen text in Roman letters, in Hinglish or English, never in Devanagari.
+
+## Big effects
+These are extra tools on top of the style above, not a replacement for it: captions, zooms, diagrams, pictures and type effects stay as before.
+- Use 1 to 3 of them in a video, each at most once, and only where the meaning fits its "use_for". A talk that earns none gets none.
+- orbit, couch_wall, ui_world, framework: need 2 to 4 emphasis spans, taken from the words actually spoken.
+- chart_grow (growth or decline), headline_wall (a bold claim), pull_back_reveal (the answer after a build-up), cover_story (the topic or a story, near the start).
+- green_screen (a new chapter or big idea), doodle_boil (a playful or excited line).
+
+## Editing style
+The request names one editing_style, learned from the owner's reference reels. Follow its "direction": it decides how much is on screen and which components you reach for.
+Where it disagrees with the general rules above about amount or choice of effects, the editing_style wins. Components still come only from what this talk says; never the same set for every video.

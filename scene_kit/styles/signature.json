@@ -1,0 +1,40 @@
+{
+ "name": "signature",
+ "use_for": "The owner's own first style: loud and direct, a bit of everything. Motivation, discipline, personal lessons.",
+ "learned_from": "the earlier edits the owner approved",
+ "themes": [
+  "acid"
+ ],
+ "brand": {},
+ "hero": null,
+ "swap": [
+  "punch",
+  "defocus",
+  "flash",
+  "through",
+  "whip",
+  "glitch"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "avoid": [],
+ "direction": "Balanced: captions, two or more diagrams, type effects, and one to three big effects.",
+ "words": [
+  "mantra",
+  "goal",
+  "discipline",
+  "never",
+  "win"
+ ]
+}

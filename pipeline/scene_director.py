@@ -7,7 +7,7 @@ from typing import Literal, Optional
 
 from pydantic import BaseModel, Field, ValidationError
 
-from . import broll, graphic, learned, scene_library, scene_visuals
+from . import looks, broll, graphic, learned, scene_library, scene_visuals
 from .ai_director import call_api
 from .rulebook import CLAUSE_END, SENTENCE_END, norm
 from .schema import ROOT, WordSpan, read_json
@@ -68,6 +68,7 @@ class Graphic(BaseModel):
 
 
 class SceneCut(BaseModel):
+    look: str = ""  # the editing style (scene_kit/styles)
     """The editable cut of one video (scenes.json)."""
     source: Literal["ai", "mock", "file", "rules"] = "ai"
     scenes: list[Scene] = Field(min_length=1)
@@ -187,10 +188,12 @@ def add_effects(cut, words, kit, least=2):
 ENRICH = """You finish the edit of a talking-head reel that is still too plain. You get the talk, the scenes with their words, which scenes are free, and what is missing.
 Add motion graphics and motion scenes so the viewer SEES what is said, as the owner's reference reels do. Use only ideas the speaker really says, in their own words; never invent facts or numbers.
 Graphics go on free scenes (word = the word number where the diagram appears, inside that scene). Choose the kind by meaning: a list or a to-do -> checklist; two ways, before and after -> versus; steps or cause and effect -> flow; a count or a round -> progress; one figure -> stat; a search -> search; a message or what people say -> cards.
-Scene changes also go on free scenes only: paper_cutout for a turning or announcing line, fullscreen_text for the strongest conclusion, stack_cards for 2 to 4 short items, and the moving-type templates (typewriter, font_wave, font_letters, type_spread, scramble_swap, text_roll) when the meaning matches. A stat is only for a figure the speaker states and that is worth seeing big. A scene gets either a graphic or a new template, not both. Leave some scenes as they are.
+Scene changes also go on free scenes only: paper_cutout for a turning or announcing line, fullscreen_text for the strongest conclusion, stack_cards for 2 to 4 short items, and the moving-type templates (typewriter, font_wave, font_letters, type_spread, scramble_swap, text_roll) when the meaning matches; and up to three of the big effects, only where the words earn them: orbit, couch_wall, ui_world, framework, chart_grow, headline_wall, pull_back_reveal, cover_story, green_screen, doodle_boil. A stat is only for a figure the speaker states and that is worth seeing big. A scene gets either a graphic or a new template, not both. Leave some scenes as they are.
 Return one JSON object only:
 {"graphics":[{"word":0,"kind":"checklist","title":"","items":["",""],"value":"","highlight":-1,"bad":false}],"scenes":[{"number":0,"template":"paper_cutout","emphasis":[{"first":0,"last":1,"style":"big"}]}]}"""
-EXTRA = ("paper_cutout", "fullscreen_text", "stack_cards", "typewriter", "font_wave", "font_letters", "type_spread", "scramble_swap", "text_roll")
+EXTRA = ("paper_cutout", "fullscreen_text", "stack_cards", "typewriter", "font_wave", "font_letters", "type_spread", "scramble_swap", "text_roll",
+         "orbit", "couch_wall", "ui_world", "framework", "chart_grow", "headline_wall", "pull_back_reveal", "cover_story", "green_screen", "doodle_boil")
+SHOWPIECES = 3  # at most this many of the big effects in one video, each once, so the edit keeps its own style
 
 
 def strong(emphasis, words):
@@ -233,6 +236,8 @@ def enrich(cut, words, kit, cfg, call):
         if not low <= seconds(scenes[k], words) <= high:
             return False
         if kit[name].get("textfx") and any(s.template == name for s in scenes):
+            return False
+        if kit[name].get("showpiece") and (any(s.template == name for s in scenes) or sum(bool(kit[s.template].get("showpiece")) for s in scenes) >= looks.get(cut.look).get("showpieces", SHOWPIECES)):
             return False
         return not (kit[name]["fullscreen"] and (full(k - 1) and full(k - 2) or full(k + 1) and full(k + 2) or full(k - 1) and full(k + 1)))
 
@@ -584,9 +589,18 @@ def repair(cut, words, kit, recent=(), icons=True):
                 s.template = "fullscreen_text"
             else:
                 effects.append(s.template)
+    big = []
+    for s in whole:
+        if kit[s.template].get("showpiece"):
+            if s.template in big or len(big) >= looks.get(cut.look).get("showpieces", SHOWPIECES):
+                other = "fullscreen_text" if kit[s.template]["fullscreen"] else SPEAKER
+                notes.append(f"words {s.first}-{s.last}: {s.template} was one effect too many, so it became {other}")
+                s.template = other
+            else:
+                big.append(s.template)
     said = broll.choose([b.model_dump() for b in cut.brolls] + [dict(word=i, subject=name) for i, name in broll.named_in(words)], words)
     brolls = [Broll(**b) for b in said]
-    brolls = [b for b in brolls if not any(s.first <= b.word <= s.last and kit[s.template].get("textfx") for s in whole)]
+    brolls = [b for b in brolls if not any(s.first <= b.word <= s.last and (kit[s.template].get("textfx") or kit[s.template].get("showpiece")) for s in whole)]
     for b in brolls:  # a picture card needs the speaker on screen and nothing large around them
         s = next((s for s in whole if s.first <= b.word <= s.last), None)
         if s and not s.quote and s.template not in (SPEAKER, "blur_text"):
@@ -594,7 +608,7 @@ def repair(cut, words, kit, recent=(), icons=True):
     graphics, taken_scenes = [], set()
     for g in graphic.choose([g.model_dump() for g in cut.graphics], words):
         k, s = next(((k, s) for k, s in enumerate(whole) if s.first <= g["word"] <= s.last), (None, None))
-        if s is None or k in taken_scenes or s.quote or any(s.first <= b.word <= s.last for b in brolls):
+        if s is None or k in taken_scenes or s.quote or kit[s.template].get("showpiece") or any(s.first <= b.word <= s.last for b in brolls):
             continue
         if s.template not in (SPEAKER, "blur_text"):
             s.template = SPEAKER  # a diagram needs the speaker on screen and nothing large around them
@@ -628,7 +642,7 @@ def repair(cut, words, kit, recent=(), icons=True):
         close += z.move == "close_up"
         zooms.append(z if z.move != "close_up" or close <= 2 else z.model_copy(update=dict(move="punch")))
         last = words[z.word].start
-    return SceneCut(source=cut.source, theme=cut.theme, analysis=cut.analysis, scenes=whole, zooms=zooms, visuals=visuals, brolls=brolls, graphics=graphics, warnings=cut.warnings + notes)
+    return SceneCut(look=cut.look, source=cut.source, theme=cut.theme, analysis=cut.analysis, scenes=whole, zooms=zooms, visuals=visuals, brolls=brolls, graphics=graphics, warnings=cut.warnings + notes)
 
 
 def by_rules(words, kit):
@@ -734,8 +748,9 @@ def check_icons(cut, words, analysis, cfg, call):
         warnings=cut.warnings + [f"icon {scene_library.label(v.icon)} on word {v.word} removed: it does not fit the sentence" for v in wrong]))
 
 
-def request(words, shots, kit, picture=None, analysis=None):
+def request(words, shots, kit, picture=None, analysis=None, look=None):
     return json.dumps(dict(
+        **({"editing_style": {k: look[k] for k in ("name", "use_for", "direction", "zooms")}} if look else {}),
         **(picture or {}),
         **({"analysis": analysis} if analysis else {}),
         **learned.brief(" ".join(w.text for w in words)),
@@ -746,18 +761,21 @@ def request(words, shots, kit, picture=None, analysis=None):
         camera_cuts_in_source=[round(s.start, 2) for s in shots.shots[1:]]), ensure_ascii=False)
 
 
-def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recent=(), matte=True):
+def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recent=(), matte=True, look=""):
     """cfg=None: no AI. Never raises for an AI problem. matte: the speaker can be cut out, so templates behind the speaker are offered."""
-    kit = templates(matte)
+    kit = looks.kit(templates(matte), look)
     if mock:
         cut, notes = parse(Path(mock).read_text(encoding="utf-8-sig"))
         cut.source, cut.warnings = "mock", notes
+        cut.look = look
         return repair(cut, words, kit, recent)
     if cfg is None:
-        return by_rules(words, kit)
+        cut = by_rules(words, kit)
+        cut.look = look
+        return cut
     analysis = understand(words, cfg, call) if cfg.get("read_first") else None
     icons = cfg.get("icons", True)
-    guide, user = (KIT / "guide.md").read_text(encoding="utf-8"), request(words, shots, kit, picture, analysis)
+    guide, user = (KIT / "guide.md").read_text(encoding="utf-8"), request(words, shots, kit, picture, analysis, looks.get(look))
     best, issues = None, []
     try:
         for attempt in range(2):
@@ -779,12 +797,14 @@ def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recen
     except (RuntimeError, ValueError, OSError, KeyError, IndexError, TypeError, AttributeError) as e:
         if best is None:
             cut = by_rules(words, kit)
+            cut.look = look
             cut.warnings.insert(0, f"AI not used ({e}); simple rules made the scenes")
             return cut
         issues.append(f"second answer unusable ({e})")
     best.warnings, best.analysis = [f"AI: {x}" for x in issues], analysis
     if cfg.get("read_first") and analysis is None:
         best.warnings.append("the first read of the whole video failed, so this edit was made without it")
+    best.look = look
     done = repair(best, words, kit, recent, icons)
     if cfg.get("read_first") and words[-1].end - words[0].start > 20:
         if cfg.get("enrich", True):

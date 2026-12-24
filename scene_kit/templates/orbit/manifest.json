@@ -1,0 +1,25 @@
+{
+ "name": "orbit",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "The key ideas circle around the speaker like planets, passing behind the head. 2 to 4 emphasis spans of 1 or 2 words. Use when the speaker names things that all belong to one centre (tools in a system, parts of a routine, everything around one goal).",
+ "fullscreen": false,
+ "seconds": [
+  2,
+  5.5
+ ],
+ "band": [
+  985,
+  1425
+ ],
+ "needs": [
+  "matte"
+ ],
+ "hero": "all",
+ "most": 4,
+ "under_face": true
+}

@@ -1,0 +1,52 @@
+{
+ "name": "cinematic_story",
+ "use_for": "A story told like a short film: a memory, a turning point, struggle, emotion, a confession.",
+ "learned_from": "reels 09-14 and 18 (deep red sets, tall red titles, italic words, blur and flash cuts)",
+ "themes": [
+  "crimson"
+ ],
+ "brand": {
+  "bg": "spotlight",
+  "fx": "letterbox",
+  "grade": "crimson_film"
+ },
+ "hero": "serif",
+ "swap": [
+  "defocus",
+  "flash",
+  "through",
+  "whip"
+ ],
+ "cover": [
+  "bars",
+  "circle"
+ ],
+ "reveal": [
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "avoid": [
+  "ui_world",
+  "orbit",
+  "doodle_boil",
+  "phone_steps",
+  "green_screen",
+  "chart_grow",
+  "scramble_swap"
+ ],
+ "direction": "Mood first. Italic emotional words, quiet beats, headline_wall or cover_story for the turn, pull_back_reveal for the answer, pictures of the real moment. Few diagrams.",
+ "words": [
+  "story",
+  "feel",
+  "felt",
+  "life",
+  "lonely",
+  "quit",
+  "friend",
+  "family",
+  "remember",
+  "struggle"
+ ]
+}
