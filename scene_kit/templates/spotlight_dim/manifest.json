@@ -1,0 +1,21 @@
+{
+ "name": "spotlight_dim",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": false,
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "The room goes dark and a soft spotlight stays on the speaker's face. Use for a confession, a secret, the one honest line or the main point said quietly. Once or twice.",
+ "look": "spot"
+}

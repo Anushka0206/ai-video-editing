@@ -1,0 +1,20 @@
+{
+ "name": "script_accent",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "One feeling word is written large in slanted italic across the chest, with a hand-drawn swoosh under it, and the rest of the sentence small below. Use for the emotional word of a personal line (lonely, proud, finally, love, afraid). 1 emphasis of 1 or 2 words."
+}

@@ -1,0 +1,25 @@
+{
+ "name": "arc_text",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "latin": true,
+ "needs": [
+  "matte"
+ ],
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "A short phrase bends in an arc over the speaker's head and swings into place, partly behind the hair. Use for a side remark, a label for the speaker ('the podcast guy'), a name or a playful line. 1 emphasis of 1 to 3 words. Once."
+}

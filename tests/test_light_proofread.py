@@ -41,3 +41,27 @@ def test_a_word_repeated_over_noise_is_dropped():
     from pipeline.transcribe import no_loops
     words = [dict(text=t) for t in "chalo bahut bahut accha nan nan nan nan nan".split()]
     assert [w["text"] for w in no_loops(words)] == ["chalo", "bahut", "bahut", "accha"]
+
+
+def test_yellow_light_is_taken_out_and_neutral_is_left_alone():
+    warm = np.zeros((2, 320, 180, 3), np.uint8) + np.uint8([90, 120, 150])
+    b, g, r = light.balance_for(warm)
+    assert b > 1 > r
+    assert light.balance_for(np.full((2, 320, 180, 3), 120, np.uint8)) is None
+
+
+def test_only_orange_is_calmed():
+    frame = np.zeros((40, 40, 3), np.uint8) + np.uint8([30, 110, 220])  # orange
+    frame[20:] = (220, 90, 30)  # blue
+    keep = light.calm_for(frame[None])
+    assert keep < 1
+    out = light.calm(frame, keep)
+    assert int(out[0, 0, 0]) > 30 and np.abs(out[30, 0].astype(int) - frame[30, 0]).max() <= 3
+
+
+def test_brightness_decides_itself():
+    assert light.gamma_for(clip(200)) > 1  # washed out is toned down
+    frames = clip(60)
+    frames[:, 60:110, 60:120] = 232  # a white shirt in a dark room
+    g = light.gamma_for(frames)
+    assert g < 1 and light.curve(g)[232] <= 241

@@ -1,0 +1,21 @@
+{
+ "name": "duotone_wash",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "The whole picture turns into two colours of the theme, like a printed poster. Use for a hard turn in the story: a failure, a warning, a memory, 'but then'. Once.",
+ "look": "duo"
+}

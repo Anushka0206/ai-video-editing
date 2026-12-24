@@ -72,6 +72,45 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
 .dg .tick.no{background:#ff5a4f;color:#fff}
 .dg .side{width:400px;flex:none;overflow-wrap:anywhere;min-height:230px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-size:44px;font-weight:800;line-height:1.15}
 .dg .side.hi{background:var(--accent);color:var(--ink)}
+.dg .prof{width:800px;padding:34px 40px;border-radius:40px;background:rgba(248,248,250,.96);color:#15161a;box-shadow:0 26px 60px -20px rgba(0,0,0,.7)}
+.dg .ptop{display:flex;align-items:center;gap:26px}
+.dg .av{flex:none;width:112px;height:112px;border-radius:50%;background:var(--accent);color:var(--ink);font-size:56px;font-weight:800;display:flex;align-items:center;justify-content:center;border:5px solid #fff;box-shadow:0 0 0 4px var(--accent)}
+.dg .nm{font-size:50px;font-weight:800;letter-spacing:-.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap!important}
+.dg .stats{display:flex;justify-content:space-around;margin-top:26px;padding-top:24px;border-top:2px solid rgba(0,0,0,.1)}
+.dg .cell{text-align:center;padding:6px 26px;border-radius:20px}
+.dg .cell .n{font-size:58px;font-weight:800;line-height:1}
+.dg .cell .l{font-size:28px;font-weight:600;opacity:.6;margin-top:4px}
+.dg .cell.hi{background:var(--accent);color:var(--ink)}
+.dg .cell.hi .l{opacity:.8}
+.dg .note{width:820px;display:flex;gap:24px;align-items:center;padding:22px 28px;border-radius:34px;background:rgba(246,246,248,.95);color:#16171a;box-shadow:0 26px 60px -20px rgba(0,0,0,.7);box-sizing:border-box}
+.dg .note .ic{flex:none;width:84px;height:84px;border-radius:22px;background:var(--accent);color:var(--ink);font-size:46px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dg .nb{flex:1;min-width:0}
+.dg .nh{display:flex;justify-content:space-between;font-size:28px;font-weight:700}
+.dg .nh span{opacity:.5;font-weight:500}
+.dg .nt{font-size:36px;font-weight:600;line-height:1.15;margin-top:4px}
+.dg .tiers{width:820px;display:flex;flex-direction:column;gap:12px}
+.dg .trow{display:flex;align-items:stretch;border-radius:22px;overflow:hidden;background:rgba(14,15,12,.86);border:2px solid rgba(255,255,255,.16)}
+.dg .trow.hi{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent)}
+.dg .tb{flex:none;width:104px;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:800;color:#15161a}
+.dg .t0{background:#ff6b6b}.dg .t1{background:#ffb054}.dg .t2{background:#ffe066}.dg .t3{background:#9be37a}
+.dg .tt{padding:22px 30px;font-size:42px;font-weight:700}
+.dg .price{width:700px;padding:34px 44px;border-radius:40px;background:rgba(248,248,250,.96);color:#15161a;box-shadow:0 26px 60px -20px rgba(0,0,0,.7);box-sizing:border-box}
+.dg .pl{font-size:36px;font-weight:600;opacity:.6}
+.dg .pline{display:flex;align-items:baseline;gap:30px;margin-top:8px}
+.dg .po{position:relative;font-size:64px;font-weight:700}
+.dg .po i{position:absolute;left:-6px;right:-6px;top:50%;height:8px;border-radius:6px;background:#ff5a4f;transform-origin:0 50%}
+.dg .pv{font-size:128px;font-weight:800;line-height:1;letter-spacing:-.04em;color:#16a34a;transform-origin:0 80%}
+.dg .price.bad .pv{color:#ef4444}
+.dg .tagc{width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.dg .tg{padding:16px 34px;border-radius:60px;border:4px solid #fff;font-size:42px;font-weight:700;background:rgba(14,15,12,.7);white-space:nowrap!important}
+.dg .tg.on{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.dg .ringw{position:relative;width:340px;height:340px}
+.dg .ringw svg{width:340px;height:340px;transform:rotate(-90deg);stroke-width:26px;color:rgba(255,255,255,.28)}
+.dg .ringw .fg{stroke:var(--accent)}
+.dg .rn{position:absolute;left:0;top:0;width:340px;height:340px;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:800;text-shadow:0 4px 18px rgba(0,0,0,.6)}
+.endcard{position:absolute;left:0;top:226px;width:1080px;display:flex;justify-content:center;visibility:hidden;z-index:85}
+.endcard div{display:flex;align-items:center;gap:18px;padding:16px 34px;border-radius:60px;background:var(--accent);color:var(--ink);font-family:KitSans;font-size:44px;font-weight:800;box-shadow:0 18px 44px -14px rgba(0,0,0,.7);white-space:nowrap}
+.endcard span{font-weight:600;opacity:.8}
 /* b-roll: a picture card; the speaker stays on screen around it */
 .broll{position:absolute;border-radius:34px;overflow:hidden;background:#111;border:6px solid var(--accent);box-shadow:0 34px 70px -18px rgba(0,0,0,.7)}
 .broll img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
@@ -148,7 +187,7 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
     g.lines.forEach(l => {
       const line = el("line " + l.style + (l.accent ? " accent" : ""), box), pill = l.style === "pill";
       line.style.fontSize = l.px + "px";
-      if (o.mark && l.style !== "small") tl.fromTo(el("mark", line, undefined, "i"), { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "power3.out" }, Math.max(g.in, l.words[0].start - .1));
+      if ((o.mark || B.cap === "marker") && l.style !== "small" && !pill) tl.fromTo(el("mark", line, undefined, "i"), { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "power3.out" }, Math.max(g.in, l.words[0].start - .1));
       if (pill) tl.fromTo(line, { scale: .5, opacity: 0, filter: "blur(18px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: .38, ease: "back.out(1.5)" }, l.words[0].start - .06);
       l.words.forEach(w => {
         const e = el("", line, w.text, "span");
@@ -269,7 +308,7 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
     root.style.cssText = `left:${g.x}px;top:${g.y}px;width:${g.w}px;height:${g.h}px`;
     const when = (i, n) => g.at + i * span / Math.max(1, n);
     const pop = (e, t, from) => tl.fromTo(e, { opacity: 0, scale: .6, y: 40, ...from }, { opacity: 1, scale: 1, y: 0, x: 0, duration: .36, ease: "back.out(1.7)" }, t);
-    if (g.title && !["search", "stat"].includes(g.kind)) pop(el("h", root, g.title), g.at);
+    if (g.title && !["search", "stat", "profile", "alerts", "ring", "price"].includes(g.kind)) pop(el("h", root, g.title), g.at);
     if (g.kind === "search") {
       const bar = el("bar", root, ""), n = g.title.length, p = { k: 0 };
       pop(bar, g.at);
@@ -316,6 +355,55 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
         el("", r, t, "span");
         pop(r, when(i, items.length), { x: i % 2 ? 260 : -260, y: 0 });
       });
+    } else if (g.kind === "profile") {
+      const c = el("prof", root), top = el("ptop", c), m = g.value.replace(/,/g, "").match(/^(\D*)(\d+)(.*)$/);
+      el("av", top, (g.title.replace(/[^A-Za-z0-9\u0900-\u097f]/g, "")[0] || "A").toUpperCase());
+      el("nm", top, g.title);
+      const st = el("stats", c);
+      [items[0], null, items[1]].forEach((x, k) => {
+        if (k !== 1 && !x) return;
+        const parts = x ? x.match(/^(\S+)\s*(.*)$/) : null, cell = el("cell" + (x ? "" : " hi"), st), n = el("n", cell, x ? parts[1] : g.value);
+        el("l", cell, x ? parts[2] : "followers");
+        if (!x && m && +m[2] > 3) drive(g.at + .3, .9, t => n.textContent = m[1] + Math.round(+m[2] * Math.min(1, t / .9)).toLocaleString("en-US") + m[3]);
+      });
+      pop(c, g.at, { scale: .8 });
+    } else if (g.kind === "alerts") {
+      items.forEach((t, i) => {
+        const r = el("note", root), name = g.title || "Notification";
+        el("ic", r, name[0].toUpperCase());
+        const b = el("nb", r), hd = el("nh", b);
+        el("", hd, name, "b"); el("", hd, "now", "span"); el("nt", b, t);
+        pop(r, when(i, items.length), { y: -90, scale: .9 });
+      });
+    } else if (g.kind === "tiers") {
+      const board = el("tiers", root);
+      items.forEach((t, i) => {
+        const r = el("trow" + (i === g.highlight ? " hi" : ""), board);
+        el("tb t" + i, r, "SABC"[i]); el("tt", r, t);
+        pop(r, when(i, items.length), { x: -220, y: 0, scale: 1 });
+      });
+    } else if (g.kind === "price") {
+      const c = el("price" + (g.bad ? " bad" : ""), root), old = items[0];
+      el("pl", c, g.title || (g.bad ? "Money lost" : "Price"));
+      const line = el("pline", c);
+      if (old) {
+        const o = el("po", line, old);
+        tl.fromTo(el("", o, "", "i"), { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "power2.out" }, g.at + .55);
+        tl.to(o, { opacity: .45, duration: .2 }, g.at + .8);
+      }
+      const v = el("pv", line, g.value);
+      pop(c, g.at, { scale: .8 });
+      tl.fromTo(v, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .4, ease: "back.out(2.2)" }, g.at + (old ? .85 : .25));
+    } else if (g.kind === "tags") {
+      const cloud = el("tagc", root);
+      items.forEach((t, i) => pop(el("tg" + (i === g.highlight || (g.highlight < 0 && i % 2 === 0) ? " on" : ""), cloud, t), when(i, items.length), { y: 50, scale: .5 }));
+    } else if (g.kind === "ring") {
+      const pct = Math.max(1, Math.min(100, parseFloat(g.value.replace(/[^\d.]/g, "")) || 1)), w = el("ringw", root);
+      const art = svg(w, "0 0 300 300", '<circle cx="150" cy="150" r="124"/><circle class="fg" cx="150" cy="150" r="124" pathLength="100" stroke-dasharray="100 100"/>'), n = el("rn", w, "0%");
+      pop(w, g.at);
+      tl.fromTo(art.querySelector(".fg"), { strokeDashoffset: 100 }, { strokeDashoffset: 100 - pct, duration: .9, ease: "none" }, g.at + .2);
+      drive(g.at + .2, .9, t => n.textContent = Math.round(pct * Math.min(1, t / .9)) + "%");
+      if (g.title) pop(el("h", root, g.title), g.at + .25);
     } else if (g.kind === "versus") {
       const line = el("line", root); line.style.gap = "40px";
       items.slice(0, 2).forEach((t, i) => pop(el("side panel" + (i ? " hi" : ""), line, t), when(i, 2), { x: i ? 200 : -200, y: 0 }));
@@ -381,8 +469,23 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
       tl.to(f, { opacity: 0, duration: .32, ease: "sine.out" }, s.end);
       tl.set(f, { visibility: "hidden" }, s.end + .34);
     }
+    if (s.swap === "pop") {  // two frames of the accent colour, then one of white, on the cut
+      const f = el("cover", FRONT);
+      f.style.cssText = "left:0;top:0;width:1080px;height:1920px;z-index:95";
+      tl.set(f, { visibility: "visible" }, s.end - .067);
+      tl.set(f, { backgroundColor: "#fff" }, s.end);
+      tl.set(f, { visibility: "hidden" }, s.end + .04);
+    }
     if (s.end < P.duration - .01) tl.set(box, { visibility: "hidden" }, s.end + tail);
   });
+  if (P.end) {  // the closing call to action
+    const e = el("endcard", FRONT), pill = el("", e);
+    el("", pill, P.end.text, "b");
+    if (P.end.handle) el("", pill, P.end.handle, "span");
+    tl.set(e, { visibility: "visible" }, P.end.at);
+    tl.fromTo(pill, { y: -170, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "back.out(1.6)" }, P.end.at);
+    tl.fromTo(pill, { scale: 1 }, { scale: 1.06, duration: .3, ease: "sine.inOut", yoyo: true, repeat: 1 }, P.end.at + .7);
+  }
   window.lottie = undefined; // GSAP drives Lottie here, so hide it from HyperFrames' own Lottie adapter
   tl.set({}, {}, P.duration);
   window.__timelines = window.__timelines || {};

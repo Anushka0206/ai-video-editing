@@ -104,3 +104,25 @@ The app finds the face and keeps it in the upper centre of the frame. Words may 
 - While the speaker is on screen, keep each line short and do not stack several big words, a graphic and a picture in one scene.
 - Choose a full-screen scene when there is a lot to show, so nothing has to sit on top of the face.
 - Words may lie over the body, stand behind the speaker or partly cross the lower face, but the eyes stay clear.
+
+## Newer tools (from the second set of reference reels)
+Use them like the others: only where the line means it, each at most once.
+- arc_text: a short label or side remark bent over the head.
+- script_accent: the one feeling word of a personal line, written large in italic.
+- sticker_speaker: the speaker with a white sticker outline, to introduce them or for a proud line.
+- speaker_card: the speaker shrinks into a card and 2 or 3 points are listed under it.
+- graphics `profile` (followers, an account), `alerts` (payments or messages coming in) and `ring` (one percentage): only for figures and events the speaker really says.
+
+
+## Transitions (you choose them)
+Give every scene a "transition": how it hands over to the next scene. Choose by what is being said; you are free to use any of them, in any editing style.
+- Speaker scene to speaker scene: punch (a hit on a strong line), defocus (a calm change of thought), flash (a bright moment or a win), through (going deeper into the point), whip (speed, "and then"), glitch (a problem, tech).
+- Into a full-screen scene: circle, wipe, bars.
+- From a full-screen scene back to the speaker: slide_up, iris (attention on the face), shutter, dissolve (soft).
+- "cut": no effect at all, for a sharp or serious line.
+Example: {"template":"speaker_title","first":0,"last":8,"transition":"whip","emphasis":[...]}
+Do not use the same one many times in a row. A scene without a "transition" gets one from the app.
+- neon_word: one glowing word behind the head in a dark room; clone_trio: copies of the speaker for many roles; text_window: the speaker seen through one huge word, for the title.
+- face_hud for AI, the algorithm, being analysed; spotlight_dim for a confession or the quiet main point; duotone_wash for a hard turn; halftone_speaker for a flashback.
+- graphics `tiers` (a ranking), `price` (a cost, saving or loss) and `tags` (qualities or services named quickly).
+

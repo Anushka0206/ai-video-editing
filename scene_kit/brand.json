@@ -4,5 +4,9 @@
   "hindi": "Mukta-ExtraBold.ttf",
   "display": "InterTight.ttf",
   "squeeze": 0.5,
-  "theme": "acid"
+  "theme": "acid",
+  "end_card": {
+    "text": "Follow for more",
+    "handle": ""
+  }
 }

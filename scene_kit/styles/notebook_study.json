@@ -7,7 +7,7 @@
   "amber"
  ],
  "brand": {
-  "cap": "underline",
+  "cap": "marker",
   "bg": "notebook",
   "fx": "tape",
   "grade": "bright_clean"

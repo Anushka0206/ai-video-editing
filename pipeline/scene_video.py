@@ -31,9 +31,10 @@ def safe(band):
 # preferred size, smallest size, letter spacing (em), line height (em), font, weight
 STYLE = dict(small=(66, 48, -.03, 1.2, "sans", 600), big=(158, 92, -.055, 1.0, "sans", 800), serif=(184, 104, -.035, 1.0, "serif", None), pill=(166, 96, -.03, 1.42, "serif", None), display=(300, 96, -.01, .86, "display", 900))
 ZOOM = dict(punch=.16, close_up=.32, pull_back=0.0)
+CARD = (210, 236, 870, 900)  # speaker_card: where the shrunk speaker sits (left, top, right, bottom)
 COVER = ("circle", "wipe", "bars")  # to a full-screen scene: the accent colour takes the frame
 REVEAL = ("slide_up", "iris", "shutter", "dissolve")  # back to the speaker
-SWAP = ("punch", "defocus", "flash", "through", "whip", "glitch")  # from one speaker scene to the next, as in the reference reels
+SWAP = ("punch", "defocus", "flash", "through", "whip", "glitch", "pop")  # from one speaker scene to the next, as in the reference reels
 # how the hero words arrive, in turn, so two scenes of the same kind do not move the same way
 ANIM = {None: ("rise", "blur", "letters"), "speaker_title": ("blur", "rise", "letters"), "fullscreen_text": ("rise", "slam", "letters"), "blur_text": ("blur", "slam"),
         "visual_scene": ("rise", "blur"), "giant_word": ("rise",), "phone_comments": ("blur",)}
@@ -363,11 +364,29 @@ def lay_out(name, item, hero, head, band, brand, W, matte):
         h = hero[0]
         room, most = dict(chart_grow=(900, 260), headline_wall=(900, 330), pull_back_reveal=(540, 320))[name]
         h.update(px=fit(h["text"].upper(), "display", brand, room, most))
-    elif name == "cover_story":
+    elif name in ("cover_story", "neon_word"):
         h = hero[0]
         h.update(px=fit(h["text"].upper(), "display", brand, 940, 430))
         h.update(top=round(max(70, min(head["top"] - h["px"] * .62, 420))))
         item["matte"] = True
+    elif name == "arc_text":
+        h = hero[0]
+        r = round(min(hh + 70, max(hh * .8, head["y"] - 260)))  # clear of the hair when there is room, else behind the head
+        h.update(arc=dict(cx=round(head["x"]), cy=round(head["y"]), r=r, px=max(54, fit(h["text"].upper(), "big", brand, r * 2.5, 120))))
+        item["matte"] = True
+    elif name == "text_window":
+        h = hero[0]
+        px = fit(h["text"].upper(), "display", brand, 1000, 760)
+        h.update(win=dict(px=px, y=round(min(head["y"] + px * .36, SAFE_BOTTOM - 320)), squeeze=brand.get("squeeze", 1)))
+        item.update(edge=True, max_zoom=1.0, front=True, band=safe([round(min(head["y"] + px * .36, SAFE_BOTTOM - 320)) + 70, SAFE_BOTTOM]))
+    elif name == "script_accent":
+        h = hero[0]
+        h.update(px=fit(h["text"], "serif", brand, 860, 190), top=band[0])
+        item.update(front=True, band=safe([round(band[0] + h["px"] * 1.05 + 50), band[1]]))
+    elif name == "speaker_card":
+        for k, h in enumerate(hero):
+            h.update(y=CARD[3] + 40 + k * 98, px=fit(h["text"], "big", brand, 600, 62))
+        item.update(shrink=True, cardbox=list(CARD), max_zoom=1.0, front=True, band=safe([CARD[3] + 46 + len(hero) * 98, SAFE_BOTTOM]))
     elif name == "stack_cards":
         top = 620 - (len(hero) * 170 + (len(hero) - 1) * 26) / 2
         for k, h in enumerate(hero):
@@ -410,7 +429,7 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False):
                 warnings.append(f"{begin:.1f} s: no room beside the face for the picture of {picture.subject}")
         hero = make_heroes(s, m, words, begin)
         column = cutout_column(head, W) if name == "paper_cutout" else None
-        if ("matte" in m.get("needs", ()) and not matte) or (m.get("hero") and not hero) or (name == "paper_cutout" and not column) or (m.get("textfx") and not all(h["text"].isascii() or h["text"].replace("’", "'").isascii() for h in hero)):
+        if ("matte" in m.get("needs", ()) and not matte) or (m.get("hero") and not hero) or (name == "paper_cutout" and not column) or (name == "text_window" and hero and len(hero[0]["text"]) > 8) or ((m.get("textfx") or m.get("latin")) and not all(h["text"].isascii() or h["text"].replace("’", "'").isascii() for h in hero)):
             warnings.append(f"{begin:.1f} s: {name} is not possible here, so the speaker is shown with a title")
             name, hero, column = scene_director.SPEAKER, [], None
             m = kit[name]
@@ -463,11 +482,21 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False):
             item["hero"] = hero
             if item.get("front"):
                 item["groups"] = []
-                for g in make_groups(s.first, last, s, words, item["band"], brand, skip, max_w) if last >= s.first else []:
+                for g in make_groups(s.first, last, SimpleNamespace(emphasis=[]) if echo else s, words, item["band"], brand, skip, max_w) if last >= s.first else []:
                     item["groups"].append(dict(first=g[0]["idx"][0], lines=[dict(style=l["style"], accent=l["accent"], px=l["px"],
                                           words=[dict(i=k, text=show(words[k].text), start=words[k].start) for k in l["idx"]]) for l in g]))
         if name == "green_screen":
             item["matte"] = True  # it has no large words, so lay_out() is not called for it
+        if m.get("look"):  # spotlight, two colours, print dots: the camera draws these on the speaker
+            item["look"] = m["look"]
+        if name == "face_hud":
+            wide, tall_ = head["r"] - head["l"], head["chin"] - head["top"]
+            item["hud"] = [round(head["l"] - .22 * wide), round(max(SAFE_TOP - 60, head["top"] - .38 * tall_)), round(head["r"] + .22 * wide), round(head["chin"] + .08 * tall_)]
+            item["max_zoom"] = 1.04  # the frame must stay on the face
+        if name == "clone_trio":
+            item.update(matte=True, clones=True)
+        if name == "sticker_speaker":
+            item.update(matte=True, outline="hold", burst=[round(head["x"]), round(head["y"])])
         if column:
             item.update(matte=True, shift=column["dx"], col=dict(left=column["left"], width=column["width"]), glow=[round(head["x"] + column["dx"]), round(head["y"])])
         if name == "floating_cards":
@@ -513,7 +542,19 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False):
     covers = reveals = swaps = len(words) % 12  # the transitions take turns; each video starts at another one
     for i, s in enumerate(scenes):
         nxt = scenes[i + 1] if i + 1 < len(scenes) else None
-        if nxt is None:
+        chosen = cut.scenes[i].transition.strip().lower() if i < len(cut.scenes) else ""  # the director's choice comes first
+        if nxt is not None and chosen == "cut":
+            s["exit"] = None
+        elif nxt is not None and nxt["fullscreen"] and chosen in COVER:
+            s["exit"] = chosen
+        elif nxt is not None and not nxt["fullscreen"] and s["fullscreen"] and chosen in REVEAL:
+            s["exit"] = chosen
+            if chosen == "iris":
+                h = face_at(heads, nxt["start"] + .01)
+                s["eye"] = [round(h["x"]), round(h["y"])]
+        elif nxt is not None and not nxt["fullscreen"] and not s["fullscreen"] and chosen in SWAP and nxt["type"] != "outro":
+            s["exit"], s["swap"] = None, chosen
+        elif nxt is None:
             s["exit"] = None
         elif nxt["fullscreen"]:
             last_lines = s["groups"][-1]["lines"] if s["groups"] else []
@@ -559,7 +600,11 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False):
                 warnings.append(f"{v['at']:.1f} s: no free space beside the face for {v['icon']}")
                 del s["visual"]
     cutout = [[s["start"], s["end"]] for s in scenes if s.get("matte")]
-    return dict(version=2, source=cut.source, theme=cut.theme or scene_theme.DEFAULT, width=W, height=H, fps=fps, duration=round(duration, 3), brand=brand, intro=True, scenes=scenes, camera=camera, faces=heads,
+    close, last = brand.get("end_card") or {}, scenes[-1]
+    ending = None
+    if close.get("text") and duration >= 12 and not last["fullscreen"] and not any(k in last for k in ("graphic", "broll", "hero", "visual", "chips", "doodle", "burst")):
+        ending = dict(text=str(close["text"])[:28], handle=str(close.get("handle") or "")[:24], at=round(max(last["start"] + .3, duration - 2.2), 3))
+    return dict(version=2, end=ending, source=cut.source, theme=cut.theme or scene_theme.DEFAULT, width=W, height=H, fps=fps, duration=round(duration, 3), brand=brand, intro=True, scenes=scenes, camera=camera, faces=heads,
                 matte=cutout, zooms=[z.model_dump() | dict(t=words[z.word].start, text=words[z.word].text) for z in cut.zooms], warnings=warnings)
 
 
@@ -570,7 +615,8 @@ def nxt_is_end(s, duration):
 def make_camera(scenes, zooms, words):
     """Keyframes [time, value]. Zooms come from the chosen words; the speaker is already in place when a full-screen scene leaves.
     mono = black and white, shift = pixels the speaker moves sideways, outline = the sticker line around the cutout."""
-    zoom, blur, dim, mono, shift, line, lift, whip, glitch = [], [], [], [], [], [], [], [], []
+    zoom, blur, dim, mono, shift, line, lift, whip, glitch, card, clones = [], [], [], [], [], [], [], [], [], [], []
+    looks_ = dict(spot=[], duo=[], dots=[])
     for i, s in enumerate(scenes):
         if s["fullscreen"]:
             continue
@@ -636,9 +682,17 @@ def make_camera(scenes, zooms, words):
         up = s.get("lift", 0)
         lift += [[on, 0], [on + .34, up], [off - .28, up], [off, 0]] if up else [[on, 0]]
         shift += [[on, 0], [on + .34, dx], [off - .32, dx], [off, 0]] if dx else [[on, 0]]
-        line += [[on, 0], [on + .1, 1], [min(on + .7, off - .3), 1], [min(on + 1.0, off), 0]] if s.get("outline") else [[on, 0]]
+        if s.get("outline") == "hold":  # the sticker line stays for the whole scene
+            line += [[on, 0], [on + .12, 1], [off - .12, 1], [off, 0]]
+        else:
+            line += [[on, 0], [on + .1, 1], [min(on + .7, off - .3), 1], [min(on + 1.0, off), 0]] if s.get("outline") else [[on, 0]]
+        card += [[on, 0], [on + .4, 1], [off - .3, 1], [off, 0]] if s.get("shrink") else [[on, 0]]
+        clones += [[on, 0], [on + .4, 1], [off - .25, 1], [off, 0]] if s.get("clones") else [[on, 0]]
+        for key, keys in looks_.items():  # spotlight fades, the print looks snap on the cut
+            fade = .35 if key == "spot" else .05
+            keys += [[on, 0], [on + fade, 1], [off - fade, 1], [off, 0]] if s.get("look") == key else [[on, 0]]
     clean = lambda keys: [[round(max(0, t), 3), round(v, 3)] for t, v in keys]
-    return dict(zoom=clean(zoom), blur=clean(blur), dim=clean(dim), mono=clean(mono), shift=clean(shift), outline=clean(line), lift=clean(lift), whip=clean(whip), glitch=clean(glitch))
+    return dict(zoom=clean(zoom), blur=clean(blur), dim=clean(dim), mono=clean(mono), shift=clean(shift), outline=clean(line), lift=clean(lift), whip=clean(whip), glitch=clean(glitch), card=clean(card), clones=clean(clones), **{k: clean(v) for k, v in looks_.items()})
 
 
 def value(keys, t):
@@ -675,7 +729,7 @@ def write_project(plan, folder, layer="front", preview=False):
             shutil.copy(src, project / "assets" / "broll" / f"{k}{src.suffix}")
             s = {**s, "broll": {**s["broll"], "src": f"assets/broll/{k}{src.suffix}"}}
         pages.append(s)
-    data = dict(brand=brand, scenes=pages, duration=plan["duration"], intro=plan.get("intro", False))
+    data = dict(brand=brand, scenes=pages, duration=plan["duration"], intro=plan.get("intro", False), end=plan.get("end"))
     if preview:
         data.update(camera=plan["camera"], faces=plan["faces"], fps=plan["fps"])
     data["scenes"] = [{**s, "visual": {**s["visual"], "lottie": scene_library.lottie(s["visual"]["icon"])}} if s.get("visual", {}).get("emoji") else s for s in data["scenes"]]
@@ -706,9 +760,47 @@ def covered(plan):
 # colour grades of the speaker: (gamma, blue green red, saturation, lift, vignette)
 GRADES = dict(natural=(1.12, (.93, .98, 1.04), 1.0, 0, .42), crimson_film=(1.18, (.86, .9, 1.1), .86, 4, .55), bright_clean=(.94, (1.02, 1.0, 1.0), 1.02, 8, .18),
               cool_night=(1.16, (1.14, .98, .88), 1.05, 2, .5), faded=(1.0, (.9, .98, 1.02), .76, 22, .3), mono_warm=(1.1, (.9, .98, 1.05), .22, 6, .5),
-              punchy=(1.2, (.96, 1.0, 1.04), 1.3, -6, .4), vivid=(1.06, (.98, 1.02, 1.05), 1.42, 0, .25), sepia=(1.05, (.74, .93, 1.1), .3, 16, .45),
+              punchy=(1.2, (.96, 1.0, 1.04), 1.12, -6, .4), vivid=(1.06, (.99, 1.01, 1.02), 1.12, 0, .25), sepia=(1.05, (.74, .93, 1.1), .3, 16, .45),
               mono=(1.2, (1.0, 1.0, 1.0), 0.0, -4, .55), warm=(1.05, (.86, .99, 1.1), 1.08, 6, .34), golden=(1.0, (.76, .99, 1.14), 1.12, 8, .4),
               lofi=(1.04, (1.1, .9, 1.02), .82, 18, .36))
+
+
+def styled(img, key, amount, face, ink, accent):
+    """A look on the speaker's picture, mixed in by amount 0..1. spot: dark room, light on the face. duo: two colours of the theme. dots: printed halftone."""
+    H, W = img.shape[:2]
+    if key == "spot":
+        yy, xx = np.ogrid[0:H, 0:W]
+        d = ((xx - face["x"]) / (W * .5)) ** 2 + ((yy - face["y"]) / (H * .3)) ** 2
+        light_ = 1 - amount * .82 * np.clip((d - .25) / 1.1, 0, 1) ** .7
+        return (img * light_[..., None]).astype(np.uint8)
+    grey = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    if key == "duo":
+        ramp = (np.arange(256) / 255.0) ** .85
+        lut = np.clip(np.float32(ink)[None] * (1 - ramp[:, None]) * .9 + np.float32(accent)[None] * ramp[:, None] * 1.05, 0, 255).astype(np.uint8)
+        look = lut[grey]
+    else:  # dots: each 14 px cell holds one dot, larger where the picture is darker
+        cell = 14
+        yy, xx = np.mgrid[0:H, 0:W]
+        u, v = (xx + yy) % cell - cell / 2, (xx - yy) % cell - cell / 2
+        mask = np.hypot(u, v) / (cell * .72) < 1 - cv2.GaussianBlur(grey, (0, 0), 3).astype(np.float32) / 255 * 1.05
+        look = np.where(mask[..., None], np.uint8(ink), np.uint8([226, 236, 240]))
+    return cv2.addWeighted(img, 1 - amount, look.astype(np.uint8), amount, 0)
+
+
+def carded(img, c, face, ground):
+    """speaker_card: the speaker's picture shrunk into a rounded card on the dark stage. c runs from 0 (full frame) to 1 (card)."""
+    H, W = img.shape[:2]
+    s = 1 - c * .38
+    cx, cy = face["x"] + (W / 2 - face["x"]) * c, face["y"] + ((CARD[1] + CARD[3]) / 2 - 20 - face["y"]) * c
+    small = cv2.warpAffine(img, np.float32([[s, 0, cx - s * face["x"]], [0, s, cy - s * face["y"]]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101)
+    x0, y0, x1, y1 = (round(a * c + b * (1 - c)) for a, b in zip(CARD, (0, 0, W, H)))
+    r, mask = round(46 * c), np.zeros((H, W), np.uint8)
+    cv2.rectangle(mask, (x0 + r, y0), (x1 - r, y1), 255, -1)
+    cv2.rectangle(mask, (x0, y0 + r), (x1, y1 - r), 255, -1)
+    for px, py in ((x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)):
+        cv2.circle(mask, (px, py), r, 255, -1, cv2.LINE_AA)
+    m = cv2.merge([mask] * 3)
+    return cv2.add(cv2.multiply(small, m, scale=1 / 255), cv2.multiply(ground, cv2.bitwise_not(m), scale=1 / 255))
 
 
 def speaker_frames(video, plan, back=None, model=None, matte=None):
@@ -728,15 +820,31 @@ def speaker_frames(video, plan, back=None, model=None, matte=None):
         matte = scene_matte.Matte(model)
     behind = media.frames(back, fps, W, H, "bgra") if back else None
     bright = light.measure(video)
-    bright_curve = light.curve(bright) if bright < 1 else None
-    print(f"        lighting: {'dark video, brightened' if bright < 1 else 'fine, left as it is'} (gamma {bright})")
+    bright_curve = light.curve(bright) if bright != 1 else None
+    white, keep = light.colour(video)
+    white_lut = np.dstack([np.uint8(np.clip(np.arange(256) * c + .5, 0, 255)) for c in white]) if white else None
+    if white or keep < 1:  # a yellow room light: the style's own warm tint is halved too
+        gains = tuple(1 + (c - 1) * .5 for c in gains)
+        saturation = min(saturation, 1.0)
+        print(f"        colour: yellow light toned down (white balance {white}, orange keeps {keep})")
+    if white or keep < 1 or bright_curve is not None:  # dull footage: darken the edges less
+        vignette = cv2.merge([np.uint8((1 - (1 - v) * .5) * 255)] * 3)
+    print(f"        lighting: {'dark video, brightened' if bright < 1 else 'too bright, toned down' if bright > 1 else 'fine, left as it is'} (gamma {bright})")
     accent = [int(plan["brand"]["accent"][k:k + 2], 16) for k in (5, 3, 1)]
+    ink = [int(plan["brand"]["ink"][k:k + 2], 16) for k in (5, 3, 1)]
+    glow = np.exp(-(((xx - W / 2) / 620) ** 2 + ((yy - 560) / 760) ** 2))[..., None]  # speaker_card's stage: dark, with a soft light of the accent colour
+    stage = np.clip(np.float32(ink) * .55 + 14 + np.float32(accent) * .2 * glow, 0, 255).astype(np.uint8)
+    stickers = [(s["start"], s["end"]) for s in plan["scenes"] if s.get("outline") == "hold"]
 
     def draw(job):
         i, frame = job
         t = i / fps
         if any(a < t < b for a, b in hidden):
             return None
+        if white_lut is not None:
+            frame = cv2.LUT(frame, white_lut)
+        if keep < 1:
+            frame = light.calm(frame, keep)
         if bright_curve is not None:  # badly lit footage is lifted first, so every style's grade starts from a good picture
             frame = cv2.LUT(frame, bright_curve)
         f, z = face_at(plan["faces"], t), value(cam["zoom"], t)
@@ -767,7 +875,13 @@ def speaker_frames(video, plan, back=None, model=None, matte=None):
         if saturation != 1:
             img = cv2.addWeighted(img, saturation, cv2.cvtColor(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY), cv2.COLOR_GRAY2BGR), 1 - saturation, 0)
         img = cv2.multiply(cv2.LUT(img, lut), vignette, scale=1 / 255)
-        return cv2.addWeighted(img, 1, grain[i % 6], 1, -128)
+        img = cv2.addWeighted(img, 1, grain[i % 6], 1, -128)
+        for key in ("spot", "duo", "dots"):
+            amount = value(cam.get(key, []), t)
+            if amount > .01:
+                img = styled(img, key, amount, f, ink, accent)
+        boxed = value(cam.get("card", []), t)
+        return carded(img, boxed, f, stage) if boxed > .004 else img
 
     def finish(i, img, layer):
         """One at a time and in order: the matte remembers the frame before."""
@@ -779,11 +893,18 @@ def speaker_frames(video, plan, back=None, model=None, matte=None):
         if grey > .01:
             img = scene_matte.grey(img, grey)
         if alpha is not None:
+            plain = img
             if layer is not None and layer[..., 3].any():
                 img = scene_matte.under(img, layer, alpha)
+            crowd = value(cam.get("clones", []), t)
+            if crowd > .02:
+                img = scene_matte.clones(img, plain, alpha, face_at(plan["faces"], t), crowd)
             ring = value(cam.get("outline", []), t)
             if ring > .02:
-                img = scene_matte.outline(img, alpha, accent, ring)
+                sticker = any(a <= t < b for a, b in stickers)
+                f = face_at(plan["faces"], t)
+                tall_ = f["chin"] - f["top"]
+                img = scene_matte.outline(img, alpha, [255, 255, 255] if sticker else accent, ring, 12 if sticker else 7, (f["chin"] + 1.1 * tall_, f["chin"] + 2.0 * tall_) if sticker else None)
         elif matte:
             matte.reset()
         return img.tobytes()
@@ -855,7 +976,7 @@ def check(final, video, layer, plan, words, rules, sheet):
             empty[k] = False
         if k is not None and not plan["scenes"][k]["fullscreen"]:
             s = plan["scenes"][k]
-            if s["start"] + .4 < t < s["end"] - .4 and max((alpha[:, :9] > 235).sum(), (alpha[:, -9:] > 235).sum()) > 3:
+            if not s.get("edge") and s["start"] + .4 < t < s["end"] - .4 and max((alpha[55:360, :9] > 235).sum(), (alpha[55:360, -9:] > 235).sum()) > 3:
                 wide[k] = wide.get(k, 0) + 1
     if count < plan["duration"] * fps - 2:
         fails.append(f"the graphics have {count} frames, expected {plan['duration'] * fps:.0f}")

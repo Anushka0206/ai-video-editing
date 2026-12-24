@@ -17,6 +17,7 @@ Scene mode (full-screen type, phone, blur and zoom, cut by the AI):
 import argparse
 import hashlib
 import random
+import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -71,6 +72,19 @@ def remember(style):
     write_json(path, (read_json(path) if path.exists() else [])[-50:] + [make_plan.combo(style)])
 
 
+def enhance_picture(video):
+    """Steadier, cleaner, brighter picture (tools/enhance), sound untouched. The original is used when the tool fails."""
+    better = ROOT / "output" / "_enhanced" / f"{video.stem}.mp4"  # same name, so the run folder is named as before
+    if not (better.exists() and better.stat().st_mtime > video.stat().st_mtime):
+        try:  # its own process: its errors end only itself
+            step("0 stabilise and enhance picture", subprocess.run, [sys.executable, str(ROOT / "tools" / "enhance" / "enhance.py"), "--video", str(video), "--out", str(better),
+                 "--tools", "denoise", "stabilize"], check=True)
+        except (subprocess.CalledProcessError, OSError) as e:
+            print(f"        picture could not be enhanced, the original is used ({e})")
+            better.unlink(missing_ok=True)
+            return video
+    return better
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video", required=True, type=Path)
@@ -115,6 +129,8 @@ def main():
         if a.scenes_file or a.lut or a.from_plan or a.encode or a.stills or a.back:
             ap.error("--mode edit does not use --scenes-file, --lut, --from-plan, --encode, --stills or --back")
         return edit_mode.run(a, schema.load_rules(), step, analyse_cached, schema.load_ai, schema.load_env, transcribe, schema.Timing)
+    if a.mode == "scenes" and not a.timing and not a.scenes_file:
+        a.video = enhance_picture(a.video)  # before the words are taken and before the director sees anything
     if a.timing:
         wrong = transcribe.mismatch(read_json(a.timing), a.video)
         if wrong:

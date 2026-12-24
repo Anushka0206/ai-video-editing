@@ -1,0 +1,4 @@
+.nwdim{position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(4,5,10,.64)}
+.nwword{position:absolute;left:0;width:1080px;display:flex;justify-content:center;opacity:0}
+.nwword .disp{color:#fff;text-shadow:0 0 12px #fff,0 0 34px var(--accent),0 0 80px var(--accent),0 0 150px var(--accent)}
+.neon_word .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

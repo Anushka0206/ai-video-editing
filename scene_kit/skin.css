@@ -52,3 +52,4 @@
 .fx-ticker i.b{top:86px;height:12px;background:#fff}
 .fx-progress i{left:0;top:0;width:1080px;height:18px;background:var(--accent);transform-origin:0 50%}
 .fx-stickers i{font:900 110px/1 KitSans;color:var(--accent);-webkit-text-stroke:12px #fff;paint-order:stroke fill;text-shadow:0 8px 16px rgba(0,0,0,.4)}
+#root.cap-marker .type .line:not(.small):not(.pill) span{color:var(--ink);text-shadow:none}

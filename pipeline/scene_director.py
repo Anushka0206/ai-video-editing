@@ -30,6 +30,7 @@ class Scene(BaseModel):
     last: int = Field(ge=0)
     emphasis: list[Emphasis] = []
     quote: Optional[WordSpan] = None
+    transition: str = ""  # how this scene hands over to the next one, chosen by the director
     reason: str = ""
 
 
@@ -187,12 +188,13 @@ def add_effects(cut, words, kit, least=2):
 
 ENRICH = """You finish the edit of a talking-head reel that is still too plain. You get the talk, the scenes with their words, which scenes are free, and what is missing.
 Add motion graphics and motion scenes so the viewer SEES what is said, as the owner's reference reels do. Use only ideas the speaker really says, in their own words; never invent facts or numbers.
-Graphics go on free scenes (word = the word number where the diagram appears, inside that scene). Choose the kind by meaning: a list or a to-do -> checklist; two ways, before and after -> versus; steps or cause and effect -> flow; a count or a round -> progress; one figure -> stat; a search -> search; a message or what people say -> cards.
-Scene changes also go on free scenes only: paper_cutout for a turning or announcing line, fullscreen_text for the strongest conclusion, stack_cards for 2 to 4 short items, and the moving-type templates (typewriter, font_wave, font_letters, type_spread, scramble_swap, text_roll) when the meaning matches; and up to three of the big effects, only where the words earn them: orbit, couch_wall, ui_world, framework, chart_grow, headline_wall, pull_back_reveal, cover_story, green_screen, doodle_boil. A stat is only for a figure the speaker states and that is worth seeing big. A scene gets either a graphic or a new template, not both. Leave some scenes as they are.
+Graphics go on free scenes (word = the word number where the diagram appears, inside that scene). Choose the kind by meaning: a list or a to-do -> checklist; two ways, before and after -> versus; steps or cause and effect -> flow; a count or a round -> progress; one figure -> stat; a search -> search; a message or what people say -> cards; followers or an account -> profile; payments or messages coming in -> alerts; one percentage -> ring; a ranking -> tiers; a cost, saving or loss -> price; qualities or services named quickly -> tags.
+Scene changes also go on free scenes only: paper_cutout for a turning or announcing line, fullscreen_text for the strongest conclusion, stack_cards for 2 to 4 short items, and the moving-type templates (typewriter, font_wave, font_letters, type_spread, scramble_swap, text_roll) when the meaning matches; and up to three of the big effects, only where the words earn them: orbit, couch_wall, ui_world, framework, chart_grow, headline_wall, pull_back_reveal, cover_story, green_screen, doodle_boil, arc_text, sticker_speaker, speaker_card, neon_word, clone_trio, text_window, face_hud, duotone_wash, halftone_speaker; script_accent and spotlight_dim are light and may be used more freely. A stat is only for a figure the speaker states and that is worth seeing big. A scene gets either a graphic or a new template, not both. Leave some scenes as they are.
 Return one JSON object only:
 {"graphics":[{"word":0,"kind":"checklist","title":"","items":["",""],"value":"","highlight":-1,"bad":false}],"scenes":[{"number":0,"template":"paper_cutout","emphasis":[{"first":0,"last":1,"style":"big"}]}]}"""
 EXTRA = ("paper_cutout", "fullscreen_text", "stack_cards", "typewriter", "font_wave", "font_letters", "type_spread", "scramble_swap", "text_roll",
-         "orbit", "couch_wall", "ui_world", "framework", "chart_grow", "headline_wall", "pull_back_reveal", "cover_story", "green_screen", "doodle_boil")
+         "orbit", "couch_wall", "ui_world", "framework", "chart_grow", "headline_wall", "pull_back_reveal", "cover_story", "green_screen", "doodle_boil",
+         "arc_text", "script_accent", "sticker_speaker", "speaker_card", "neon_word", "clone_trio", "text_window", "face_hud", "spotlight_dim", "duotone_wash", "halftone_speaker")
 SHOWPIECES = 3  # at most this many of the big effects in one video, each once, so the edit keeps its own style
 
 
