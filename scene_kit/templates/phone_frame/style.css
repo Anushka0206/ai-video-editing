@@ -1,0 +1,9 @@
+.phf{position:absolute;box-sizing:border-box;border:14px solid #0b0b0d;border-radius:74px;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 40px 80px -30px #000;opacity:0}
+.phf .notch{position:absolute;left:50%;top:14px;width:150px;height:34px;margin-left:-75px;border-radius:20px;background:#0b0b0d}
+.phf .rec{position:absolute;left:34px;bottom:30px;padding-left:30px;font:800 30px/1 KitSans;letter-spacing:.1em;color:#fff}
+.phf .rec::before{content:"";position:absolute;left:0;top:3px;width:22px;height:22px;border-radius:50%;background:#ff3b30}
+.phf .tm{position:absolute;right:34px;bottom:30px;font:700 30px/1 KitSans;letter-spacing:.08em;color:#fff}
+.phf .vf{position:absolute;width:56px;height:56px;border:5px solid #fff;opacity:.85}
+.phf .tl{left:30px;top:70px;border-right:0;border-bottom:0}.phf .tr{right:30px;top:70px;border-left:0;border-bottom:0}
+.phf .bl{left:30px;bottom:86px;border-right:0;border-top:0}.phf .br{right:30px;bottom:86px;border-left:0;border-top:0}
+.phone_frame .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

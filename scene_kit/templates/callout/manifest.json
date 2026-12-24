@@ -1,0 +1,20 @@
+{
+ "name": "callout",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.3,
+  5
+ ],
+ "use_for": "A label box stands beside the speaker with a thin line pointing at them, like a note on a diagram. Use to name who the speaker is, what they do, or a fact about them ('the founder', '18 years old', 'editor for 5 years'). 1 emphasis of 1 to 3 words."
+}

@@ -1,0 +1,23 @@
+{
+ "name": "story_scene",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": true,
+ "under_face": false,
+ "band": [
+  1010,
+  1440
+ ],
+ "world": true,
+ "needs": [
+  "picture"
+ ],
+ "seconds": [
+  1.8,
+  6
+ ],
+ "use_for": "A photograph or illustration fills the whole frame and slowly moves, with the sentence over a dark band at the bottom. Use when the speaker tells a story or describes a place, a scene or a moment that can be shown: give a broll for a word of this scene and the picture becomes the scene. Once or twice."
+}

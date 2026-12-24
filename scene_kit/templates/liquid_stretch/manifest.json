@@ -1,0 +1,21 @@
+{
+ "name": "liquid_stretch",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "showpiece": true,
+ "use_for": "One word stretches tall and wobbles like liquid, each letter on its own. Use for growth, goals, energy, something that keeps rising. 1 emphasis of 1 word. Once."
+}

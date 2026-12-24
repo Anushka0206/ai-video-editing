@@ -16,7 +16,9 @@
  "swap": [
   "through",
   "defocus",
-  "punch"
+  "punch",
+  "liquid",
+  "morph"
  ],
  "cover": [
   "circle",

@@ -1,0 +1,20 @@
+{
+ "name": "chalkboard",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": true,
+ "band": [
+  500,
+  1230
+ ],
+ "under_face": false,
+ "world": true,
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "A full-screen chalkboard on which the sentence is written in chalk, hanging by a string. Use for a fact, a definition, a rule or a small lesson. Once."
+}

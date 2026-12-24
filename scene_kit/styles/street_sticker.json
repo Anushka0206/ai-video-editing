@@ -16,7 +16,8 @@
  "swap": [
   "punch",
   "whip",
-  "flash"
+  "flash",
+  "tear"
  ],
  "cover": [
   "circle",

@@ -1,0 +1,25 @@
+{
+ "name": "depth_words",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "needs": [
+  "matte"
+ ],
+ "hero": "all",
+ "most": 3,
+ "seconds": [
+  1.8,
+  5.5
+ ],
+ "use_for": "Words stand at different depths: the first one large behind the speaker, the others in front at the sides. Use when the speaker names 2 or 3 things that surround them or a sentence about 'behind' and 'in front'. Give 2 or 3 emphasis spans of 1 word. Once."
+}

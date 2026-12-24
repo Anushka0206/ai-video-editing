@@ -1,0 +1,22 @@
+{
+ "name": "playing_cards",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": true,
+ "band": [
+  1190,
+  1440
+ ],
+ "under_face": false,
+ "world": true,
+ "hero": "all",
+ "most": 3,
+ "seconds": [
+  2,
+  6
+ ],
+ "use_for": "A dark table on which playing cards are dealt, one card for each thing named. Use for roles, choices, chances or options ('writer, editor, marketer'). Give 2 or 3 emphasis spans of 1 or 2 words. Once."
+}

@@ -1,1 +1,2 @@
 .halftone_speaker .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.8)}
+.lookshade{position:absolute;left:0;width:1080px;height:760px;background:linear-gradient(180deg,transparent 0,rgba(0,0,0,.72) 22%,rgba(0,0,0,.72) 70%,transparent 100%)}

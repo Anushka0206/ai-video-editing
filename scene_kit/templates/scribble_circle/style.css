@@ -1,0 +1,4 @@
+.hw2{position:absolute;left:0;width:1080px;display:flex;justify-content:center;align-items:center;opacity:0}
+.hw2 .disp{color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.7)}
+.hw2.sc svg{position:absolute;left:40px;top:-22%;width:1000px;height:144%;color:var(--accent);stroke-width:9px;overflow:visible}
+.scribble_circle .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

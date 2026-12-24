@@ -1,0 +1,21 @@
+{
+ "name": "metal_text",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "showpiece": true,
+ "use_for": "One word in shining gold letters with a light sweeping across it. Use for money, winning, premium, the best, a prize or a record. 1 emphasis of 1 word. Once."
+}

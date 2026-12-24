@@ -19,7 +19,9 @@
   "punch",
   "whip",
   "glitch",
-  "pop"
+  "pop",
+  "strips",
+  "tilt"
  ],
  "cover": [
   "bars",

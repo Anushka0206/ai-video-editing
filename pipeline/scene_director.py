@@ -78,6 +78,8 @@ class SceneCut(BaseModel):
     brolls: list[Broll] = []
     graphics: list[Graphic] = []
     theme: Optional[str] = None
+    design: dict = {}  # the look the director chose itself: theme, grade, captions, background
+    effects: list = []  # animated elements the director made up (pipeline/custom.py)
     analysis: Optional[dict] = None  # what the director understood about the whole video before editing
     warnings: list[str] = []
 
@@ -146,7 +148,8 @@ def parse(text):
                 notes.append(f"{name[:-1]} {i + 1} is invalid and was skipped")
     if not out["scenes"]:
         raise ValueError("no valid scenes in the answer")
-    return SceneCut(**out, theme=raw["theme"] if isinstance(raw.get("theme"), str) else None), notes
+    made = {k: raw[k] for k, t in (("design", dict), ("effects", list)) if isinstance(raw.get(k), t)}
+    return SceneCut(**out, **made, theme=raw["theme"] if isinstance(raw.get("theme"), str) else None), notes
 
 
 def icon_ok(icon):
@@ -188,13 +191,13 @@ def add_effects(cut, words, kit, least=2):
 
 ENRICH = """You finish the edit of a talking-head reel that is still too plain. You get the talk, the scenes with their words, which scenes are free, and what is missing.
 Add motion graphics and motion scenes so the viewer SEES what is said, as the owner's reference reels do. Use only ideas the speaker really says, in their own words; never invent facts or numbers.
-Graphics go on free scenes (word = the word number where the diagram appears, inside that scene). Choose the kind by meaning: a list or a to-do -> checklist; two ways, before and after -> versus; steps or cause and effect -> flow; a count or a round -> progress; one figure -> stat; a search -> search; a message or what people say -> cards; followers or an account -> profile; payments or messages coming in -> alerts; one percentage -> ring; a ranking -> tiers; a cost, saving or loss -> price; qualities or services named quickly -> tags.
-Scene changes also go on free scenes only: paper_cutout for a turning or announcing line, fullscreen_text for the strongest conclusion, stack_cards for 2 to 4 short items, and the moving-type templates (typewriter, font_wave, font_letters, type_spread, scramble_swap, text_roll) when the meaning matches; and up to three of the big effects, only where the words earn them: orbit, couch_wall, ui_world, framework, chart_grow, headline_wall, pull_back_reveal, cover_story, green_screen, doodle_boil, arc_text, sticker_speaker, speaker_card, neon_word, clone_trio, text_window, face_hud, duotone_wash, halftone_speaker; script_accent and spotlight_dim are light and may be used more freely. A stat is only for a figure the speaker states and that is worth seeing big. A scene gets either a graphic or a new template, not both. Leave some scenes as they are.
+Graphics go on free scenes (word = the word number where the diagram appears, inside that scene). Choose the kind by meaning: a list or a to-do -> checklist; two ways, before and after -> versus; steps or cause and effect -> flow; a count or a round -> progress; one figure -> stat; a search -> search; a message or what people say -> cards; followers or an account -> profile; payments or messages coming in -> alerts; one percentage -> ring; a ranking -> tiers; a cost, saving or loss -> price; qualities or services named quickly -> tags; seconds or a deadline -> timer; days or weeks -> calendar; a level or a change of state -> slider; what someone wrote and the reply -> chat; a phone call -> call; a share of people -> people; connected things -> nodes; three risks or benefits -> hexes; a numbered tutorial step -> steps; a prompt or command -> prompt; colours -> swatches; an AI voice -> voice; a set of options -> fan; a video or article referred to -> source; a book -> book; a quoted post -> post; results in numbers -> dashboard; click, comment or follow -> button; projects or files -> folders; the speaker's own videos or posts -> frames; brands or clients named -> logos; one person among others -> faces; videos or thumbnails talked about -> thumbs; a process that can be seen -> photo_steps.
+Scene changes also go on free scenes only: paper_cutout for a turning or announcing line, fullscreen_text for the strongest conclusion, stack_cards for 2 to 4 short items, and the moving-type templates (typewriter, font_wave, font_letters, type_spread, scramble_swap, text_roll) when the meaning matches; and up to three of the big effects, only where the words earn them: orbit, couch_wall, ui_world, framework, chart_grow, headline_wall, pull_back_reveal, cover_story, green_screen, doodle_boil, arc_text, sticker_speaker, speaker_card, neon_word, clone_trio, text_window, face_hud, duotone_wash, halftone_speaker, ring_text, floor_text, metal_text, extruded_word, liquid_stretch, phone_frame, avatar_timeline, split_screen; echo_stack; the full-screen worlds chalkboard, clipboard_note, cinema_screen, sky_world and playing_cards; ribbon_text, depth_words, freeze_frame, cinema_strip; tape_label, side_text, outline_echo, selection_box and callout are light; script_accent, outline_fill, scribble_circle, strike_replace and spotlight_dim are light and may be used more freely. A stat is only for a figure the speaker states and that is worth seeing big. A scene gets either a graphic or a new template, not both. Leave some scenes as they are.
 Return one JSON object only:
 {"graphics":[{"word":0,"kind":"checklist","title":"","items":["",""],"value":"","highlight":-1,"bad":false}],"scenes":[{"number":0,"template":"paper_cutout","emphasis":[{"first":0,"last":1,"style":"big"}]}]}"""
 EXTRA = ("paper_cutout", "fullscreen_text", "stack_cards", "typewriter", "font_wave", "font_letters", "type_spread", "scramble_swap", "text_roll",
          "orbit", "couch_wall", "ui_world", "framework", "chart_grow", "headline_wall", "pull_back_reveal", "cover_story", "green_screen", "doodle_boil",
-         "arc_text", "script_accent", "sticker_speaker", "speaker_card", "neon_word", "clone_trio", "text_window", "face_hud", "spotlight_dim", "duotone_wash", "halftone_speaker")
+         "arc_text", "script_accent", "sticker_speaker", "speaker_card", "neon_word", "clone_trio", "text_window", "face_hud", "spotlight_dim", "duotone_wash", "halftone_speaker", "ring_text", "floor_text", "outline_fill", "metal_text", "scribble_circle", "extruded_word", "liquid_stretch", "strike_replace", "phone_frame", "avatar_timeline", "split_screen", "chalkboard", "clipboard_note", "cinema_screen", "tape_label", "echo_stack", "side_text", "sky_world", "playing_cards", "ribbon_text", "outline_echo", "depth_words", "selection_box", "callout", "freeze_frame", "cinema_strip", "story_scene")
 SHOWPIECES = 3  # at most this many of the big effects in one video, each once, so the edit keeps its own style
 
 
@@ -605,7 +608,7 @@ def repair(cut, words, kit, recent=(), icons=True):
     brolls = [b for b in brolls if not any(s.first <= b.word <= s.last and (kit[s.template].get("textfx") or kit[s.template].get("showpiece")) for s in whole)]
     for b in brolls:  # a picture card needs the speaker on screen and nothing large around them
         s = next((s for s in whole if s.first <= b.word <= s.last), None)
-        if s and not s.quote and s.template not in (SPEAKER, "blur_text"):
+        if s and not s.quote and s.template not in (SPEAKER, "blur_text", "story_scene"):  # story_scene shows the picture itself
             s.template = SPEAKER
     graphics, taken_scenes = [], set()
     for g in graphic.choose([g.model_dump() for g in cut.graphics], words):
@@ -644,7 +647,7 @@ def repair(cut, words, kit, recent=(), icons=True):
         close += z.move == "close_up"
         zooms.append(z if z.move != "close_up" or close <= 2 else z.model_copy(update=dict(move="punch")))
         last = words[z.word].start
-    return SceneCut(look=cut.look, source=cut.source, theme=cut.theme, analysis=cut.analysis, scenes=whole, zooms=zooms, visuals=visuals, brolls=brolls, graphics=graphics, warnings=cut.warnings + notes)
+    return SceneCut(look=cut.look, source=cut.source, theme=cut.theme, design=cut.design, effects=cut.effects, analysis=cut.analysis, scenes=whole, zooms=zooms, visuals=visuals, brolls=brolls, graphics=graphics, warnings=cut.warnings + notes)
 
 
 def by_rules(words, kit):
@@ -781,7 +784,7 @@ def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recen
     best, issues = None, []
     try:
         for attempt in range(2):
-            extra = "" if best is None else ("\n\nYour previous answer:\n" + json.dumps(best.model_dump(include={"theme", "scenes", "zooms", "visuals", "brolls", "graphics"}), ensure_ascii=False)
+            extra = "" if best is None else ("\n\nYour previous answer:\n" + json.dumps(best.model_dump(include={"theme", "design", "effects", "scenes", "zooms", "visuals", "brolls", "graphics"}), ensure_ascii=False)
                                               + "\n\nCorrect these problems and return the complete JSON again:\n- " + "\n- ".join(issues[:25]))
             cut, notes = parse(call(user + extra, cfg, system=guide))
             found = problems(cut, words, kit, icons) + notes

@@ -1,0 +1,3 @@
+.tapew{position:absolute;left:0;width:1080px;display:flex;justify-content:center}
+.tape{padding:.16em .5em .2em;background:#efe6cf;color:#1b1a17;font-family:KitSans;font-weight:800;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.65);clip-path:polygon(0 8%,3% 0,6% 9%,9% 1%,12% 8%,100% 0,100% 92%,97% 100%,94% 91%,91% 99%,88% 92%,0 100%);opacity:0}
+.tape_label .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

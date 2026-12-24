@@ -142,3 +142,153 @@ def test_ranking_price_and_tags_need_their_content():
 def test_every_new_template_is_offered_to_the_second_pass():
     for name in ("arc_text", "script_accent", "sticker_speaker", "speaker_card", "neon_word", "clone_trio", "text_window", "face_hud", "spotlight_dim", "duotone_wash", "halftone_speaker"):
         assert name in KIT and name in sd.EXTRA and name in sd.ENRICH
+
+
+def test_fourth_batch_templates_are_laid_out(rules):
+    scenes = [one("ring_text", "they", "friend", "podcast"), one("floor_text", "honestly", "time", "lonely"), one("metal_text", "this", "day", "day"),
+              one("outline_fill", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.repair(sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[])), TALK, KIT)
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    ring, floor, metal, fill, _ = p["scenes"]
+    assert [s["type"] for s in p["scenes"]][:4] == ["ring_text", "floor_text", "metal_text", "outline_fill"]
+    r = ring["hero"][0]["ring"]
+    assert ring["matte"] and r["cy"] - r["r"] - r["px"] >= 40 and r["times"] >= 1
+    assert floor["hero"][0]["lines"] and floor["band"][0] >= floor["hero"][0]["top"] + 200
+    for s in (metal, fill):
+        assert s["hero"][0]["top"] + s["hero"][0]["px"] * .86 <= s["band"][0] and s["band"][1] <= sv.SAFE_BOTTOM
+    html = sv.write_project(p, __import__("pathlib").Path(__import__("tempfile").mkdtemp())).joinpath("index.html").read_text(encoding="utf-8")
+    assert all(f"T.{n} =" in html for n in ("ring_text", "floor_text", "metal_text", "outline_fill"))
+
+
+def test_fourth_batch_diagrams_need_their_content():
+    w = lambda i, kind, **k: dict(word=i, kind=kind, **k)
+    good = [w(1, "timer", value="8", title="seconds"), w(6, "calendar", value="14", title="2 weeks"), w(11, "slider", items=["Beginner", "Pro"], value="90"),
+            w(16, "chat", title="Client", items=["Can you edit this?", "Yes, by Friday"]), w(21, "call", title="Client"), w(26, "people", value="3", title="of 10")]
+    bad = [w(30, "timer", value="soon"), w(32, "calendar", value="45"), w(34, "slider", items=["only one"]), w(36, "chat", items=["one"]), w(38, "call"), w(40, "people", value="12")]
+    got = graphic.choose(good + bad, TALK)
+    assert [g["kind"] for g in got] == ["timer", "calendar", "slider", "chat", "call", "people"]
+
+
+def test_fifth_batch_templates_and_diagrams(rules, tmp_path):
+    scenes = [one("scribble_circle", "they", "friend", "podcast"), one("strike_replace", "honestly", "time", "lonely", "long"), one("extruded_word", "this", "day", "day"),
+              one("liquid_stretch", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.repair(sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[])), TALK, KIT)
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    assert [s["type"] for s in p["scenes"]][:4] == ["scribble_circle", "strike_replace", "extruded_word", "liquid_stretch"]
+    for s in p["scenes"][:4]:
+        assert all(h["px"] > 40 for h in s["hero"]) and s["band"][0] >= s["hero"][0]["top"] + s["hero"][0]["px"] * .8 and s["band"][1] <= sv.SAFE_BOTTOM
+    assert len(p["scenes"][1]["hero"]) == 2
+    html = sv.write_project(p, tmp_path).joinpath("index.html").read_text(encoding="utf-8")
+    assert all(f"T.{n} =" in html for n in ("scribble_circle", "strike_replace", "extruded_word", "liquid_stretch"))
+    w = lambda i, kind, **k: dict(word=i, kind=kind, **k)
+    good = [w(1, "nodes", title="Media", items=["TV", "Radio", "Phones"]), w(6, "hexes", items=["Losing prospects", "Losing momentum"]), w(11, "steps", value="1", title="Background", items=["White", "Grid"]),
+            w(16, "prompt", title="Edit my reel"), w(21, "swatches", items=["black", "white", "red"]), w(26, "voice", title="Instant replies")]
+    bad = [w(30, "nodes", items=["a", "b", "c"]), w(32, "hexes", items=["one"]), w(34, "steps", title="x", items=["a", "b"]), w(36, "prompt"), w(38, "swatches", items=["red"])]
+    assert [g["kind"] for g in graphic.choose(good + bad, TALK)] == ["nodes", "hexes", "steps", "prompt", "swatches", "voice"]
+
+
+def test_sixth_batch_shapes_and_worlds(rules, tmp_path):
+    scenes = [one("phone_frame", "they", "friend", "podcast"), one("avatar_timeline", "honestly", "time", "lonely", "long"), one("chalkboard", "this", "day", "day"),
+              one("split_screen", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.repair(sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[])), TALK, KIT)
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    phone, avatar, board, split, _ = p["scenes"]
+    assert [s["type"] for s in p["scenes"]][:4] == ["phone_frame", "avatar_timeline", "chalkboard", "split_screen"]
+    for s in (phone, avatar):
+        assert isinstance(s["shrink"], dict) and s["band"][0] > s["cardbox"][3] and s["band"][1] <= sv.SAFE_BOTTOM
+        assert sv.value(p["camera"]["card"], (s["start"] + s["end"]) / 2) == 1
+    assert board["fullscreen"] and split["edge"] and split["band"][1] <= 960
+    img, ground = np.full((1920, 1080, 3), 200, np.uint8), np.full((1920, 1080, 3), 10, np.uint8)
+    for name, shape in sv.SHAPES.items():
+        out, (x0, y0, x1, y1) = sv.carded(img, 1.0, dict(x=540.0, y=620.0), ground, shape), shape["box"]
+        assert out[(y0 + y1) // 2, (x0 + x1) // 2].tolist() == [200] * 3, name
+        assert out[max(0, y0 - 30), 540].tolist() == [10] * 3 or y0 == 0 or shape.get("soft"), name
+    html = sv.write_project(p, tmp_path).joinpath("index.html").read_text(encoding="utf-8")
+    assert all(f"T.{n} =" in html for n in ("phone_frame", "avatar_timeline", "split_screen", "chalkboard", "clipboard_note", "cinema_screen"))
+    assert all(f's.swap === "{n}"' in html for n in ("pixel", "strips", "liquid"))
+
+
+def test_seventh_batch_and_sound_effects(rules, tmp_path):
+    from pipeline import scene_sfx
+    scenes = [one("tape_label", "they", "friend", "podcast"), one("echo_stack", "honestly", "time", "lonely"), one("side_text", "this", "day", "single", "day"),
+              one("playing_cards", "you", "today", "photos", "reviews", "timings"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    scenes[2]["emphasis"] = [dict(first=find("single"), last=find("day"))]
+    cut = sd.repair(sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[])), TALK, KIT)
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    assert [s["type"] for s in p["scenes"]][:4] == ["tape_label", "echo_stack", "side_text", "playing_cards"]
+    tape, echo, side, cards = p["scenes"][:4]
+    assert tape["band"][0] > tape["hero"][0]["top"] and echo["matte"] and side["hero"][0]["left"] < 100 and len(cards["hero"]) == 3
+    html = sv.write_project(p, tmp_path).joinpath("index.html").read_text(encoding="utf-8")
+    assert all(f"T.{n} =" in html for n in ("tape_label", "echo_stack", "side_text", "sky_world", "playing_cards")) and "streak:" in html
+    marks = scene_sfx.events(p)
+    assert marks and all(0 < t < p["duration"] for t, _ in marks) and all(b[0] - a[0] >= scene_sfx.GAP for a, b in zip(marks, marks[1:]))
+    assert {k for _, k in marks} <= {"whoosh", "hit", "pop", "riser"} and p["sfx_family"] in ("soft", "sharp", "minimal")
+    assert all(scene_sfx.files(p["sfx_family"]).values())
+    w = lambda i, kind, **k: dict(word=i, kind=kind, **k)
+    got = graphic.choose([w(1, "fan", items=["Reels", "Ads", "Vlogs"]), w(8, "source", title="How to edit", value="YouTube"), w(15, "book", title="Atomic Habits", items=["James Clear"]), w(22, "fan", items=["a"]), w(26, "book")], TALK)
+    assert [g["kind"] for g in got] == ["fan", "source", "book"]
+
+
+def test_eighth_batch(rules, tmp_path):
+    from pipeline import scene_sfx
+    scenes = [one("callout", "they", "friend", "podcast"), one("depth_words", "honestly", "time", "lonely", "long"), one("ribbon_text", "this", "day", "day"),
+              one("selection_box", "you", "today", "photos"), dict(template="outline_echo", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    scenes[2]["emphasis"] = [dict(first=find("single"), last=find("day"))]
+    cut = sd.repair(sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[])), TALK, KIT)
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    assert [s["type"] for s in p["scenes"]] == ["callout", "depth_words", "ribbon_text", "selection_box", "outline_echo"]
+    call = p["scenes"][0]["hero"][0]["call"]
+    assert 0 < call["x3"] < 1080 and call["y2"] >= sv.SAFE_TOP
+    assert p["scenes"][1]["matte"] and all(0 < h["x"] < 1080 for h in p["scenes"][1]["hero"])
+    assert set(p["camera"]) >= {"tilt", "card", "clones", "spot"}
+    html = sv.write_project(p, tmp_path).joinpath("index.html").read_text(encoding="utf-8")
+    assert all(f"T.{n} =" in html for n in ("callout", "depth_words", "ribbon_text", "selection_box", "outline_echo")) and all(f's.swap === "{n}"' in html for n in ("tear", "morph"))
+    w = lambda i, kind, **k: dict(word=i, kind=kind, **k)
+    got = graphic.choose([w(1, "post", title="Anmol", items=["A certain insight about editing"], value="900 views"), w(8, "dashboard", items=["67% reach", "22s watch"]), w(15, "button", title="Book a call"), w(22, "post", title="x"), w(26, "button")], TALK)
+    assert [g["kind"] for g in got] == ["post", "dashboard", "button"]
+    img = np.full((192, 108, 3), 90, np.uint8)
+    assert sv.styled(img, "duo", 0.0, dict(x=54.0, y=60.0), [0, 0, 0], [255, 255, 255]).shape == img.shape
+
+
+def test_ninth_batch(rules, tmp_path):
+    scenes = [one("cinema_strip", "they", "friend", "podcast"), one("freeze_frame", "honestly", "time", "lonely"), one("speaker_title", "this", "day", "day"),
+              one("speaker_title", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.repair(sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[])), TALK, KIT)
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    strip, frozen = p["scenes"][:2]
+    assert strip["type"] == "cinema_strip" and frozen["type"] == "freeze_frame" and frozen["freeze"] and strip["edge"]
+    for s in (strip, frozen):
+        assert s["band"][0] > s["cardbox"][3] and s["band"][1] <= sv.SAFE_BOTTOM
+    img, ground = np.random.default_rng(2).integers(0, 255, (1920, 1080, 3), dtype=np.uint8), np.full((1920, 1080, 3), 10, np.uint8)
+    out = sv.carded(img, 1.0, dict(x=540.0, y=620.0), ground, sv.SHAPES["cinema_strip"])
+    assert out.shape == img.shape and out[100].std() < img[100].std()  # outside the strip the picture is soft
+    html = sv.write_project(p, tmp_path).joinpath("index.html").read_text(encoding="utf-8")
+    assert "T.freeze_frame =" in html and "T.cinema_strip =" in html and 's.swap === "peel"' in html and 'g.kind === "frames"' in html
+    w = lambda i, kind, **k: dict(word=i, kind=kind, **k)
+    got = graphic.choose([w(1, "folders", items=["Clients", "Reels"]), w(8, "frames", items=["10K views", "2K views", "50K views"]), w(15, "folders", items=["one"]), w(22, "frames", items=["a"])], TALK)
+    assert [g["kind"] for g in got] == ["folders", "frames"]
+    assert "first two seconds" in (sd.KIT / "guide.md").read_text(encoding="utf-8").lower()
+
+
+def test_picture_diagrams_and_story_scene(rules, tmp_path, monkeypatch):
+    from pipeline import broll
+    pics = {}
+    for name in ("acme", "globex", "night road"):
+        p = tmp_path / f"{name.replace(' ', '-')}.png"
+        cv2.imencode(".png", np.full((60, 90, 3), 120, np.uint8))[1].tofile(str(p))
+        pics[name] = p
+    monkeypatch.setattr(broll, "find", lambda subject, fetch=None, query="", kind="name": (pics.get(subject.lower()), "", None))
+    scenes = [one("speaker_title", "they", "friend", "podcast"), one("story_scene", "honestly", "time", "lonely"), one("speaker_title", "this", "day", "day"),
+              one("speaker_title", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    graphics = [dict(word=find("this"), kind="logos", items=["Acme", "Globex", "Missing"]), dict(word=find("you"), kind="faces", items=["Missing", "Acme", "Globex"])]
+    cut = sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[], graphics=graphics, brolls=[dict(word=find("lonely"), subject="Night road", kind="photo")]))
+    cut = sd.repair(cut, TALK, KIT)
+    assert cut.scenes[1].template == "story_scene" and len(cut.brolls) == 1
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    story, with_logos = p["scenes"][1], [s for s in p["scenes"] if "graphic" in s]
+    assert story["type"] == "story_scene" and story["fullscreen"] and story["photo"].endswith("night-road.png")
+    assert len(with_logos) == 1 and with_logos[0]["graphic"]["items"] == ["Acme", "Globex"] and len(with_logos[0]["graphic"]["pics"]) == 2
+    assert any("too few pictures" in w for w in p["warnings"])
+    project = sv.write_project(p, tmp_path / "run")
+    html = project.joinpath("index.html").read_text(encoding="utf-8")
+    assert "T.story_scene =" in html and len(list((project / "assets" / "broll").glob("*_graphic*.png"))) == 2 and len(list((project / "assets" / "broll").glob("*_photo0.png"))) == 1

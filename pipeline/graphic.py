@@ -14,9 +14,34 @@ KINDS = dict(
     tiers="a ranking board: 2 to 4 rows marked S, A, B, C from best to worst (items are what stands in each row, best first), highlight the index of the row the speaker means. Use when things are ranked or graded",
     price="a price card: value is the price as spoken ('₹0', '$49'), title what it is for, items[0] an old price that gets struck out (optional), bad true when it is money lost. Use for a cost, a saving or a loss",
     tags="3 to 6 short tags popping in as rounded pills (items, 1 to 3 words each), highlight the index of the one that matters most. Use for a list of qualities, topics or services named quickly",
+    timer="a round stopwatch that runs to `value` seconds ('8', '30', '90') with title as a short label. Use when seconds, minutes or a deadline are said",
+    calendar="a month page where `value` days get circled one by one (1 to 31), title a short label ('2 weeks'). Use for days, weeks, a streak or a waiting time",
+    slider="a slider that moves from the left label to the right label (items: the two ends, e.g. 'Beginner', 'Pro'), value 0 to 100 where it stops. Use for a level, a change from one state to another",
+    chat="a short message thread: items are 2 to 4 messages, alternating other person / speaker, title the other person's name. Use when the speaker tells what someone wrote or asked and what they answered",
+    call="an incoming phone call from `title` ('Client', 'Mom') with accept and decline buttons. Use when someone calls or a call is mentioned",
+    people="a row of people icons where `value` out of ten are highlighted ('3'), title a short label. Use for 'one in ten', 'most people', a share of an audience",
+    nodes="a network: title is the centre, items 3 or 4 things connected to it by lines that grow out. Use for connections, an audience, parts that belong to one thing",
+    hexes="2 or 3 hexagon badges, each with a short label on a thin line (items). Use for three risks, three benefits, three losses named one after another",
+    steps="one numbered step of a tutorial: value is the step number ('1'), title the step's name, items 2 to 4 short bullet points that tick in. Use when the speaker says 'step one', 'number two'",
+    prompt="a chat input bar in which a command types itself (title is the text typed, e.g. 'Edit my reel'), with a send button. Use for AI tools, prompts, commands, asking an assistant",
+    swatches="2 to 4 colour chips with their names (items are colour names: black, white, red, blue, gold ...). Use when colours or a palette are talked about",
+    voice="a glowing orb over a moving sound wave, with title as a short label ('Instant replies'). Use for AI voice, an assistant speaking, sound or listening",
+    fan="3 or 4 cards fanned out like a hand of cards, each with a short label (items). Use for a portfolio, several options, a set of offers",
+    source="a reference card for a video or article: title is its name, value the place it is on ('YouTube', 'Forbes'). Use when the speaker points to a full tutorial, a link or where something was said",
+    book="a book standing upright: title is the book's name, items[0] the author. Use when a book is named",
+    post="a social post card, slightly tilted: title is who posted it, items[0] the short text of the post, value the likes or views as spoken ('900 views'). Use when a post, tweet or caption is quoted",
+    dashboard="2 or 3 small result cards side by side, each a figure with a label (items like '67% reach', '22s watch time'). Use for results, a case study, before and after in numbers",
+    button="a call-to-action button that a cursor clicks (title is the button's text: 'Book a call', 'Comment EDIT'). Use when the speaker tells the viewer to click, comment, follow or sign up",
+    folders="2 or 3 folders stacked at an angle, each with a label on its tab (items). Use for projects, files, clients' work, things kept in order",
+    frames="three moments of this video shown as upright video cards, each with a small label under it (items: 3 labels, e.g. views or titles). Use when the speaker talks about their videos, posts, content or examples of their work",
+    logos="2 to 6 brand logos on white tiles (items are the brand names; a logo is shown only when its picture is found). Use when the speaker names brands or clients",
+    faces="3 or 4 portraits in a row, black and white, with one in colour (items are the people's names or picture names, highlight the index of the one that stands out). Use for 'one in many', competitors, a team, standing out",
+    thumbs="3 video thumbnails fanned out with a play mark (items are what each picture shows). Use when videos, thumbnails or content examples are talked about",
+    photo_steps="2 to 4 steps, each a small photo with its label, numbered (items are the step names; the photo is searched by that name). Use for a process told in steps that can be seen",
     ring="a ring that fills to a percentage: value is the percent as spoken ('64%'), title a short label. Use for one percentage",
 )
 MOST, GAP = 8, 1.2
+PICTURES = dict(logos=("name", 2), faces=("name", 3), thumbs=("photo", 2), photo_steps=("photo", 2))  # kinds whose items are pictures: how they are searched, how many are needed
 
 
 def number(value):
@@ -31,11 +56,15 @@ def choose(wanted, words):
     out, used, last_t, last_kind = [], {}, -GAP, ""
     for g in sorted(wanted, key=lambda g: g["word"]):
         kind, i = g.get("kind"), g["word"]
-        items = [" ".join(str(x).split())[:34] for x in g.get("items") or [] if str(x).strip()][:6 if g.get("kind") == "tags" else 4]
-        need = dict(flow=2, bars=2, checklist=2, versus=2, cards=1, alerts=2, tiers=2, tags=3).get(kind, 0)
+        items = [" ".join(str(x).split())[:34] for x in g.get("items") or [] if str(x).strip()][:6 if g.get("kind") in ("tags", "logos") else 4]
+        need = dict(flow=2, bars=2, checklist=2, versus=2, cards=1, alerts=2, tiers=2, tags=3, slider=2, chat=2, nodes=3, hexes=2, steps=2, swatches=2, fan=3, post=1, dashboard=2, folders=2, frames=3, logos=2, faces=3, thumbs=2, photo_steps=2).get(kind, 0)
         if kind not in KINDS or not 0 <= i < len(words) or words[i].start - last_t < GAP or kind == last_kind or used.get(kind, 0) >= 2:
             continue
         if kind == "price" and not number(g.get("value")) and "0" not in str(g.get("value")):
+            continue
+        if kind in ("timer", "calendar", "people") and not 1 <= number(g.get("value")) <= dict(timer=999, calendar=31, people=10)[kind] or kind == "call" and not str(g.get("title") or "").strip():
+            continue
+        if kind in ("nodes", "steps", "prompt", "source", "book", "post", "button") and not str(g.get("title") or "").strip() or kind == "steps" and not 1 <= number(g.get("value")) <= 20:
             continue
         if kind == "ring" and not 1 <= number(g.get("value")) <= 100 or kind == "profile" and not (number(g.get("value")) > 0 and str(g.get("title") or "").strip()):
             continue

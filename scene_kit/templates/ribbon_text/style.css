@@ -1,0 +1,5 @@
+.ribart{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ribart .band{stroke:var(--accent);stroke-linecap:butt}
+.ribart .guide{stroke:none}
+.ribart text{font-family:KitSans;font-weight:800;letter-spacing:.02em;fill:var(--ink);stroke:none;opacity:0}
+.ribbon_text .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

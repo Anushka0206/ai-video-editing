@@ -15,7 +15,8 @@
  "hero": null,
  "swap": [
   "punch",
-  "through"
+  "through",
+  "peel"
  ],
  "cover": [
   "circle",

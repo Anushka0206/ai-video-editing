@@ -1,0 +1,21 @@
+{
+ "name": "floor_text",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "hero": "one",
+ "seconds": [
+  1.4,
+  5
+ ],
+ "use_for": "The key phrase lies on the floor in front of the speaker in perspective, like paint on the ground, and slides towards the viewer. Use for a place or an arrival ('here you are', 'this is where it starts'), or a line the speaker stands on. 1 emphasis of 1 to 3 words. Once."
+}

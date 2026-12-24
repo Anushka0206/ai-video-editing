@@ -16,7 +16,8 @@
  "swap": [
   "glitch",
   "through",
-  "punch"
+  "punch",
+  "pixel"
  ],
  "cover": [
   "circle"

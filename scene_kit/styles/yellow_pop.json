@@ -15,7 +15,8 @@
  "swap": [
   "punch",
   "whip",
-  "pop"
+  "pop",
+  "tilt"
  ],
  "cover": [
   "wipe"

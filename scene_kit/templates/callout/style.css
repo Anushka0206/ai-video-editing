@@ -1,0 +1,4 @@
+.coart{position:absolute;left:0;top:0;width:1080px;height:1920px;color:#fff;stroke-width:5px;opacity:0;filter:drop-shadow(0 2px 5px rgba(0,0,0,.7))}
+.coart circle{fill:var(--accent);stroke:#fff}
+.colab{position:absolute;transform:translateY(-50%);padding:.2em .5em .26em;border-radius:.3em;background:var(--accent);color:var(--ink);font-family:KitSans;font-weight:800;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 14px 30px -10px rgba(0,0,0,.7);opacity:0}
+.callout .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

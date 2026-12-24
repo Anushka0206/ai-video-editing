@@ -1,0 +1,6 @@
+.echow{position:absolute;left:0;width:1080px}
+.echor{display:flex;justify-content:center;align-items:center;white-space:nowrap}
+.echor .disp{color:var(--accent)}
+.echor.ghost .disp{color:transparent;-webkit-text-stroke:5px #fff}
+.echoshade{position:absolute;left:0;top:0;width:1080px;height:1920px;background:rgba(6,8,6,.42)}
+.echo_stack .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

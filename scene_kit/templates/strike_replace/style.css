@@ -1,0 +1,5 @@
+.srwrap{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.srold,.srnew{position:relative;font:800 100px/1.05 KitSans;letter-spacing:-.04em;white-space:nowrap;color:#fff;text-shadow:0 5px 22px rgba(0,0,0,.75);opacity:0}
+.srold i{position:absolute;left:-14px;right:-14px;top:48%;height:.1em;border-radius:8px;background:#ff3b30;transform-origin:0 50%}
+.srnew{color:var(--accent)}
+.strike_replace .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

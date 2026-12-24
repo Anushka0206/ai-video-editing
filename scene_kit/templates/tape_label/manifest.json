@@ -1,0 +1,20 @@
+{
+ "name": "tape_label",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "The key word is slapped on like a strip of torn paper tape, slightly crooked. Use for a label, a nickname, a category or a verdict ('the podcast guy', 'beginner mistake', 'sold out'). 1 emphasis of 1 to 3 words."
+}
