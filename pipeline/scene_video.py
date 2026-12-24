@@ -194,6 +194,18 @@ def lifted(place, head, H):
     return (moved, lift) if moved else (spot, 0)
 
 
+# where the speaker's face belongs: in the middle across, in the upper part down the frame
+FACE_Y, MOST_CROP = .32, 1.18
+
+
+def framing(box):
+    """How much to crop in (1.0 = not at all) so that a face that sits low or to one side can be moved to the upper centre."""
+    x, y = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+    down = (1 - FACE_Y) / max(.05, 1 - y) if y > FACE_Y + .04 else 1.0
+    across = .5 / max(.05, min(x, 1 - x)) if abs(x - .5) > .04 else 1.0
+    return float(min(MOST_CROP, max(1.0, down, across)))
+
+
 def shot_faces(faces, shots, W, H):
     """Per source shot: where the main face sits in the output frame at zoom 1, and the crop offset."""
     k = max(W / faces.width, H / faces.height)
@@ -201,11 +213,13 @@ def shot_faces(faces, shots, W, H):
     for s in shots.shots:
         boxes = [max(f.boxes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])) for f in faces.frames if s.start <= f.t < s.end and f.boxes]
         x0, y0, x1, y1 = np.median(boxes, axis=0) if boxes else (.4, .2, .6, .4)
-        ox = min(0, max(W - sw, W / 2 - (x0 + x1) / 2 * sw))
-        oy = min(0, max(H - sh, H * .3 - (y0 + y1) / 2 * sh)) if sh > H + 1 else 0
+        e = framing((x0, y0, x1, y1)) if boxes else 1.0
+        kk, sw_, sh_ = k * e, sw * e, sh * e
+        ox = min(0, max(W - sw_, W / 2 - (x0 + x1) / 2 * sw_))
+        oy = min(0, max(H - sh_, H * FACE_Y - (y0 + y1) / 2 * sh_)) if sh_ > H + 1 else 0
         worst = max((b[3] for b in boxes), default=y1)
-        out.append(dict(start=s.start, k=k, ox=float(ox), oy=float(oy), l=float(x0 * sw + ox), r=float(x1 * sw + ox), x=float((x0 + x1) / 2 * sw + ox), y=float((y0 + y1) / 2 * sh + oy),
-                        top=float(y0 * sh + oy), chin=float((worst + .12 * (y1 - y0)) * sh + oy), found=bool(boxes)))
+        out.append(dict(start=s.start, k=kk, ox=float(ox), oy=float(oy), l=float(x0 * sw_ + ox), r=float(x1 * sw_ + ox), x=float((x0 + x1) / 2 * sw_ + ox), y=float((y0 + y1) / 2 * sh_ + oy),
+                        top=float(y0 * sh_ + oy), chin=float((worst + .12 * (y1 - y0)) * sh_ + oy), found=bool(boxes)))
     return out
 
 
@@ -401,10 +415,11 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False):
             name, hero, column = scene_director.SPEAKER, [], None
             m = kit[name]
         band, full, max_zoom = safe(m["band"]), m["fullscreen"], 1.42
-        if m.get("under_face"):
+        if not full and name != "paper_cutout" and "matte" not in m.get("needs", ()):  # words never sit on the face
             here = [h for k, h in enumerate(heads) if h["start"] < end and (heads[k + 1]["start"] if k + 1 < len(heads) else duration) > begin and h["found"]]
-            free = lambda z: all(h["y"] + (h["chin"] - h["y"]) * z <= band[0] for h in here)
-            if not free(1.0):  # the face sits low: use the space under it, else the space above it
+            spare = 0 if m.get("under_face") else .35  # elsewhere words may sit on the speaker and partly on the lower face
+            free = lambda z: all(h["y"] + (h["chin"] - h["y"]) * z <= band[0] + spare * (h["chin"] - h["top"]) for h in here)
+            if here and not free(1.0) and band[1] > min(h["top"] for h in here):  # the face sits low: use the space under it, else the space above it
                 low = max(h["chin"] for h in here) + 10
                 top = min(h["top"] - .45 * (h["chin"] - h["top"]) for h in here) - 10
                 bottom = min(SAFE_BOTTOM, round(rules["zones"]["bottom_unsafe"][0] * H))

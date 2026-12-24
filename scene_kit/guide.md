@@ -98,3 +98,9 @@ These are extra tools on top of the style above, not a replacement for it: capti
 ## Editing style
 The request names one editing_style, learned from the owner's reference reels. Follow its "direction": it decides how much is on screen and which components you reach for.
 Where it disagrees with the general rules above about amount or choice of effects, the editing_style wins. Components still come only from what this talk says; never the same set for every video.
+
+## The speaker's face (owner's rule for every video)
+The app finds the face and keeps it in the upper centre of the frame. Words may go wherever the edit needs them, over the speaker too; only never let them hide the whole face. You cannot see the video, so help with what you choose:
+- While the speaker is on screen, keep each line short and do not stack several big words, a graphic and a picture in one scene.
+- Choose a full-screen scene when there is a lot to show, so nothing has to sit on top of the face.
+- Words may lie over the body, stand behind the speaker or partly cross the lower face, but the eyes stay clear.
