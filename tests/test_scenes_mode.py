@@ -122,7 +122,7 @@ def test_fonts_have_their_own_names():
     """'Serif' alone is a CSS keyword: the browser would show Times instead of the kit's font."""
     css = (sd.KIT / "base.html").read_text(encoding="utf-8") + "".join(p.read_text(encoding="utf-8") for p in sd.KIT.glob("templates/*/style.css"))
     names = {n.strip().lower() for n in re.findall(r"font-family:([^;}]+)", css)} | {n.lower() for n in re.findall(r"font:[^;}]* (\w+)[;}]", css)}
-    assert names == {"kitsans", "kitserif", "kitdisplay", "kitwave"}
+    assert names == {"kitsans", "kitserif", "kitdisplay", "kitwave", "kitpixel", "kitscript"}
 
 
 def test_camera_follows_the_chosen_words(rules):
@@ -130,7 +130,7 @@ def test_camera_follows_the_chosen_words(rules):
     zoom, blur = p["camera"]["zoom"], p["camera"]["blur"]
     assert all(a[0] <= b[0] for keys in p["camera"].values() for a, b in zip(keys, keys[1:]))
     at = lambda i, d: sv.value(zoom, WORDS[i].start + d)
-    assert at(8, .3) > at(8, -.1) + .1 and at(96, .5) < at(96, -.1) - .1
+    assert at(8, .8) > at(8, -.1) + .05 and at(8, .8) < at(8, -.1) + .2  # a small, slow zoom: the picture stays steady
     b = p["scenes"][3]
     assert sv.value(blur, b["start"] + .5) > 20 and sv.value(blur, p["scenes"][5]["start"] + .5) == 0
 

@@ -38,9 +38,11 @@ KINDS = dict(
     faces="3 or 4 portraits in a row, black and white, with one in colour (items are the people's names or picture names, highlight the index of the one that stands out). Use for 'one in many', competitors, a team, standing out",
     thumbs="3 video thumbnails fanned out with a play mark (items are what each picture shows). Use when videos, thumbnails or content examples are talked about",
     photo_steps="2 to 4 steps, each a small photo with its label, numbered (items are the step names; the photo is searched by that name). Use for a process told in steps that can be seen",
+    stepper="a row of numbered dots joined by a line, like a progress tracker: value is the point the speaker is on now ('1', '2'; '0' when the points are only announced, e.g. 'these three mistakes'), items[0] how many points there are in all ('3'), title a 2 to 4 word name of this point (optional). Use every time a numbered point starts ('number one', 'second', 'step 3') and when the count is announced",
     ring="a ring that fills to a percentage: value is the percent as spoken ('64%'), title a short label. Use for one percentage",
 )
 MOST, GAP = 8, 1.2
+MANY = dict(stepper=8)  # kinds that come back all through a video (a tracker shows every point): how often at most
 PICTURES = dict(logos=("name", 2), faces=("name", 3), thumbs=("photo", 2), photo_steps=("photo", 2))  # kinds whose items are pictures: how they are searched, how many are needed
 
 
@@ -58,13 +60,15 @@ def choose(wanted, words):
         kind, i = g.get("kind"), g["word"]
         items = [" ".join(str(x).split())[:34] for x in g.get("items") or [] if str(x).strip()][:6 if g.get("kind") in ("tags", "logos") else 4]
         need = dict(flow=2, bars=2, checklist=2, versus=2, cards=1, alerts=2, tiers=2, tags=3, slider=2, chat=2, nodes=3, hexes=2, steps=2, swatches=2, fan=3, post=1, dashboard=2, folders=2, frames=3, logos=2, faces=3, thumbs=2, photo_steps=2).get(kind, 0)
-        if kind not in KINDS or not 0 <= i < len(words) or words[i].start - last_t < GAP or kind == last_kind or used.get(kind, 0) >= 2:
+        if kind not in KINDS or not 0 <= i < len(words) or words[i].start - last_t < GAP or (kind == last_kind and kind not in MANY) or used.get(kind, 0) >= MANY.get(kind, 2):
             continue
         if kind == "price" and not number(g.get("value")) and "0" not in str(g.get("value")):
             continue
         if kind in ("timer", "calendar", "people") and not 1 <= number(g.get("value")) <= dict(timer=999, calendar=31, people=10)[kind] or kind == "call" and not str(g.get("title") or "").strip():
             continue
         if kind in ("nodes", "steps", "prompt", "source", "book", "post", "button") and not str(g.get("title") or "").strip() or kind == "steps" and not 1 <= number(g.get("value")) <= 20:
+            continue
+        if kind == "stepper" and not (2 <= (number((g.get("items") or ["3"])[0]) or 3) <= 6 and 0 <= number(g.get("value")) <= (number((g.get("items") or ["3"])[0]) or 3)):
             continue
         if kind == "ring" and not 1 <= number(g.get("value")) <= 100 or kind == "profile" and not (number(g.get("value")) > 0 and str(g.get("title") or "").strip()):
             continue
@@ -73,14 +77,19 @@ def choose(wanted, words):
         out.append({**g, "items": items, "title": " ".join(str(g.get("title") or "").split())[:44], "value": str(g.get("value") or "").strip()[:8]})
         used[kind] = used.get(kind, 0) + 1
         last_t, last_kind = words[i].start, kind
-    return out[:MOST]
+    kept, rest = [], 0
+    for g in out:  # the trackers do not use up the places of the other diagrams
+        if g["kind"] in MANY or rest < MOST:
+            kept.append(g)
+            rest += g["kind"] not in MANY
+    return kept
 
 
-def place(head, H):
-    """Above the hair when there is room, else under the chin (then the captions move below). None when neither fits."""
+def place(head, H, least=320):
+    """Above the hair when there is room (at least `least` pixels), else under the chin (then the captions move below). None when neither fits."""
     hh = head["chin"] - head["top"]
     hair = head["top"] - .4 * hh
-    if hair - 130 >= 320:
+    if hair - 130 >= least:
         return dict(x=80, y=130, w=920, h=round(min(520, hair - 130)), band=None)
     y = round(head["chin"] + 40)
     bottom = min(1440, round(.75 * H))  # the Reels safe line

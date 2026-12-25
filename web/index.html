@@ -65,7 +65,7 @@ pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding
         <input type="file" id="file" accept=".mp4,.mov,.m4v,.mkv,.webm,video/*" hidden>
         <div class="row">
           <label for="style">Editing style</label>
-          <select id="style"><option value="">Auto (a new style every time)</option><option value="bold_creator">Bold Creator</option><option value="cinematic_story">Cinematic Story</option><option value="clean_minimal">Clean Minimal</option><option value="editorial_collage">Editorial Collage</option><option value="glass_modern">Glass Modern</option><option value="golden_hour">Golden Hour</option><option value="growth_green">Growth Green</option><option value="lofi_dream">Lofi Dream</option><option value="magazine_cover">Magazine Cover</option><option value="neon_tech">Neon Tech</option><option value="news_bulletin">News Bulletin</option><option value="noir">Noir</option><option value="notebook_study">Notebook Study</option><option value="pop_comic">Pop Comic</option><option value="premium_podcast">Premium Podcast</option><option value="signature">Signature</option><option value="street_sticker">Street Sticker</option><option value="sunset_vibe">Sunset Vibe</option><option value="vintage_film">Vintage Film</option><option value="yellow_pop">Yellow Pop</option></select>
+          <select id="style"><option value="">Auto (chosen from what you say)</option><option value="bold">Bold</option><option value="cool">Cool</option><option value="creator">Creator</option><option value="ferocious">Ferocious</option></select>
           <label for="language">Spoken language</label>
           <select id="language"><option value="">Auto detect</option><option value="en">English</option><option value="hi">Hindi / Hinglish</option></select>
           <button class="btn main push" id="go" type="button" disabled>Edit video</button>
@@ -159,7 +159,7 @@ function watch() {
     try { s = await api("/api/status"); } catch { warn("Lost the connection to the app. Is the window running app.py still open?"); timer = setTimeout(tick, 4000); return; }
     if (s.state === "running") { warn(""); draw(s); timer = setTimeout(tick, 1500); return; }
     watching = false; busy = false;
-    if (s.state === "done") { open(s.video, s.name, s.qc); list(); return; }
+    if (s.state === "done") { open(s.video, s.name, s.qc); warn(s.warning || ""); list(); return; }
     reset();
     if (s.state === "failed") warn("The edit stopped: " + s.error + "\n\n" + s.log.slice(-8).join("\n"));
   };

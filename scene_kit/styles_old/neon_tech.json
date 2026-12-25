@@ -1,0 +1,78 @@
+{
+ "name": "neon_tech",
+ "use_for": "Tech and online work: AI, apps, tools, automation, content systems, growth.",
+ "learned_from": "reels 02, 04, 25, 28 (dark blue and purple, glowing words, floating windows, notifications)",
+ "themes": [
+  "electric",
+  "violet"
+ ],
+ "brand": {
+  "glow": true,
+  "bg": "blueprint",
+  "fx": "viewfinder",
+  "grade": "cool_night"
+ },
+ "hero": null,
+ "swap": [
+  "glitch",
+  "through",
+  "punch",
+  "pixel"
+ ],
+ "cover": [
+  "circle"
+ ],
+ "reveal": [
+  "iris",
+  "shutter"
+ ],
+ "zooms": "many",
+ "showpieces": 3,
+ "avoid": [
+  "couch_wall",
+  "headline_wall",
+  "paper_cutout",
+  "doodle_boil",
+  "stack_cards"
+ ],
+ "direction": "Make it feel like software: ui_world, orbit, green_screen, typewriter and scramble_swap, search and message diagrams.",
+ "words": [
+  "ai",
+  "app",
+  "tool",
+  "software",
+  "claude",
+  "loop",
+  "automation",
+  "code",
+  "video",
+  "content",
+  "whatsapp",
+  "website"
+ ],
+ "prefer": {
+  "templates": [
+   "neon_word",
+   "face_hud",
+   "ui_world",
+   "selection_box",
+   "depth_words",
+   "typewriter",
+   "scramble_swap",
+   "phone_frame",
+   "pixel_block_text",
+   "dashed_outline"
+  ],
+  "graphics": [
+   "prompt",
+   "nodes",
+   "voice",
+   "alerts",
+   "dashboard",
+   "button",
+   "search",
+   "folders"
+  ]
+ },
+ "sfx": "sharp"
+}

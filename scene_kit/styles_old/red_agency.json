@@ -1,0 +1,77 @@
+{
+ "name": "red_agency",
+ "use_for": "A confident agency or founder voice selling a point of view: clients, brands, marketing, hard truths about business.",
+ "learned_from": "second set, reels 08 to 13, 15 and 17 (deep red and cream, tall red words behind the speaker, words on curves, a cinema, paper and collage cutaways)",
+ "themes": [
+  "crimson"
+ ],
+ "brand": {
+  "cap": "serif",
+  "bg": "spotlight",
+  "fx": "doublerule",
+  "grade": "crimson_film"
+ },
+ "hero": "big",
+ "swap": [
+  "flash",
+  "liquid",
+  "whip",
+  "defocus",
+  "tear"
+ ],
+ "cover": [
+  "wipe",
+  "circle"
+ ],
+ "reveal": [
+  "dissolve",
+  "shutter"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "avoid": [
+  "ui_world",
+  "green_screen",
+  "face_hud",
+  "neon_word",
+  "phone_steps",
+  "sky_world",
+  "playing_cards"
+ ],
+ "prefer": {
+  "templates": [
+   "arc_text",
+   "echo_stack",
+   "extruded_word",
+   "cinema_screen",
+   "ring_text",
+   "floor_text",
+   "giant_word",
+   "tape_label",
+   "freeze_frame",
+   "card_orbit"
+  ],
+  "graphics": [
+   "fan",
+   "price",
+   "alerts",
+   "calendar",
+   "post",
+   "call"
+  ]
+ },
+ "sfx": "soft",
+ "direction": "Editorial and sure of itself. One tall red word behind the speaker, a short phrase bent over the head, then a cutaway (cinema, snapshot, cards). Serif captions. Never more than one big thing on screen.",
+ "words": [
+  "client",
+  "clients",
+  "brand",
+  "agency",
+  "marketing",
+  "content",
+  "post",
+  "page",
+  "audience",
+  "sell"
+ ]
+}

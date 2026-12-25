@@ -1,6 +1,6 @@
 T.phone_comments = (box, s) => {
   const ground = el("ground", box);
-  if (s.from_flood) tl.fromTo(ground, { backgroundColor: B.accent }, { backgroundColor: B.paper, duration: .4, ease: "power2.inOut" }, s.start);
+  if (s.from_flood) tl.fromTo(ground, { backgroundColor: B.accent }, { backgroundColor: box.style.getPropertyValue("--paper") || B.paper, duration: .4, ease: "power2.inOut" }, s.start);
   const phone = el("phone", box);
   el("notch", phone);
   tl.fromTo(phone, { y: 260, scale: .86, opacity: 0, filter: "blur(16px)" }, { y: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: .55, ease: "expo.out" }, s.start + .02);

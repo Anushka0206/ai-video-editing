@@ -1,0 +1,72 @@
+{
+ "name": "pop_comic",
+ "use_for": "Stories with drama and humour, reactions, a funny situation.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "amber",
+  "rose"
+ ],
+ "brand": {
+  "cap": "outline",
+  "bg": "halftone",
+  "fx": "comic",
+  "grade": "vivid",
+  "caps": true
+ },
+ "hero": "big",
+ "swap": [
+  "whip",
+  "punch",
+  "glitch",
+  "pop",
+  "liquid"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "many",
+ "showpieces": 3,
+ "avoid": [
+  "framework",
+  "chart_grow",
+  "typewriter"
+ ],
+ "direction": "Comic panels: doodle_boil, stack_cards, huge reaction words.",
+ "words": [
+  "funny",
+  "crazy",
+  "literally",
+  "suddenly"
+ ],
+ "prefer": {
+  "templates": [
+   "sticker_speaker",
+   "clone_trio",
+   "extruded_word",
+   "doodle_boil",
+   "freeze_frame",
+   "outline_echo",
+   "liquid_stretch",
+   "pixel_block_text",
+   "face_collage"
+  ],
+  "graphics": [
+   "chat",
+   "call",
+   "alerts",
+   "tags",
+   "fan",
+   "thumbs",
+   "faces"
+  ]
+ },
+ "sfx": "sharp"
+}

@@ -1,0 +1,218 @@
+{
+ "name": "cool",
+ "title": "Cool",
+ "use_for": "A creator or agency teaching a craft in numbered points: editing, design, content, getting clients, tips, mistakes to avoid, a tutorial or a case study with results.",
+ "look": "A dark studio washed in one cool blue. Captions are small and white, with the phrase that matters in slanted blue serif. Every point gets a clean interface object in glass: numbered dots that fill as the points are counted, a slider, notifications, result cards, brand and colour chips. Rules and examples go on a white panel above the speaker; one word glows behind the head.",
+ "learned_from": {
+  "videos": [
+   "B02",
+   "B03",
+   "B04",
+   "B06",
+   "B19",
+   "B25",
+   "B28"
+  ],
+  "match": 0.36,
+  "cuts_per_10s": 2.6,
+  "also": "the six reels the owner picked plus the second @josephswork reel in the zip (B19); B25 is also in creator"
+ },
+ "loose": true,
+ "owner_picked": true,
+ "themes": [
+  "azure"
+ ],
+ "brand": {
+  "cap": "cool",
+  "caps": false,
+  "bg": "grid",
+  "close_up": "chest",
+  "framing": "headroom",
+  "watermark": "moving",
+  "story": "card",
+  "collage": "colour",
+  "hero_px": 112,
+  "giant_mono": false,
+  "giant_colour": "var(--accent)",
+  "tint": "cool",
+  "pages": [
+   [
+    "#fbfaf5",
+    "#0b1230"
+   ],
+   [
+    "#0a0f2a",
+    "#f3f6ff"
+   ]
+  ],
+  "script": "GreatVibes-Regular.ttf"
+ },
+ "hero": "serif",
+ "pace": {
+  "scene_seconds": [
+   1.6,
+   4.5
+  ],
+  "hidden": 0.35,
+  "designed_per_30s": 6,
+  "graphics_per_30s": 6,
+  "photos_per_30s": 2
+ },
+ "only": [
+  "split_screen",
+  "neon_word",
+  "script_accent",
+  "depth_words",
+  "floating_cards",
+  "selection_box",
+  "callout",
+  "tape_label",
+  "kinetic_words",
+  "speaker_card",
+  "freeze_frame",
+  "spotlight_dim",
+  "duotone_wash",
+  "phone_steps",
+  "stack_cards",
+  "ui_world",
+  "card_orbit",
+  "chart_grow",
+  "photo_wall",
+  "story_scene",
+  "typewriter"
+ ],
+ "when": {
+  "split_screen": "A rule, a tip or an example that is being explained ('make every element 25% smaller', 'reserve your effects'): the top half becomes a clean white panel with the key phrase, the speaker goes on talking below. Put a diagram on the same line and it stands on the panel. The main device of this style: 2 to 4 times.",
+  "neon_word": "The hook word or the thing everybody wants ('clients', 'viral', 'well'): it glows behind the head like a sign. Once.",
+  "script_accent": "The one feeling or promise word of a line ('lonely', 'finally', 'better'): written large in flowing handwriting across the chest, as in the reels.",
+  "depth_words": "A short phrase of 2 or 3 strong words said slowly ('listen to this', 'content agency'): one stands behind the speaker, the others in front.",
+  "floating_cards": "Videos, posts, clients or examples named in passing: small cards float in around the head.",
+  "selection_box": "Talking about design, size, editing or changing one thing ('make it smaller', 'working in'): the word in a design tool's selection box.",
+  "callout": "Naming a part of something or who somebody is ('text behind the object', 'co-founder'): a thin line with a small label.",
+  "tape_label": "A role, a year or a small label the first time it is said ('as a video editor', 'in 2026'): a glowing pill.",
+  "kinetic_words": "Short hard words fired one after another ('social media', 'followers', 'eyeballs'): tall words that replace each other.",
+  "speaker_card": "The speaker lists what they did or what they offer: they become a card and the points line up under it.",
+  "freeze_frame": "'Back in the day', 'look at this moment', a before and after: the picture becomes a framed snapshot. Once.",
+  "spotlight_dim": "The quiet honest line or the sign-off: the room goes dark around the speaker.",
+  "duotone_wash": "The low point or a hard turn ('but it just wasn't working', 'I can't give it back'): the picture goes one colour. Once.",
+  "phone_steps": "A step of a tutorial that is built up part by part ('white background, grid, texture, shadow'): a screen fills in piece by piece.",
+  "stack_cards": "What was tried or what was done, 2 to 4 short lines on a dark page ('putting out content', 'spending on ads').",
+  "ui_world": "Results or parts of a system shown as app windows ('targeting, messaging, retention').",
+  "card_orbit": "2 to 4 niches, offers or examples named together ('agency, SaaS, real estate'): cards turning in space.",
+  "chart_grow": "Results going up, or not moving ('it just wasn't working'): a line or bars that draw themselves.",
+  "photo_wall": "Many creators, videos or people named as a crowd ('everyone else', 'never be seen'): a wall of pictures. Needs 3 brolls.",
+  "story_scene": "A scene from another place or a film-like memory that should fill the frame, with the words over it.",
+  "typewriter": "A sentence that sums up the lesson, a search or a message typed out."
+ },
+ "prefer": {
+  "templates": [
+   "split_screen",
+   "neon_word",
+   "script_accent",
+   "depth_words",
+   "floating_cards",
+   "selection_box",
+   "callout",
+   "tape_label",
+   "kinetic_words",
+   "speaker_card",
+   "freeze_frame",
+   "spotlight_dim",
+   "duotone_wash",
+   "phone_steps",
+   "stack_cards",
+   "ui_world",
+   "card_orbit",
+   "chart_grow",
+   "photo_wall",
+   "story_scene",
+   "typewriter"
+  ],
+  "graphics": [
+   "stepper",
+   "slider",
+   "steps",
+   "alerts",
+   "profile",
+   "dashboard",
+   "swatches",
+   "logos",
+   "tags",
+   "source",
+   "frames",
+   "thumbs",
+   "chat",
+   "bars",
+   "ring",
+   "button",
+   "checklist",
+   "stat",
+   "timer",
+   "progress",
+   "faces",
+   "versus",
+   "flow",
+   "prompt",
+   "post",
+   "search"
+  ]
+ },
+ "never": [
+  "a frame or REC marks over the whole video",
+  "a second accent colour",
+  "loud poster colours or paper textures",
+  "shaking or repeated zooms on the face",
+  "plain captions for more than one scene in a row"
+ ],
+ "swap": [
+  "morph",
+  "liquid",
+  "strips",
+  "flash",
+  "pop"
+ ],
+ "cover": [
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "dissolve",
+  "slide_up",
+  "shutter",
+  "iris"
+ ],
+ "zooms": "few",
+ "showpieces": 8,
+ "sfx": "soft",
+ "icon_scenes": false,
+ "direction": "Teach in points and show each one as a clean interface object. When the points are announced and every time one starts, give the line a stepper diagram, so the dots fill up through the video. Explain a rule on the split panel with a diagram on it (slider, swatches, bars, ring, checklist). Proof and results come as alerts, a profile, a dashboard or frames. Keep the words small and calm: one slanted blue phrase per line, never a wall of type.",
+ "words": [
+  "edit",
+  "editing",
+  "editor",
+  "animation",
+  "design",
+  "client",
+  "clients",
+  "content",
+  "agency",
+  "step",
+  "steps",
+  "mistake",
+  "mistakes",
+  "tip",
+  "tips",
+  "beginner",
+  "professional",
+  "style",
+  "tutorial",
+  "followers",
+  "viral",
+  "algorithm",
+  "reels",
+  "results"
+ ],
+ "again": [
+  "split_screen"
+ ]
+}

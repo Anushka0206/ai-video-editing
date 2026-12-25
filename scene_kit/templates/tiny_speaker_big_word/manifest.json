@@ -1,0 +1,26 @@
+{
+ "name": "tiny_speaker_big_word",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  700,
+  1000
+ ],
+ "under_face": false,
+ "hero": "one",
+ "showpiece": true,
+ "alone": true,
+ "face": true,
+ "needs": [
+  "matte"
+ ],
+ "seconds": [
+  1.4,
+  5
+ ],
+ "use_for": "The speaker stands small in a corner of a paper page under one giant word. Use for a time marker or a chapter opening: 'month two', 'Monday', 'the beginning'. 1 emphasis of 1 word. Once."
+}

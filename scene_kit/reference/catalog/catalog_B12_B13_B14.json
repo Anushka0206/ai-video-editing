@@ -1,0 +1,598 @@
+{
+  "B12": {
+    "notes": "Read from B12_01..B12_04 (frames every 0.75 s, each 320x569 px on the sheet). 't' is first stamp - last stamp on which the device is visible; the true start/end can lie up to 0.75 s either side. Speaker: man in a cream T-shirt on a red armchair in a dark red studio; two camera angles (front, and a side angle with a blue window-pattern wall). The brand end card was NOT left out of the sheets: it runs 27.3-31.1 (black, logo) and is not catalogued as a moment. Words in single quotes are read from the frames; where letters are hidden behind the speaker the reading is marked as inferred.",
+    "moments": [
+      {
+        "t": "0.3-26.6",
+        "what": "Permanent watermark: a small white outlined Instagram icon with '@BARSOLMEDIA' in tiny condensed caps under it (about 12% of frame width). It sits at the right edge at about 27% of frame height (0.3-8.6), fades out and reappears at the left edge at about 68% height (10.1-16.8), back to upper right (17.6-24.3), back to lower left (25.1 on). The icon is filled with the pink/purple Instagram gradient for about 2 s (2.5-4.0), otherwise plain white.",
+        "speaker": "not affected",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "A persistent handle watermark with icon that changes corner every 7-8 s with a fade and briefly turns coloured."
+      },
+      {
+        "t": "0.3-1.8",
+        "what": "Hook. At 0.3 a small white slanted handwriting-script word 'most' writes on at upper left beside the head (full-body wide shot, room still red). By 1.1 the shot is punched in and the room is darkened almost to black; a giant red tall condensed caps word (read as 'BUSINESSES', inferred: middle letters are hidden by the head) stands BEHIND the head at head height, about 85% of frame width and 13% of frame height, with thin dark diagonal crack lines across the letters like broken glass. The script line 'most of the' (dark red/black, small) lies over the top-left edge of the big word. Lower left, at chest height, a glossy red rounded heavy sans 'QUIT' (about 30% width, bevel highlight) comes out from beside/behind the torso (only 'QU' visible at 1.1, full word at 1.8), and thin white caps 'MARKETING' run on an upward-curving baseline across the chest IN FRONT of the T-shirt.",
+        "speaker": "cut out from the room (type sits between speaker and room); room darkened, speaker keeps colour",
+        "kind": "type_behind_head",
+        "app_tool": "depth_words",
+        "fit": "partial",
+        "missing": "Script lead-in line overlapping the top of the giant word; cracked-glass texture on the letters; glossy bevelled red on the front word; a front word on a curved baseline across the chest; room darkening (not black-and-white) while the word glows red; punch-in between 0.3 and 1.1."
+      },
+      {
+        "t": "2.5-4.0",
+        "what": "Full-screen cutaway, no speaker: a dark wooden desk seen from above at an angle under a warm spotlight, a paper pad headed 'CONTENT CALENDAR' with a grid of handwritten day numbers 61 to 90 and a black pen beside it. Red hand-drawn circles appear around the numbers one after another (61-66 at 2.5, up to 75 at 3.3) and number 76 gets a red slash. At 4.0 the pad swings in 3D with motion blur (smaller, more frontal, circles plus a red X).",
+        "speaker": "not visible",
+        "kind": "cutaway_world",
+        "app_tool": "calendar (graphic kind)",
+        "fit": "partial",
+        "missing": "A photoreal lit 3D desk scene instead of a flat diagram; numbers of a 90-day plan rather than a month page; a red slash on the day where it stops; 3D swing of the object with motion blur; full-screen use with type lying in the scene."
+      },
+      {
+        "t": "2.5-4.0",
+        "what": "Type inside the calendar cutaway. A glossy red wide italic heavy caps 'TWO' (about 45% width) lies on the desk in perspective above the pad's top-left corner, tilted with the pad, and thin white caps 'WEEKS' under it at the same tilt. On the right a thin white sans line types on letter by letter along a curved path running down the frame, rotated about 60 degrees ('bef' at 2.5, 'before it actually' at 3.3, a second line starting with 's'). At 4.0 a red tall condensed caps word 'WORKING' stands upright on the top edge of the pad as thick 3D block letters (blurred).",
+        "speaker": "not visible",
+        "kind": "type_on_floor",
+        "app_tool": "floor_text",
+        "fit": "partial",
+        "missing": "floor_text lays a phrase on the studio floor in front of the speaker; here the word lies on a surface of a cutaway object and tilts with it. Also missing: letter-by-letter caption on a curved, rotated path; an extruded word standing on the edge of an object."
+      },
+      {
+        "t": "4.8-5.5",
+        "what": "Full-screen cutaway, no speaker: near-black background with faint dust specks and a soft diagonal light beam. A smartphone in the centre (about 20% of frame width, pink-red rim light on its edge) shows an incoming call screen: 'Client', 'mobile', red decline and green accept buttons; it grows slightly between the two frames. Above it words arrive one at a time at scattered positions with a blur-in: small thin white 'a', a large dark-red slanted signature script 'client' with long flourish strokes (about 35% width), thin white italic 'called' and 'me', grey 'month' still blurred at lower left.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "call (graphic kind)",
+        "fit": "partial",
+        "missing": "A photoreal phone with rim light on a dark particle/light-beam world; slow push-in; a word-by-word caption cluster above it that mixes one large red script word with thin sans words at different sizes and positions."
+      },
+      {
+        "t": "6.3-6.3",
+        "what": "Wide shot (full body, speaker small, laptop on a desk in the left foreground). Giant red tall condensed caps 'NOTHING'S' stands BEHIND head and shoulders, about 90% of frame width and 25% of frame height, flat red with a soft glow; head and torso cover the letters 'HIN'. Room dark.",
+        "speaker": "cut out from the room, in colour",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Picture stays in colour (no black-and-white); the word is brand red with a glow against a darkened room."
+      },
+      {
+        "t": "7.8-7.8",
+        "what": "Mid shot. Giant red tall condensed caps 'CANCEL' BEHIND the head, about 90% of frame width and 30% of frame height in the top third, letters with dark inner shading that gives depth. Three tiny white script words 'i', 'want', 'to' are spread wide across the top edge of the big word.",
+        "speaker": "cut out from the room, in colour",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Tiny script lead-in words spaced across the top edge of the giant word; inner shadow/depth on the letters; colour kept."
+      },
+      {
+        "t": "8.6-8.6",
+        "what": "Different picture: the speaker seen from BEHIND in the red armchair holding a phone to his ear, in a dark blue-grey room with a window-shadow pattern on the wall and a glossy floor. Words run on one very large circle around him, bigger than the frame: 'PULLED' in big grey metallic bevelled caps along the top arc (cropped by the top edge), 'UP' rotated vertical at the right edge, small 'his' rising at the left.",
+        "speaker": "back view, different set (not the talking shot)",
+        "kind": "curved_type",
+        "app_tool": "ring_text",
+        "fit": "partial",
+        "missing": "Ring radius about the frame width (cropped by the edges) instead of a small ring around the head; metallic bevelled 3D letters; words at different sizes on the same ring; an acted back-view shot of the speaker as the picture."
+      },
+      {
+        "t": "10.1-10.1",
+        "what": "Mid shot. Giant red tall condensed caps 'MOVING' BEHIND the head (about 85% width, top third) as thick 3D extruded letters with pale side faces, seen slightly from below. Thin white caps 'EVERYTHING WAS' on a curved baseline cross IN FRONT of the neck and chest. A glowing neon-green stepped chart line (stock-chart zigzag rising to the right) runs through the room behind the speaker from lower left to upper right, and the room is graded dark green.",
+        "speaker": "cut out from the room, in colour; room tinted green",
+        "kind": "3d_type",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "3D extrusion with light side faces on a word that stands behind the speaker; a curved line of small caps in front of the chest; a glowing chart line drawn in the room behind the speaker (chart_grow is a separate full chart); tinting the room in a second colour."
+      },
+      {
+        "t": "10.8-10.8",
+        "what": "Full-screen cutaway, no speaker: black background, in the centre a glowing white irregular vase-shaped cut-out containing a pink-red rose with dark line-art stem and leaves hanging below it. Three tiny white handwriting-script words are spread wide on one line across the object: 'he', 'just', and a third word I cannot read with certainty (looks like 'cool').",
+        "speaker": "not visible",
+        "kind": "icon_or_object",
+        "app_tool": "visual_scene",
+        "fit": "partial",
+        "missing": "An illustrated object inside a glowing cut-out shape on black; tiny handwritten words spread across the picture instead of a sentence below it."
+      },
+      {
+        "t": "11.6-11.6",
+        "what": "White world. A giant close-up of the speaker's face in profile (cut out, right side of the frame, looking down-left, about 60% of frame height) with a soft grey cast shadow, and a small full-body cut-out of the same man standing with arms crossed at lower left (about 35% of frame height, T-shirt with the brand mark). Between them: 'MONT(H)' in black thin wide caps (about 45% width, its last letter hidden behind the big face) and 'ONE' in crimson thin wide caps below it, motion-blurred as it arrives and BEHIND the small figure.",
+        "speaker": "cut out on white, shown twice at two scales (giant profile + tiny full body)",
+        "kind": "speaker_treatment",
+        "app_tool": "tiny_speaker_big_word",
+        "fit": "partial",
+        "missing": "A second, giant profile close-up of the speaker filling one side; a standing full-body cut-out (separate footage); a two-line, two-colour title layered in depth between the two cut-outs; cast shadow on the white backdrop."
+      },
+      {
+        "t": "12.3-13.1",
+        "what": "Speaker in the room, wide-mid. Words run on a tilted ring around his body at hip level: red heavy rounded 'learn' rotated vertical at the left, white thin 'people' upside-down along the near side in front of the legs; at 13.1 the shot is closer and the ring has turned: white thin 'who you' upper left, faint red 'are' upper right, red 'learn' left, white 'people' large and blurred at the bottom (reads 'people learn who you are'). At 13.1 white diagonal light streaks wash over the whole frame.",
+        "speaker": "plain, in the room",
+        "kind": "curved_type",
+        "app_tool": "ring_text",
+        "fit": "partial",
+        "missing": "Ring around the whole body, tilted so the near side reads upside-down; per-word colour and weight (red heavy / white thin); ring larger than the frame; light-streak flash over the end of the scene."
+      },
+      {
+        "t": "13.8-13.8",
+        "what": "White world again, mirrored: the giant profile close-up is now on the LEFT looking down-right, the small full-body cut-out (hands in pockets) stands at lower right. 'MONTH' in black thin wide caps and 'TWO' in dark red thin wide italic caps under it; the small figure stands in front of the 'O'.",
+        "speaker": "cut out on white, shown twice at two scales",
+        "kind": "speaker_treatment",
+        "app_tool": "tiny_speaker_big_word",
+        "fit": "partial",
+        "missing": "Same as 11.6: giant profile + tiny full-body cut-outs with the title between them; mirrored layout on the repeat."
+      },
+      {
+        "t": "14.6-14.6",
+        "what": "Mid shot in the room. Giant WHITE tall condensed caps 'WHAT' BEHIND the head (about 75% width, 35% of frame height) as 3D extruded letters with grey shaded sides. Room dark red.",
+        "speaker": "cut out from the room, in colour",
+        "kind": "3d_type",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Extruded 3D block letters standing behind the speaker (giant_word's place combined with extruded_word's look), in white; colour kept."
+      },
+      {
+        "t": "15.3-15.3",
+        "what": "White world, third time: giant face close-up at upper right (tilted), small full-body cut-out standing at lower centre-left, grey thin wide caps 'MONTH' arriving; the second word is not yet visible in the frame.",
+        "speaker": "cut out on white, shown twice at two scales",
+        "kind": "speaker_treatment",
+        "app_tool": "tiny_speaker_big_word",
+        "fit": "partial",
+        "missing": "Same as 11.6."
+      },
+      {
+        "t": "16.8-16.8",
+        "what": "Closer mid shot. Small white slanted script 'it finally' on two lines at the left of the chest, and a big red wide heavy italic caps 'PAYS' across the chest IN FRONT of the T-shirt (about 55% width), semi-transparent and motion-blurred as it lands.",
+        "speaker": "plain, in the room",
+        "kind": "type_in_front",
+        "app_tool": "script_accent",
+        "fit": "partial",
+        "missing": "Roles reversed: the small lead-in is the script and the key word is a big wide heavy italic sans; no swoosh; semi-transparent blurred entry."
+      },
+      {
+        "t": "17.6-18.3",
+        "what": "Side camera angle (three-quarter view, blue window-pattern wall, orange-red chair). At 17.6 a small white script 'most pe...' writes on at upper left. At 18.3 a giant red tall condensed caps 'QUIT' stands BEHIND the speaker, about 70% of frame height and almost the full width (his body covers 'UI'); white script 'most people' lies over the top of the 'Q' and a further script word starts at the right ('in' white, next letters red).",
+        "speaker": "cut out from the room, in colour, side angle",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Script lead-in written first and then left lying over the top of the giant word; word about 70% of the frame height; colour kept."
+      },
+      {
+        "t": "19.1-20.6",
+        "what": "Full-screen moving footage instead of the speaker: a bearded man in the brand T-shirt walks over a zebra crossing on a steep city street at sunset carrying a camera on a gimbal (camera follows him). Words appear on arcs around him in 3D, each with its own colour: white bold caps 'GIVE' (blurred on entry), red caps 'MARKETING' sweeping up to the right, white 'ANY', then white 'BEFORE' at the left and 'DAYS' at the centre.",
+        "speaker": "not visible (replaced by b-roll of a walking man)",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "Moving video b-roll of a person rather than a slowly moving still; words on 3D arcs around the subject instead of a sentence on a dark band; a separate colour per word."
+      },
+      {
+        "t": "19.8-20.6",
+        "what": "Inside the street footage a huge glossy red rounded 3D number '90' (about 60% of frame width) travels through the picture at leg height, overlapping the walking man.",
+        "speaker": "not visible",
+        "kind": "3d_type",
+        "app_tool": "stat (graphic kind)",
+        "fit": "partial",
+        "missing": "A glossy 3D number placed in the depth of live footage and moving across it; stat is a flat number with a label."
+      },
+      {
+        "t": "21.3-23.6",
+        "what": "Full-screen cutaway, no speaker: a dark cinema seen from the back rows. Audience heads are black silhouettes with thin glowing red outlines; a few heads are filled with white scribble line-art. On the red screen a black silhouette of a man lounging on a sofa (white rim light) sits at the right, and script lines replace each other at the left in three beats: 'quitting at' (dark red, tone on tone) with a large white script '60' and small 'is like'; 'paying for the' with large white script 'hard'; 'and missing the' with a large faint script word starting with 'G' and 'part'. The view drifts/pushes in slowly.",
+        "speaker": "not visible",
+        "kind": "cutaway_world",
+        "app_tool": "cinema_screen",
+        "fit": "partial",
+        "missing": "A red screen that also carries a silhouette picture; sentence delivered in three beats, tone-on-tone script with one large white key word per beat; glowing outlines and scribble fill on the audience heads; slow camera drift."
+      },
+      {
+        "t": "24.3-26.6",
+        "what": "Call to action over the plain front shot: one word at a time in small thin white wide caps centred on the chest (about 25% of frame width, soft glow): 'COMMENT' (24.3), 'I'LL' (25.1), '90' (25.8), 'PLANS' (26.6). A small white round light glint appears at the right at 25.8.",
+        "speaker": "plain, in the room",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "One word at a time; thin light wide caps; small; centred on the chest rather than big words under the face."
+      }
+    ],
+    "captions": "No running subtitle track. During graphic moments the spoken words are only the designed type. Ordinary caption words appear only in the closing call to action (24.3-26.6): ONE word at a time, thin white wide-spaced caps, about 25% of frame width, centred on the speaker's chest at about 43% of frame height, soft glow, no box or highlight.",
+    "palette": "World: dark studio with a deep red wall, red armchair and near-black shadows; side angle adds a blue-grey window-pattern wall. Giant type: bright crimson red (sometimes glossy or extruded), once white. Small type: white (thin sans caps and slanted script); script on red is dark red/black tone on tone. Cutaways: near-black with red, a pure white world with black + crimson type, a warm sunset street. One-off accent: neon green chart line with a green room grade at 10.1. Instagram icon briefly in its pink/purple gradient.",
+    "transitions": "Inferred from neighbouring frames only. 0.3 to 1.1: punch-in plus darkening of the room. 1.8 to 2.5, 5.5 to 6.3, 7.8 to 8.6, 10.1 to 10.8, 11.6 to 12.3, 13.8 to 14.6, 18.3 to 19.1, 20.6 to 21.3, 23.6 to 24.3: no in-between frame, cannot tell (look like hard cuts). 3.3 to 4.0: the calendar object swings in 3D with motion blur. 4.0 to 4.8: dark to dark, cannot tell. 6.3 to 7.8: zoom-in with the whole frame out of focus at 7.0. 8.6 to 10.1: heavy directional blur and ghosting at 9.3 (whip/zoom blur). 13.1: white light streaks wash over the speaker shot just before the white scene at 13.8 (flash). 15.3 to 16.8: 16.1 is soft/blurred (zoom). 16.8 to 17.6: change of camera angle. 26.6 to 27.3: the brand logo forms on black with red blobs.",
+    "pace": "About 26.6 s of content, 21 catalogued devices (20 without the watermark). Most devices are on screen for one sampled frame, i.e. roughly 0.75-1.5 s; longest are the cinema (about 3 s), the closing captions (about 3 s), the street footage (about 2.3 s) and the calendar (about 2.3 s). Of 36 sampled frames 3 show the speaker with no graphic at all (7.0, 9.3, 16.1; two of them are blurred transition frames), about 8%; a further 4 frames (11%) show the speaker with only a small caption word. About 13 of 36 frames (36%) do not show the talking speaker at all (cutaways and white-world composites).",
+    "signature": [
+      "Giant brand-red tall condensed caps word standing BEHIND the speaker's head, with a tiny white script lead-in written over its top edge.",
+      "Never two seconds without a change: device changes on almost every 0.75 s sample, alternating room shot and full-screen cutaway.",
+      "Words on big 3D rings/arcs around the body or the subject, each word with its own colour and weight, some upside-down on the near side.",
+      "Chapter cards in a white world: a giant profile close-up plus a tiny full-body cut-out of the same speaker with 'MONTH ONE / TWO' between them.",
+      "Dark, photoreal cutaway scenes in black and red where an object acts out the line (calendar being circled, ringing phone, cinema)."
+    ]
+  },
+  "B13": {
+    "notes": "Read from B13_01..B13_05. Speaker: woman in a blue/green floral knit on a red armchair, same studio, front and side camera angles; plus separately shot material of her on a white seamless. The end card was NOT left out: the logo starts forming over the picture at 32.5 and the black end card runs 33.3-36.3; not catalogued as a moment. Same reading rules as B12.",
+    "moments": [
+      {
+        "t": "0.3-31.8",
+        "what": "Permanent watermark: white outlined Instagram icon with '@BARSOLMEDIA' under it, alternating between the right edge at about 27% height (0.3-8.6, 17.6-24.3) and the left edge at about 68% height (10.8-16.8, 25.1-31.8), fading during the change; icon in the pink/purple gradient at 2.5-4.0. On white scenes it is shown very faint.",
+        "speaker": "not affected",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "A persistent handle watermark that changes corner every 7-8 s and adapts its opacity to the background."
+      },
+      {
+        "t": "0.3-0.3",
+        "what": "Hook. In front of the seated speaker a curved wall of upright rounded video cards with thin white outlines stands on a cylinder in 3D and covers her from the chest down (3 to 5 cards visible: thumbnails of other reels with their own type, view counts with an eye icon such as '49.7K'). A huge white heavy rounded sans word 'Every' climbs the left edge on an arc, letters growing and rotating, followed by small red letters starting the next syllable.",
+        "speaker": "plain, in the room, partly covered by the cards",
+        "kind": "photo_or_footage",
+        "app_tool": "frames (graphic kind)",
+        "fit": "partial",
+        "missing": "Real reel thumbnails with view counts bent onto a 3D cylinder that turns in front of the speaker; a giant word on an arc along the frame edge with letters scaling up."
+      },
+      {
+        "t": "1.1-1.1",
+        "what": "The close shot of the speaker breaks into irregular polygon shards with thin white/cyan outlines: some shards show displaced, enlarged pieces of her face (mouth, cheek), some are plain white. Above her head white heavy rounded letters 'taug...' (one letter pink) and red 'yo...' follow an arc, rotated.",
+        "speaker": "fragmented into shards (broken-mirror look)",
+        "kind": "speaker_treatment",
+        "app_tool": "face_collage",
+        "fit": "partial",
+        "missing": "Outlined polygon shards that displace parts of the live picture, used as the way into the collage scene; arc word over the head while it happens."
+      },
+      {
+        "t": "1.8-2.5",
+        "what": "Full-screen off-white paper page. The speaker's head is cut out in the centre and three colour cut-outs with white outlines are pasted over the face as angular paper pieces: left eye, right eye (winking at 1.8, open at 2.5) and mouth. BEHIND the head: a blurred dark-grey heavy sans 'is' at the top and a giant red tall condensed word 'WORTH' at eye level (about 75% width) with a small thin script 'less' hooked onto its lower right. Around the head small handwritten notes with arrows ('UI/UX Design', 'Print Design', 'Brand Identity', 'Communication Design', each with a line of small print) and under the chin three centred lines of small red condensed caps.",
+        "speaker": "head cut out on off-white paper; eyes and mouth as separate colour cut-outs",
+        "kind": "speaker_treatment",
+        "app_tool": "face_collage",
+        "fit": "partial",
+        "missing": "Paper-page world with only the head cut out (face_collage keeps the room in black-and-white); a giant word behind the head with a script ending; handwritten margin notes with arrows; small tagline lines; live (blinking) eye cut-outs."
+      },
+      {
+        "t": "3.3-4.0",
+        "what": "Close shot in the room: giant red tall condensed caps word BEHIND her head and shoulders (read as 'COMPETITOR', inferred: partly hidden), top third, about 70% width; a white heavy rounded 'Your' tilted about 30 degrees overlaps its top-left corner. At 4.0 the shot is wider and three sticker-like words are stuck beside her head at different tilts: 'watched' (white on a red label), 'it' (white in a red rounded tile with white outline) and a third red label I cannot read.",
+        "speaker": "cut out from the room, in colour",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "A tilted lead-in word in a second (rounded) font overlapping the giant word; following words as separate tilted sticker tiles (tape_label makes one strip only); colour kept."
+      },
+      {
+        "t": "4.0-4.0",
+        "what": "A black-and-white halftone (newspaper-dot) cut-out of a group of people seen from behind, standing and looking at phones, with a thin white outline (one has a blue paint mark), rises into the lower half of the frame IN FRONT of the speaker, as if a crowd were watching her.",
+        "speaker": "plain in colour, small at upper centre behind the crowd",
+        "kind": "photo_or_footage",
+        "app_tool": "halftone_speaker",
+        "fit": "partial",
+        "missing": "Halftone treatment applied to a stock cut-out of OTHER people composited in front of the speaker, not to the speaker."
+      },
+      {
+        "t": "4.8-4.8",
+        "what": "Scene change: the whole previous picture (speaker, type, crowd) has become a rounded card, tilted in 3D and heavily motion-blurred, shrinking away on a pale mint-white background.",
+        "speaker": "inside a shrinking tilted card",
+        "kind": "other",
+        "app_tool": "freeze_frame",
+        "fit": "partial",
+        "missing": "Used as a transition: the live frame becomes a card and flies back with motion blur to reveal the next world (freeze_frame holds a tilted photo instead)."
+      },
+      {
+        "t": "5.5-7.8",
+        "what": "Full-screen pale mint-white UI world, no speaker. Floating in 3D on a light-grey rounded phone-shaped panel: a chat window headed 'Coffee and Claude time?' with an orange asterisk mark, a white web page with a pink 'TikTok One' banner and video thumbnails, and a dark video-editor window with a timeline and mountain-lake footage. Large app logos float as objects: a black CapCut-style logo at top right (blurred, moving), an orange starburst at the left edge, a rotated 'TikTok Creative Center' wordmark at lower right. A blue 3D cursor arrow flies from window to window. The layers drift in parallax for about 2.5 s.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "ui_world",
+        "fit": "partial",
+        "missing": "Light (mint/white) version; real screenshots of real apps instead of generic windows; brand logos as large floating 3D objects; phone-shaped backing panel; parallax drift between layers."
+      },
+      {
+        "t": "8.6-10.1",
+        "what": "Push-in to the chat window until it fills the frame: a 'Free plan - Upgrade' pill, the serif heading 'Coffee and Claude time?', and an input box in which a sentence types itself with a blinking caret ('c' at 8.6, '...you edit a motion graphics video for' at 9.3, '...for me?' at 10.1); model label, orange send button and a row of chips under it. The blue 3D cursor moves to the send button. The window pans slowly.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "prompt (graphic kind)",
+        "fit": "good"
+      },
+      {
+        "t": "10.8-11.6",
+        "what": "Side camera angle. White heavy rounded sans words stack up at the upper left beside her face, left-aligned, about 30% of frame width with a soft drop shadow: 'But' (10.8), then 'But / when / has' with a small dark-red script 'everyone' squeezed between the lines (11.6). The block touches her face edge.",
+        "speaker": "plain, side angle",
+        "kind": "type_in_front",
+        "app_tool": "side_text",
+        "fit": "partial",
+        "missing": "Words landing one by one; one word in small red script tucked between heavy sans lines."
+      },
+      {
+        "t": "12.3-13.1",
+        "what": "Front mid shot. A giant tall condensed caps 'TOOLS' in red with a white inline highlight stands IN FRONT of her torso from collar to lap (about 45% of frame width, 35% of frame height); white script 'the' and 'same' sit on its upper-left and upper-right corners on an arc. Under the word a row of five round glossy teal badges with white pictograms (scissors, sound wave, colour palette, two film frames with an arrow, curve with points); at 13.1 the badges are mid-spin.",
+        "speaker": "plain, in the room, torso covered by the word",
+        "kind": "type_in_front",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "One giant condensed word with inline highlight covering the torso; script words on its corners; a row of round 3D pictogram badges under it that spin (the app has cards and tags, not pictogram badges)."
+      },
+      {
+        "t": "13.8-14.6",
+        "what": "Full-screen cutaway, no speaker: dark red gradient with a fine dot texture. Three frosted-glass 3D folders with lime-green tabs float at different tilts, labelled 'Project3', 'Project2', 'Project1', joined by a dashed curved line. Type: a black handwritten script 'everyone' over a white heavy sans 'looks' (upper left, soft), then a large pale script 'the' over a tall condensed grey 'same' (lower right, glowing).",
+        "speaker": "not visible",
+        "kind": "icon_or_object",
+        "app_tool": "folders (graphic kind)",
+        "fit": "partial",
+        "missing": "Glass 3D folders floating apart and tumbling, joined by a dashed path, as a full-screen scene; headline in mixed script and condensed type placed around them."
+      },
+      {
+        "t": "15.3-16.1",
+        "what": "Front wide shot. A phrase bends in an arc over her head: white rounded 'what' rotated up the left side (15.3), then a glowing yellow neon line-drawn crown sitting just above her hair and red rounded 'wins' running down the right side (16.1).",
+        "speaker": "plain, in the room",
+        "kind": "curved_type",
+        "app_tool": "arc_text",
+        "fit": "partial",
+        "missing": "A neon line-drawn icon (crown) at the top of the arc as part of the phrase; second word in red; words arriving one after the other."
+      },
+      {
+        "t": "16.8-16.8",
+        "what": "Closer shot. Across her chest, IN FRONT: a white heavy italic serif 'is' followed by a large ornamental word 'taste' drawn as semi-transparent iridescent/glitter outline letters (about 55% of frame width), with four glowing yellow stars in a row under its right end.",
+        "speaker": "plain, in the room",
+        "kind": "type_in_front",
+        "app_tool": "metal_text",
+        "fit": "partial",
+        "missing": "Iridescent glitter outline lettering in an ornamental face instead of gold; a small italic lead-in word; a row of star-rating icons."
+      },
+      {
+        "t": "17.6-19.1",
+        "what": "White studio world: the same speaker sits on a black director's chair on a white seamless, in three separately filmed versions each with a prop (writing on paper with a pencil at 17.6; a clapperboard; a camera held to her eye at 19.1). The camera whips sideways from one to the next (18.3 is fully motion-blurred and shows two copies; a vertical seam is visible). Over each copy a two-word label on an arc: a white heavy word plus a red heavy word with drop shadow ('... line' at 18.3, 'Which shot' at 19.1).",
+        "speaker": "cloned (three takes with props) on white",
+        "kind": "speaker_treatment",
+        "app_tool": "clone_trio",
+        "fit": "partial",
+        "missing": "Separately filmed full-body takes with different props on a white seamless (clone_trio duplicates the same picture, smaller and grey); a whip pan from copy to copy; an arc label over each copy."
+      },
+      {
+        "t": "19.8-20.6",
+        "what": "Wide view of all three copies side by side on their chairs in the white world. White heavy 'When' (left) and 'to' (right) with soft shadows above them; at 20.6 a huge dark-red heavy lowercase 'stop' (about 70% of frame width) lands between them BEHIND the three copies, whose heads overlap its lower edge.",
+        "speaker": "cloned three times on white",
+        "kind": "type_behind_head",
+        "app_tool": "clone_trio",
+        "fit": "partial",
+        "missing": "As above, plus a giant word standing behind all three copies with smaller words flanking it."
+      },
+      {
+        "t": "21.3-22.1",
+        "what": "Side camera angle, close. A very large tilted ring of words around her, bigger than the frame: white heavy rounded 'You can't' climbing diagonally across the lower right in front of the chair (letters about 20% of frame height, partly blurred), red 'download' running up the left edge (it comes out from behind her arm at 21.3), white 'that' at the top.",
+        "speaker": "plain, side angle; ring passes behind and in front of her",
+        "kind": "curved_type",
+        "app_tool": "ring_text",
+        "fit": "partial",
+        "missing": "Ring around the whole body with a radius larger than the frame, tilted; very large letters; per-word colour; occlusion by the body."
+      },
+      {
+        "t": "23.6-24.3",
+        "what": "Front wide shot. Giant red tall condensed 'TOOLS' BEHIND her head and upper body, with a thin white hollow outline copy of the same letters shifted down in front of her torso; white heavy 'Use' and 'the' above its left and right ends. The five round teal pictogram badges (scissors, sound wave, palette, film frames, curve) circle around her head on an ellipse.",
+        "speaker": "cut out from the room, in colour",
+        "kind": "icon_or_object",
+        "app_tool": "orbit",
+        "fit": "partial",
+        "missing": "Pictogram badges instead of words on the orbit; a giant word behind the speaker at the same time, with a hollow outline copy in front of the body and two small words above it."
+      },
+      {
+        "t": "25.1-25.1",
+        "what": "Side camera angle. A stacked block at the upper left: white heavy 'They'll' / 'keep' and a red script word under it (starts 'you'); the right part of the block is hidden BEHIND her head.",
+        "speaker": "cut out from the room, side angle",
+        "kind": "type_behind_head",
+        "app_tool": "side_text",
+        "fit": "partial",
+        "missing": "Stack tucked behind the speaker's head (needs the speaker matte); last word in red script."
+      },
+      {
+        "t": "25.8-28.1",
+        "what": "At 25.8 a white shape with a curved lower edge comes down over the picture and leaves an extreme close-up profile of the speaker cut out on white (right side of the frame, facing left, from eyebrow to collar). A sentence then runs along a curved path beside her face, rotated to read from bottom to top, mixing fonts: black heavy sans ('But when', 'the', 'everyone else'), small black condensed italic serif ('want to be'), red heavy sans ('you', 'one') and red italic serif ('copies'); some words are upside-down on the curve. Down the left edge a column of four small full-body cut-outs of different people standing with notepads appears; at 27.3 black ink blots splash over one of them.",
+        "speaker": "extreme close-up profile, cut out on white",
+        "kind": "speaker_treatment",
+        "app_tool": "paper_cutout",
+        "fit": "partial",
+        "missing": "Extreme profile crop from a second angle; a white shape that wipes the room away; a sentence on a curved, near-vertical path with four font/colour styles; a column of stock people cut-outs; ink-blot splash."
+      },
+      {
+        "t": "28.8-30.3",
+        "what": "Front close shot. A giant ring of words around her, bigger than the frame and tilted: red heavy 'you' rotated at the left edge, huge white heavy 'know' across the bottom, white 'where' lower right, red 'to find' running down the right edge, white 'us' upside-down at the top. It holds for at least two samples.",
+        "speaker": "plain, in the room",
+        "kind": "curved_type",
+        "app_tool": "ring_text",
+        "fit": "partial",
+        "missing": "Same as 21.3: body-sized tilted ring larger than the frame, alternating red/white words, very large letters."
+      },
+      {
+        "t": "31.1-31.8",
+        "what": "Call to action over the plain front shot: small thin white sans words on the chest, one or two at a time: 'DM us' (31.1, with a small white round glint), 'at' (31.8); at 32.5 a thin grey 'Barsolmedia' and under it the outlined condensed logo word forming with red blobs, which becomes the end card.",
+        "speaker": "plain, in the room",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "One or two words at a time in a thin small sans centred on the chest; last caption word morphing into the brand logo."
+      }
+    ],
+    "captions": "No running subtitle track. Ordinary caption words appear only in the closing call to action (31.1-32.5): one or two words at a time ('DM us', 'at', 'Barsolmedia'), thin white sans in mixed case, about 15-30% of frame width, centred on the chest at about 40% of frame height, no box. Everywhere else the words are designed type; at 0.75 s sampling I cannot tell whether every spoken word is shown.",
+    "palette": "Room: deep red wall, red armchair, dark floor; side angle with blue-grey wall. Type: crimson red and white as a pair (heavy rounded sans, tall condensed caps), black on white scenes, script in dark red or white. Extra colours come from the content: teal icon badges, yellow neon crown and stars, lime-green folder tabs, pale mint/white UI world with orange, pink and blue from the app screenshots, iridescent glitter on one word. White/off-white worlds for the collage, the clones and the profile.",
+    "transitions": "Inferred. 0.3 to 1.8: the picture breaks into outlined polygon shards (1.1) and resolves into the white collage. 2.5 to 3.3: cannot tell (cut). 3.3 to 4.0: pull back while the crowd cut-out rises. 4.0 to 5.5: the whole frame turns into a tilted card and flies back with motion blur (4.8) onto the mint UI world. 7.8 to 8.6: push-in to one window. 10.1 to 10.8, 11.6 to 12.3, 13.1 to 13.8, 14.6 to 15.3, 16.8 to 17.6, 20.6 to 21.3, 22.1 to 22.8, 24.3 to 25.1, 28.1 to 28.8, 30.3 to 31.1: no in-between frame, cannot tell (look like hard cuts, several with a change of camera angle). 17.6 to 19.1: whip pan with motion blur between the clones. 19.1 to 19.8: jump to the wide view of all three. 25.1 to 25.8: a white shape with a curved edge covers the frame from the top. 27.3: black ink blots splash in. 32.5: logo forms over the last shot, then black.",
+    "pace": "About 32 s of content, 22 catalogued devices (21 without the watermark). Typical device length 0.75-1.5 s; longest are the UI world plus the chat close-up (about 5.3 s together, 5.5-10.1), the clone sequence on white (about 3.7 s) and the profile-on-white sentence (about 3 s). Of 43 sampled frames only 1 (22.8) shows the speaker with no graphic, about 2%; 2 more frames (5%) show her with only a small caption word. About 19 of 43 frames (44%) are not the room shot (UI world, folders, white-world composites).",
+    "signature": [
+      "Sentences wrapped on giant tilted 3D rings around the speaker's body, alternating crimson and white heavy rounded words, larger than the frame.",
+      "The speaker is rebuilt on white: face collage with cut-out eyes and mouth, three prop-holding clones on director's chairs, extreme profile with stock people cut-outs.",
+      "Real app screenshots and brand logos floating as a light 3D UI world with a blue 3D cursor, ending in a self-typing prompt.",
+      "Giant red tall condensed word behind (or in front of) the torso with small script words on its corners and round pictogram badges circling.",
+      "The scene change is itself a device: shards, the frame turning into a card, a whip pan between clones, a white shape wipe, ink blots."
+    ]
+  },
+  "B14": {
+    "notes": "Read from B14_01..B14_04. Speaker: the same woman as B13, in a blue striped shirt on the red armchair, same studio, front and side camera angles. The end card was NOT left out: black logo card from 31.1 to 34.8; not catalogued as a moment. Same reading rules as B12.",
+    "moments": [
+      {
+        "t": "0.3-30.3",
+        "what": "Permanent watermark: white outlined Instagram icon with '@BARSOLMEDIA' under it, right edge at about 27% height (0.3-8.6, 17.6-24.3), left edge at about 68% height (10.1-16.8, 25.1-30.3), fading during the change; icon in the pink/purple gradient at 2.5-4.0.",
+        "speaker": "not affected",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "A persistent handle watermark that changes corner every 7-8 s."
+      },
+      {
+        "t": "0.3-1.1",
+        "what": "Hook. At 0.3 (full-body wide shot) a white tall condensed caps 'STEAL' stands BEHIND her head, small (about 35% of frame width), with a red and green colour-split ghost smearing above it. At 1.1 the shot is punched in and the room is replaced by black: white tall condensed words are stretched in perspective up both sides of the frame like the walls of a corridor (each about 15% wide and 80% of the frame high, letters unreadable in full), a red condensed italic 'EDITS' is warped across the top like a ceiling, 'STEAL' stands straight BEHIND her head in the middle (about 45% width) and a small red script 'our' lies over it.",
+        "speaker": "cut out with the armchair; room replaced by black at 1.1",
+        "kind": "3d_type",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Words warped onto the side walls and ceiling of a perspective box around the speaker (a tunnel of type); room replaced by black; colour-split glitch on entry; small red script word laid over the central word."
+      },
+      {
+        "t": "1.8-1.8",
+        "what": "Side camera angle, close. Two stacked words BEHIND her head in a wide extended heavy caps face: white 'AHEAD' on top (about 80% of frame width, its last letter cut by her head) and glossy red 'GO' under it at the left with a dark glow.",
+        "speaker": "cut out from the room, in colour, side angle",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Two stacked words in two colours in a wide extended face (not tall condensed); glossy red; colour kept."
+      },
+      {
+        "t": "2.5-2.5",
+        "what": "Full-screen type, no speaker: black background, a giant dark-red tall condensed caps 'WON'T' filling about 95% of the width and half of the height, a white heavy wide 'IT' centred above it, and a thin horizontal white light streak with a bright core across the middle of the word.",
+        "speaker": "not visible",
+        "kind": "other",
+        "app_tool": "fullscreen_text",
+        "fit": "partial",
+        "missing": "Dark version (black with a dark-red giant condensed word and a small white word above); horizontal light-streak flare across the word."
+      },
+      {
+        "t": "3.3-5.5",
+        "what": "Side camera angle. A caption builds word by word on tilted, arched lines IN FRONT of her at chest and lap height: thin white rounded sans 'Half' (3.3), 'Half this app / copied' (4.0), then a large red signature script 'transitions' (about 55% of frame width) written across and under it with 'our' (4.8), and small 'this month' last (5.5). The lines rise to the right at about 15 degrees and bend like a rainbow.",
+        "speaker": "plain, side angle",
+        "kind": "script_word",
+        "app_tool": "script_accent",
+        "fit": "partial",
+        "missing": "Several lines on arched, tilted baselines built word by word; thin rounded sans for the sentence with the red script key word overlapping it; no swoosh."
+      },
+      {
+        "t": "4.0-5.5",
+        "what": "At the same time a hand of upright video cards with glowing red borders fans out at the upper left beside and behind her head: one tilted card flies in with motion blur at 4.0, five cards are spread at 4.8-5.5. The cards are screenshots of other reels (speakers with their own on-screen type).",
+        "speaker": "plain, side angle; cards behind her shoulder",
+        "kind": "photo_or_footage",
+        "app_tool": "thumbs (graphic kind)",
+        "fit": "partial",
+        "missing": "Five cards with real reel screenshots and a red glow border, flying in one by one and standing in the room behind the speaker's shoulder rather than as a separate diagram."
+      },
+      {
+        "t": "6.3-7.8",
+        "what": "Full-screen cutaway, no speaker. At 6.3 red smoke with light rays fills the frame and a thin white caps 'THE' spins in 3D in the middle. At 7.0 a dark scene: a red-lit office copier at the left pushing out sheets, each printed with the same black profile silhouette of a woman with a bun; a pile of identical sheets on the floor; a chrome 3D caps 'JUST' tumbling in the middle. At 7.8 closer on the copier with a giant red tall condensed 'SAME' (about 65% of frame width, 35% of height) standing BEHIND the machine while another sheet slides out.",
+        "speaker": "not visible",
+        "kind": "cutaway_world",
+        "app_tool": "visual_scene",
+        "fit": "partial",
+        "missing": "A photoreal animated scene in which an object acts out the idea (copier printing identical portraits); a chrome 3D word tumbling inside the scene; a giant word standing behind the scene object; red smoke burst as the way in."
+      },
+      {
+        "t": "8.6-10.1",
+        "what": "Full-screen cutaway, no speaker: a dark room, a woman with a ponytail seen from behind at a desk with a monitor showing a video-editing timeline, a desk lamp, headphones, plant and mug; two framed pictures on the wall, one with the brand mark. A giant red tall condensed 'EDITING' stands on the wall BEHIND the monitor and the frames, and grows from about 30% of frame width (8.6) to the full width and about 55% of the height (9.3) as the view pushes in. Thin white sans words run on a wavy path across the middle, each at its own angle: 'because' on an arc at the top (8.6), 'isn't' rotated steeply at the left (9.3), then 'the', 'only' and bold italic caps 'REASON' sloping down at the right (10.1).",
+        "speaker": "not visible (acted back view at a desk)",
+        "kind": "cutaway_world",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "A giant word placed in the depth of the picture (in front of the wall, behind the foreground objects); push-in; caption words on a wavy path, each with its own rotation, instead of a sentence on a dark band."
+      },
+      {
+        "t": "10.8-10.8",
+        "what": "Side camera angle, close. BEHIND her at the upper left stands a giant red 3D extruded block letter with shaded side faces, cropped by the frame so the word cannot be read. Over its top: a white italic serif 'it' and a chrome italic serif 'went' (blurred).",
+        "speaker": "cut out from the room, in colour, side angle",
+        "kind": "3d_type",
+        "app_tool": "extruded_word",
+        "fit": "partial",
+        "missing": "Extruded word standing in the room behind the speaker and cropped by the frame edge; small serif and chrome lead-in words over its top."
+      },
+      {
+        "t": "11.6-12.3",
+        "what": "Side camera angle, wider. A thin white signature script writes on at the upper left ('The' at 11.6, 'The First' at 12.3); at 12.3 a giant red tall condensed display word 'SENTENCE' (about 70% of frame width, slight 3D shadow) stands BEHIND her head with the script lying over its top-left corner and a faint small script word at its right end.",
+        "speaker": "cut out from the room, in colour, side angle",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Script lead-in written first, then left over the top of the giant word; slight 3D shadow; colour kept."
+      },
+      {
+        "t": "13.1-14.6",
+        "what": "Full-screen flat illustration, no speaker. 13.1-13.8: solid dark red background with a flat black silhouette of a ponytailed woman sitting at a small table and writing (side view, right half); at the top left a left-aligned poster headline in white geometric sans caps: small 'EVERY' (slides in from the left at 13.1), very large heavy 'HOOK' (about 75% of frame width), small 'WE', and a next small word still blurred. 14.6: the colours flip to a cream background with a tall black silhouette of the woman standing and writing in a notebook (about 90% of frame height) and a black heavy italic caps 'ONE' beside her head.",
+        "speaker": "not visible (replaced by a flat silhouette figure that resembles her)",
+        "kind": "cutaway_world",
+        "app_tool": "visual_scene",
+        "fit": "partial",
+        "missing": "Flat two-colour silhouette illustration of a figure that matches the speaker; poster headline with one giant word and small words around it; palette flip (red to cream) on the next beat."
+      },
+      {
+        "t": "15.3-16.8",
+        "what": "Front wide shot (15.3 is slightly blurred, pulling back). A sentence in thin white sans runs on a tilted ring around her body: 'First' on an arc above her head with a small shadow (15.3); 'it' top right, 'tells' vertical at the right, 'you' upside-down in front of her chest (16.1); 'you' vertical at the left, 'what you' upside-down along the near side, 'is' at the right edge (16.8). At 16.8 a large red cursive script 'Believe' with a big capital B and soft 3D shading (about 60% of frame width) stands above her head.",
+        "speaker": "plain, in the room",
+        "kind": "curved_type",
+        "app_tool": "ring_text",
+        "fit": "partial",
+        "missing": "Ring around the torso, tilted, with the near side upside-down and words arriving one by one; a large red script key word with soft 3D above the head at the same time."
+      },
+      {
+        "t": "17.6-18.3",
+        "what": "Side camera angle. A dark poster card comes in beside her at the left, bent in perspective at 17.6 (dark portrait with a red bar over the eyes and small social icons) and upright at 18.3 (black card headed 'MORE FOLLOWERS' in condensed caps with a figure, a flaming outline and like icons), standing behind her shoulder. In front, a two-line caption in thin white sans tilted down to the right: 'then it tells you' / 'why that...' with the second line larger.",
+        "speaker": "plain, side angle",
+        "kind": "photo_or_footage",
+        "app_tool": "post (graphic kind)",
+        "fit": "partial",
+        "missing": "A designed poster/thumbnail card with its own picture that bends in 3D on entry and stands behind the speaker's shoulder; a tilted two-line caption with a size step in front."
+      },
+      {
+        "t": "19.1-23.6",
+        "what": "Full-screen cutaway, no speaker: near-black with red haze, a star-shaped lens flare at the top right and a blurred striped column at the left. In the centre a deck of dark glassy cards (each a portrait of a person in a hat with red light over the eyes and a small label on its edge) opens from one card (19.1) to a fan of about ten (20.6-22.1) and turns slowly. Lines of type replace each other above it, the old line left as a faded ghost: thin wide italic sans 'Write' (19.1); a big red outlined '10' with 'of those' (19.8); 'before you film' with a red script 'anything' (20.6-21.3); 'then use the' with a big dark-red script 'one' (22.1-22.8); 'that makes you think' with a big dark-red script 'twice' (23.6).",
+        "speaker": "not visible",
+        "kind": "cutaway_world",
+        "app_tool": "playing_cards",
+        "fit": "partial",
+        "missing": "One deck that fans out card by card as a count (ten) floating in a dark hazy space with lens flare, instead of cards dealt on a table one per item; cards with photo faces; a sentence delivered in five replacing lines with a script key word each and ghost trails."
+      },
+      {
+        "t": "24.3-25.1",
+        "what": "Side camera angle. Thin white 'You' rotated at the upper left (24.3); at 25.1 a red 3D extruded tall condensed 'COPY' (about 40% of frame width, tilted about 10 degrees, glossy with pale side faces) stands at the upper left behind her raised phone, which overlaps the bottom of the word, with thin white 'You', 'can', 'the' set on a circle around it.",
+        "speaker": "plain, side angle; her hand and phone are in front of the word",
+        "kind": "3d_type",
+        "app_tool": "extruded_word",
+        "fit": "partial",
+        "missing": "Small words on a circle around the extruded word; the word standing in the room so that the speaker's hand passes in front of it."
+      },
+      {
+        "t": "25.8-27.3",
+        "what": "Front wide shot. Tiny thin white italic words appear widely spaced across the top third ('b' at 25.8; 'but', 'you', 'c' at 26.6). At 27.3 a giant red tall condensed 'COPY' with inner shadow (about 65% of frame width, 35% of frame height) stands BEHIND her head and the tiny words 'but', 'you', 'can't' now lie in dark script along its top edge.",
+        "speaker": "cut out from the room, in colour",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "Tiny spaced lead-in words that appear first on the empty room and then sit on the top edge of the giant word; inner shadow; colour kept."
+      },
+      {
+        "t": "28.1-28.8",
+        "what": "Punched-in front shot. One giant WHITE tall condensed word per beat BEHIND her head: 'THAT' (28.1, about 45% of frame width), then 'IT' (28.8). At 28.1 her face is covered by a grey stone-like mask with engraved lines that follows her head; at 28.8 the face is normal and a red glow with thin white vertical scratch lines flares along the bottom of the frame.",
+        "speaker": "cut out from the room; face replaced by a textured grey mask for one beat",
+        "kind": "type_behind_head",
+        "app_tool": "kinetic_words",
+        "fit": "partial",
+        "missing": "The replacing poster words stand BEHIND the head at one fixed place (kinetic_words puts them around the speaker); a tracked textured face mask for one beat; red light-leak with scratch lines."
+      },
+      {
+        "t": "29.6-30.3",
+        "what": "Call to action over the plain front shot: a small thin white lowercase 'are' on the chest (29.6), then thin white italic caps 'BARSOLMEDIA' (30.3, about 35% of frame width) with a small white round glint at the right; the next frame is the logo on black.",
+        "speaker": "plain, in the room",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "One word at a time in a thin small sans centred on the chest."
+      }
+    ],
+    "captions": "No running subtitle track. Ordinary caption words appear only at the very end (29.6-30.3): one word at a time, thin white sans ('are' lowercase, 'BARSOLMEDIA' in italic caps), about 10-35% of frame width, centred on the chest at about 43% of frame height. Elsewhere the sentence is carried by designed type: thin white sans or thin italic words on curved or tilted lines with one key word in red script or in a giant red condensed word.",
+    "palette": "Room: deep red wall, red armchair, dark floor; side angle with blue-grey wall and a red-lit window. Type: crimson red (giant condensed words, script key words, extruded words), white (thin sans, giant words on two beats), once chrome/silver. Cutaways stay in the same family: black with red haze, a red-lit copier, flat dark red with black silhouette, one cream page with black silhouette, one dim blue-grey desk scene with a warm lamp. No other accent colour.",
+    "transitions": "Inferred. 0.3 to 1.1: punch-in with a colour-split glitch on the type and the room dropping to black. 1.1 to 1.8: change of camera angle. 1.8 to 2.5: to a full-screen type card with a horizontal light streak (looks like a flash). 2.5 to 3.3: cannot tell. 5.5 to 7.0: red smoke with light rays covers the frame (6.3). 7.8 to 8.6, 10.1 to 10.8, 12.3 to 13.1, 16.8 to 17.6, 18.3 to 19.1, 23.6 to 24.3, 25.1 to 25.8: no in-between frame, cannot tell (look like hard cuts). 8.6 to 9.3: push-in (the wall word grows). 13.1: headline slides in from the left. 13.8 to 14.6: palette flip red to cream. 14.6 to 15.3: pull-back with slight blur. 19.1 to 23.6: caption lines cross-fade with ghost trails. 27.3 to 28.1: punch-in. 28.8: red light leak with scratch lines. 30.3 to 31.1: last caption word becomes the logo on black.",
+    "pace": "About 30.5 s of content, 18 catalogued devices (17 without the watermark). Typical device length 0.75-1.5 s; longest are the card-deck scene (about 5.3 s, with a new line of type every 0.75-1.5 s), the copier (about 2.3 s), the desk scene (about 2.3 s) and the arched caption with the card fan (about 3 s). Of 41 sampled frames none shows the speaker with no graphic at all (0%); 4 frames (10%) show her with only tiny words (25.8, 26.6, 29.6, 30.3). About 15 of 41 frames (37%) are full-screen cutaways without the speaker.",
+    "signature": [
+      "Giant red tall condensed word behind the head, announced by a thin white script or tiny spaced words that end up lying on its top edge.",
+      "Type built into the depth of a scene: words on the walls of a perspective tunnel, a word on the wall behind a monitor, a word standing behind a copier, a hand passing in front of an extruded word.",
+      "Black-and-red cutaway worlds where an object performs the line (copier printing the same portrait, a deck fanning out to ten cards), with the caption delivered line by line above it.",
+      "Captions on tilted or arched baselines and on rings around the body, thin white sans with one large red script key word.",
+      "One surprise per reel on the speaker herself (stone face mask for a single beat) and a red glitch/smoke burst as punctuation."
+    ]
+  }
+}

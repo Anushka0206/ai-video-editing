@@ -77,8 +77,8 @@ def enhance_picture(video):
     better = ROOT / "output" / "_enhanced" / f"{video.stem}.mp4"  # same name, so the run folder is named as before
     if not (better.exists() and better.stat().st_mtime > video.stat().st_mtime):
         try:  # its own process: its errors end only itself
-            step("0 stabilise and enhance picture", subprocess.run, [sys.executable, str(ROOT / "tools" / "enhance" / "enhance.py"), "--video", str(video), "--out", str(better),
-                 "--tools", "denoise", "stabilize"], check=True)
+            step("0 enhance picture", subprocess.run, [sys.executable, str(ROOT / "tools" / "enhance" / "enhance.py"), "--video", str(video), "--out", str(better),
+                 "--tools", "denoise", *(["stabilize"] if read_json(ROOT / "scene_kit" / "brand.json").get("stabilize") else [])], check=True)  # stabilising is off unless brand.json asks for it: on the owner's footage it added shake
         except (subprocess.CalledProcessError, OSError) as e:
             print(f"        picture could not be enhanced, the original is used ({e})")
             better.unlink(missing_ok=True)

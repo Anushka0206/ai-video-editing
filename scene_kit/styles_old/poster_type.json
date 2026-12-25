@@ -1,0 +1,86 @@
+{
+ "name": "poster_type",
+ "use_for": "A design or craft talk where the words themselves are the show: editing, design, sound, colour, creative rules.",
+ "learned_from": "second set, reels 07, 14 and 24 (flat red or blue grounds, huge stretched and bent lettering, the speaker seen through words, faces cut into pieces)",
+ "themes": [
+  "coral",
+  "sky"
+ ],
+ "brand": {
+  "cap": "outline",
+  "bg": "blobs",
+  "fx": null,
+  "grade": "punchy",
+  "caps": true
+ },
+ "hero": "big",
+ "swap": [
+  "whip",
+  "strips",
+  "pop",
+  "tilt",
+  "morph"
+ ],
+ "cover": [
+  "bars",
+  "wipe",
+  "circle"
+ ],
+ "reveal": [
+  "shutter",
+  "slide_up"
+ ],
+ "zooms": "many",
+ "showpieces": 3,
+ "avoid": [
+  "phone_comments",
+  "phone_steps",
+  "couch_wall",
+  "chalkboard",
+  "clipboard_note",
+  "ui_world",
+  "story_scene",
+  "cinema_strip"
+ ],
+ "prefer": {
+  "templates": [
+   "text_window",
+   "liquid_stretch",
+   "ring_text",
+   "duotone_wash",
+   "extruded_word",
+   "outline_echo",
+   "floor_text",
+   "echo_stack",
+   "kinetic_words",
+   "font_wave",
+   "tiny_speaker_big_word",
+   "face_collage"
+  ],
+  "graphics": [
+   "swatches",
+   "tags",
+   "slider",
+   "tiers",
+   "fan",
+   "stat",
+   "versus"
+  ]
+ },
+ "sfx": "sharp",
+ "direction": "Typography is the picture. Open through a word, stretch one word, run one phrase around the head, turn the frame into two colours for the turn. Very few cards or diagrams.",
+ "words": [
+  "design",
+  "edit",
+  "editing",
+  "editor",
+  "motion",
+  "sound",
+  "colour",
+  "color",
+  "font",
+  "style",
+  "clean",
+  "creative"
+ ]
+}

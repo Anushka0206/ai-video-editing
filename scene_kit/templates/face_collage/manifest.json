@@ -1,0 +1,22 @@
+{
+ "name": "face_collage",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  1180,
+  1440
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "alone": true,
+ "face": true,
+ "seconds": [
+  1.2,
+  3.5
+ ],
+ "use_for": "The picture turns black and white and the speaker's eyes and mouth are pasted over it as big colour cut-outs. Use for a demand for attention or a strong feeling: 'look at me', 'listen', 'I was shocked'. Once."
+}

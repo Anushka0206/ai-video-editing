@@ -76,6 +76,11 @@ def call_api(user, cfg, images=(), system=None, usage=None):
             error = "empty answer"
         except urllib.error.HTTPError as e:
             error = f"HTTP {e.code} for {cfg['provider']} / {cfg['model']}"
+            try:  # the provider says why (limit used up, no credit, key switched off): worth showing, without its links
+                said = json.loads(e.read().decode("utf-8", "replace"))["error"]["message"]
+                error += ": " + " ".join(said.split("Manage it")[0].split("http")[0].split())[:200]
+            except (OSError, ValueError, KeyError, TypeError, AttributeError):
+                pass
             if e.code in (400, 401, 402, 403, 404):
                 break  # a retry cannot fix these
         except Exception as e:

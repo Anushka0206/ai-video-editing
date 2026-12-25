@@ -1,0 +1,116 @@
+{
+ "name": "footage_story",
+ "title": "Story with footage",
+ "use_for": "A story that happened: a case study, behind the scenes, an event, a film or a person used as the example. Names, places, dates, numbers of things done.",
+ "look": "Daylight room, a quick rhythm. Real pictures carry the story: photo cards beside the speaker, a split screen, full-frame pictures. Counts stand giant behind the head. Small white pill captions.",
+ "learned_from": {
+  "videos": [
+   "A01",
+   "A17",
+   "A18"
+  ],
+  "match": 0.87,
+  "cuts_per_10s": 6.1
+ },
+ "themes": [
+  "acid",
+  "tangerine"
+ ],
+ "brand": {
+  "cap": "boxwhite",
+  "caps": false
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   1.8,
+   4
+  ],
+  "hidden": 0.4,
+  "designed_per_30s": 4,
+  "graphics_per_30s": 2,
+  "photos_per_30s": 4
+ },
+ "only": [
+  "story_scene",
+  "split_screen",
+  "chapter_number",
+  "giant_word",
+  "tape_label",
+  "kinetic_words",
+  "cinema_strip",
+  "freeze_frame"
+ ],
+ "when": {
+  "story_scene": "A place, an event or a moment of the story is described: the picture fills the frame.",
+  "split_screen": "The speaker tells what was happening somewhere else: speaker below, the key phrase above.",
+  "chapter_number": "A count from the story ('27 reels', '5 days', '24 hours'): giant behind the head.",
+  "giant_word": "The one word that names how it felt or what it was ('toxic', 'simple'). Once.",
+  "tape_label": "The name of a film, a person, a client or a place the first time it is said: a label slapped on.",
+  "kinetic_words": "A quick list of things that happened, one word each.",
+  "cinema_strip": "A calm, serious beat of the story or its turning point.",
+  "freeze_frame": "'That moment' or 'back then': the picture becomes a snapshot. Once."
+ },
+ "prefer": {
+  "templates": [
+   "story_scene",
+   "split_screen",
+   "chapter_number",
+   "giant_word",
+   "tape_label",
+   "kinetic_words",
+   "cinema_strip",
+   "freeze_frame"
+  ],
+  "graphics": [
+   "thumbs",
+   "frames",
+   "photo_steps",
+   "timer",
+   "calendar",
+   "stat",
+   "faces",
+   "post",
+   "fan"
+  ]
+ },
+ "never": [
+  "abstract diagrams where a real picture exists",
+  "a frame or REC marks over the video",
+  "full-screen type walls"
+ ],
+ "swap": [
+  "flash",
+  "whip",
+  "tear",
+  "strips"
+ ],
+ "cover": [
+  "bars",
+  "wipe"
+ ],
+ "reveal": [
+  "shutter",
+  "iris"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "sfx": "soft",
+ "direction": "Show, do not explain: every named thing, person, place or step gets its real picture as a photo card or a full frame (brolls). Numbers of the story stand behind the head. End on the speaker with captions only.",
+ "words": [
+  "story",
+  "shoot",
+  "client",
+  "team",
+  "day",
+  "days",
+  "hours",
+  "delivered",
+  "film",
+  "scene",
+  "happened",
+  "remember",
+  "went",
+  "found"
+ ]
+}

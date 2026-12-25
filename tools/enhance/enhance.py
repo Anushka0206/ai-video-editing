@@ -121,7 +121,10 @@ def enhance(video, out, tools, height=1920, pause=0.6, margin=0.15):
         top, bottom = map(float, rate.split("/"))
         steady = work / "steady.mp4"
         crop = stabilize(video, steady, round(top / bottom, 3))
-        print(f"stabilize: cropped {crop:.0%} of the picture")
+        if crop is None:
+            steady = video.resolve()
+        else:
+            print(f"stabilize: cropped {crop:.0%} of the picture")
     parts = keep_parts(video, duration, pause, margin) if "cuts" in tools and audio else [(0.0, duration)]
     encode = ["-c:v", "libx264", "-preset", "medium", "-crf", "18", "-movflags", "+faststart"]
     if parts == [(0.0, duration)]:

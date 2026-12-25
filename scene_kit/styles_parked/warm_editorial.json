@@ -1,0 +1,132 @@
+{
+ "name": "warm_editorial",
+ "title": "Warm editorial",
+ "use_for": "A personal story or a lesson told with taste: how I started, my routine, what I learned, a creator talking about their craft or their journey. Warm and a little cinematic.",
+ "look": "A warm, dim room in brown and gold. Small slanted serif captions. The speaker is treated like a picture: in a round or framed card, cut out with a dashed line, tracked by a camera frame. Gold and cream words, hand-drawn arrows and labels, photo cards on a dark red or cream ground.",
+ "learned_from": {
+  "videos": [
+   "B01",
+   "B06",
+   "B23"
+  ],
+  "match": 0.47,
+  "cuts_per_10s": 5.1
+ },
+ "loose": true,
+ "themes": [
+  "gold",
+  "amber"
+ ],
+ "brand": {
+  "cap": "serif",
+  "caps": false
+ },
+ "hero": "serif",
+ "pace": {
+  "scene_seconds": [
+   2,
+   4.5
+  ],
+  "hidden": 0.35,
+  "designed_per_30s": 5,
+  "graphics_per_30s": 3,
+  "photos_per_30s": 2
+ },
+ "only": [
+  "avatar_timeline",
+  "story_scene",
+  "callout",
+  "tape_label",
+  "metal_text",
+  "arc_text",
+  "pixel_block_text",
+  "face_hud",
+  "dashed_outline",
+  "doodle_boil",
+  "freeze_frame",
+  "speaker_card",
+  "script_accent"
+ ],
+ "when": {
+  "avatar_timeline": "Years, stages or a journey are told ('in 2020', 'then in 2024'): the speaker in a round picture over a line of dates.",
+  "story_scene": "A scene of the story in another place or time ('a tower in the city', 'the office at 6 am'): a picture fills the frame.",
+  "callout": "Introducing who someone is ('the podcast guy', 'the founder'): a label with a thin line or arrow.",
+  "tape_label": "A time, a place or a name the first time it is said ('6 am', 'Monday'): a small paper label.",
+  "metal_text": "Money, a win, the thing everyone wants ('captions', 'viral'): one gold word.",
+  "arc_text": "A short side phrase that leads into the gold word ('comment', 'and this').",
+  "pixel_block_text": "A rule or a deadline said like a slogan ('go home at 5'). Once.",
+  "face_hud": "The speaker talks about tracking, AI, a camera or being analysed: a tracking frame on the face.",
+  "dashed_outline": "Cutting out, selecting or separating something: a dashed line round the speaker.",
+  "doodle_boil": "An excited aside or 'look at this': hand-drawn arrows and sparks round the speaker.",
+  "freeze_frame": "'But now', before and after, a turning point: the picture becomes a tilted photo card.",
+  "speaker_card": "2 or 3 facts about one person or account listed under their framed picture.",
+  "script_accent": "One feeling word of a personal line."
+ },
+ "prefer": {
+  "templates": [
+   "avatar_timeline",
+   "story_scene",
+   "callout",
+   "tape_label",
+   "metal_text",
+   "arc_text",
+   "pixel_block_text",
+   "face_hud",
+   "dashed_outline",
+   "doodle_boil",
+   "freeze_frame",
+   "speaker_card",
+   "script_accent"
+  ],
+  "graphics": [
+   "alerts",
+   "profile",
+   "faces",
+   "timer",
+   "calendar",
+   "post",
+   "price",
+   "stat",
+   "thumbs"
+  ]
+ },
+ "never": [
+  "yellow or neon accents",
+  "tall poster capitals in every scene",
+  "glass diagrams and wireframes",
+  "a frame or REC marks over the whole video"
+ ],
+ "swap": [
+  "tear",
+  "peel",
+  "flash",
+  "liquid"
+ ],
+ "cover": [
+  "circle",
+  "wipe"
+ ],
+ "reveal": [
+  "iris",
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 4,
+ "sfx": "soft",
+ "direction": "Tasteful and personal. Treat the speaker as the subject of a film: frame them, label them, put the dates of their story under them. One gold word for the thing that matters, small serif captions for everything else, and a picture when the story goes somewhere.",
+ "words": [
+  "started",
+  "journey",
+  "years",
+  "ago",
+  "learned",
+  "routine",
+  "morning",
+  "podcast",
+  "founder",
+  "story",
+  "remember",
+  "built",
+  "habit"
+ ]
+}

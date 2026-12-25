@@ -1,4 +1,5 @@
-"""Editing styles: scene_kit/styles/*.json. One per video, chosen from what is said, never one of the last two used."""
+"""Editing styles: scene_kit/styles/*.json, each learned from a group of the owner's reference reels that are edited alike
+(scene_kit/reference/style_groups.json). One per video, chosen from what is said, never one of the last two used."""
 import json
 import re
 import zlib
@@ -7,6 +8,9 @@ from .rulebook import norm
 from .schema import ROOT, read_json, write_json
 
 FOLDER = ROOT / "scene_kit" / "styles"
+OLD = ROOT / "scene_kit" / "styles_old"  # the styles from before the reference study: still readable by name, never chosen or offered
+PARKED = ROOT / "scene_kit" / "styles_parked"  # styles set aside while one style is being mastered: readable by name, not chosen or offered
+BASE = ("speaker_title", "fullscreen_text", "visual_scene", "blur_text", "floating_cards")  # what every style may use
 HISTORY = ROOT / "output" / "scene_looks.json"
 DEFAULT = "signature"
 FRESH = 6  # the AI may pick among this many styles; all the others were used more recently
@@ -20,7 +24,14 @@ def every():
 
 def get(name):
     """The style, or {} for none: then everything behaves as it did before styles."""
-    return every().get(name or "", {})
+    if not name:
+        return {}
+    if name in every():
+        return every()[name]
+    for folder in (PARKED, OLD):
+        if (folder / f"{name}.json").exists():
+            return read_json(folder / f"{name}.json")
+    return {}
 
 
 def recent():
@@ -39,7 +50,7 @@ def choose(words, video, cfg=None, call=None, wanted=None):
     looks = every()
     if wanted in looks:
         return wanted, None
-    keep = max(len(looks) - FRESH, min(len(looks) - 1, 2))  # this many of the latest styles are blocked
+    keep = 0 if len(looks) < 4 else max(len(looks) - FRESH, min(len(looks) - 1, 2))  # this many of the latest styles are blocked; with only a few styles what is said decides alone
     used = recent()[-keep:] if keep > 0 else []
     open_ = {n: k for n, k in looks.items() if n not in used} or looks
     if cfg and call:
@@ -57,5 +68,8 @@ def choose(words, video, cfg=None, call=None, wanted=None):
 
 def kit(templates, name):
     """The templates this style uses."""
-    avoid = set(get(name).get("avoid", ()))
+    look = get(name)
+    avoid, only = set(look.get("avoid", ())), look.get("only")
+    if only:  # a style learned from the reference reels uses the tools seen in those reels, and no others
+        return {n: m for n, m in templates.items() if n in only or n in BASE}
     return {n: m for n, m in templates.items() if n not in avoid}

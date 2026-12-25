@@ -1,0 +1,11 @@
+{
+ "name": "taped_photo",
+ "styles": ["big", "serif"],
+ "visual": false,
+ "fullscreen": true,
+ "band": [1200, 1440],
+ "under_face": false,
+ "world": true,
+ "seconds": [1.6, 5],
+ "use_for": "A real photo in a frame on a squared paper page, with a torn paper tape label on top naming it. Use when a line shows a thing, a place, a person or a moment that deserves the whole screen ('I go to work at 6', 'the office', 'that book'). Give a broll on a word of this scene: that picture is framed."
+}

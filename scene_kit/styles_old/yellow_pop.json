@@ -1,0 +1,67 @@
+{
+ "name": "yellow_pop",
+ "use_for": "Fun, fast tips and hot takes.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "amber"
+ ],
+ "brand": {
+  "cap": "pop",
+  "bg": "stripes",
+  "grade": "vivid",
+  "caps": true
+ },
+ "hero": "big",
+ "swap": [
+  "punch",
+  "whip",
+  "pop",
+  "tilt"
+ ],
+ "cover": [
+  "wipe"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "many",
+ "showpieces": 2,
+ "avoid": [
+  "couch_wall",
+  "framework"
+ ],
+ "direction": "Short punchy lines, one big word at a time, stickers of the point not paragraphs.",
+ "words": [
+  "tip",
+  "hack",
+  "easy",
+  "free"
+ ],
+ "prefer": {
+  "templates": [
+   "extruded_word",
+   "floor_text",
+   "outline_fill",
+   "liquid_stretch",
+   "tape_label",
+   "strike_replace",
+   "kinetic_words",
+   "pixel_block_text",
+   "stack_cards",
+   "clone_trio"
+  ],
+  "graphics": [
+   "tags",
+   "tiers",
+   "timer",
+   "button",
+   "stat",
+   "alerts",
+   "fan"
+  ]
+ },
+ "sfx": "sharp"
+}

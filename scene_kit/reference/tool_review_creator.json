@@ -1,0 +1,150 @@
+{
+ "style": "creator",
+ "used": {
+  "number_flip": {
+   "seen_in": "B29 B26",
+   "when": "The one figure the talk turns on, said in digits (an amount, a percentage, a year, a count): each digit rolls up in its own tile on a full screen. Once or twice."
+  },
+  "taped_photo": {
+   "seen_in": "B01 B29",
+   "when": "A thing, a place, a person or a moment that deserves the whole screen ('go to work at 6', 'the office'): the real photo in a frame with a torn tape label. Give it a broll."
+  },
+  "giant_word": {
+   "seen_in": "B25",
+   "when": "A brand, a tool or the topic word named out loud ('Claude', 'editors'): it stands huge behind the head."
+  },
+  "pixel_block_text": {
+   "seen_in": "B01 B29",
+   "when": "A rule, a time or a slogan said like a punchline ('go home at 5', 'then bought big'): chunky pixel blocks. One short word, once."
+  },
+  "avatar_timeline": {
+   "seen_in": "B01",
+   "when": "Years or stages of a journey ('2019', 'then 2024'): the speaker in a circle over a line of dates."
+  },
+  "callout": {
+   "seen_in": "B01",
+   "when": "Introducing who someone or something is ('the podcast guy', 'the founder'): a label with a line pointing."
+  },
+  "sticker_speaker": {
+   "seen_in": "B25",
+   "when": "'I', 'this is me', introducing themselves, or 'look at this': a white sticker outline round the speaker. Once."
+  },
+  "phone_frame": {
+   "seen_in": "B25",
+   "when": "Talking about recording, a clip, a reel or the camera: the speaker inside a phone with REC and a timer."
+  },
+  "freeze_frame": {
+   "seen_in": "B25",
+   "when": "'Freeze', 'that moment', a before and after: the picture becomes a snapshot. Once."
+  },
+  "card_orbit": {
+   "seen_in": "B25",
+   "when": "2 to 4 results, styles or examples shown together as cards."
+  },
+  "photo_wall": {
+   "seen_in": "B25 B29",
+   "when": "Several real things named and then summed up: their photos land together. Needs 3 brolls."
+  },
+  "chart_grow": {
+   "seen_in": "B25",
+   "when": "Followers, money or results going up or down: the chart draws itself."
+  },
+  "scribble_circle": {
+   "seen_in": "B26",
+   "when": "The one phrase that is the point ('it is leverage'): circled by hand."
+  },
+  "paper_cutout": {
+   "seen_in": "B29 B26",
+   "when": "An announcement or the turn of the argument: the speaker cut out on the page."
+  },
+  "chalkboard": {
+   "seen_in": "B29",
+   "when": "A fact, a name of an index or a figure being taught ('S&P 500 went up')."
+  },
+  "clipboard_note": {
+   "seen_in": "B29",
+   "when": "'The real question is ...', a checklist mindset, something to think about."
+  },
+  "sky_world": {
+   "seen_in": "B29",
+   "when": "The call to action or a big promise at the end ('visit now', 'for editors')."
+  },
+  "story_scene": {
+   "seen_in": "B01 B29",
+   "when": "A scene in another place or time that should fill the frame."
+  },
+  "tape_label": {
+   "seen_in": "B01",
+   "when": "A label for a time, a task or a name the first time it is said ('6 am', 'train')."
+  },
+  "typewriter": {
+   "seen_in": "B25",
+   "when": "A command, a search or a prompt that is typed."
+  },
+  "script_accent": {
+   "seen_in": "B29 B26",
+   "when": "One word written by hand across the picture ('billion', 'every')."
+  },
+  "chapter_number": {
+   "seen_in": "B29",
+   "when": "A spoken count ('three years', 'step 2'): the number giant behind the head."
+  }
+ },
+ "always": {
+  "speaker_title": "The speaker with captions.",
+  "fullscreen_text": "A huge headline on a squared page, built word by word (B29).",
+  "visual_scene": "A rolling number or a large icon.",
+  "blur_text": "A question: the speaker goes soft behind the words.",
+  "floating_cards": "Small tiles above the head, one per thing named."
+ },
+ "left_out": {
+  "arc_text": "Not seen in these four reels.",
+  "cinema_screen": "Not seen in these four reels.",
+  "cinema_strip": "Not seen in these four reels.",
+  "clone_trio": "Not seen in these four reels.",
+  "couch_wall": "Not seen in these four reels.",
+  "cover_story": "Not seen in these four reels.",
+  "dashed_outline": "Not seen in these four reels.",
+  "depth_words": "Not seen in these four reels.",
+  "doodle_boil": "Not seen in these four reels.",
+  "duotone_wash": "Not seen in these four reels.",
+  "echo_stack": "Not seen in these four reels.",
+  "extruded_word": "Not seen in these four reels.",
+  "face_collage": "Not seen in these four reels.",
+  "face_hud": "Not seen in these four reels.",
+  "floor_text": "Not seen in these four reels.",
+  "font_letters": "Not seen in these four reels.",
+  "font_wave": "Not seen in these four reels.",
+  "framework": "Not seen in these four reels.",
+  "green_screen": "Not seen in these four reels.",
+  "halftone_speaker": "Not seen in these four reels.",
+  "headline_wall": "Not seen in these four reels.",
+  "kinetic_words": "Not seen in these four reels.",
+  "liquid_stretch": "Not seen in these four reels.",
+  "metal_text": "Not seen in these four reels.",
+  "neon_word": "Not seen in these four reels.",
+  "orbit": "Not seen in these four reels.",
+  "outline_echo": "Not seen in these four reels.",
+  "outline_fill": "Not seen in these four reels.",
+  "phone_comments": "Not seen in these four reels.",
+  "phone_steps": "Not seen in these four reels.",
+  "playing_cards": "Not seen in these four reels.",
+  "pull_back_reveal": "Not seen in these four reels.",
+  "ribbon_text": "Not seen in these four reels.",
+  "ring_text": "Not seen in these four reels.",
+  "scramble_swap": "Not seen in these four reels.",
+  "selection_box": "Not seen in these four reels.",
+  "side_text": "Not seen in these four reels.",
+  "speaker_card": "Not seen in these four reels.",
+  "split_screen": "Not seen in these four reels.",
+  "spotlight_dim": "Not seen in these four reels.",
+  "stack_cards": "Not seen in these four reels.",
+  "strike_replace": "Not seen in these four reels.",
+  "text_roll": "Not seen in these four reels.",
+  "text_window": "Not seen in these four reels.",
+  "tiny_speaker_big_word": "Not seen in these four reels.",
+  "type_spread": "Not seen in these four reels.",
+  "type_stack": "Not seen in these four reels.",
+  "ui_world": "Not seen in these four reels."
+ }
+}

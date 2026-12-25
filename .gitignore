@@ -13,6 +13,7 @@ __pycache__/
 samples/*.mp4
 samples/*.words.json
 reference/
+!scene_kit/reference/
 *.zip
 runs/
 samples/uploads/
@@ -25,3 +26,9 @@ tests/golden/**/*.png
 tests/golden/**/*.jpg
 tools/*.exe
 assets/music/*/*.mp3
+
+# other people's reel frames, own photos and local settings stay on this computer
+reference_styles/
+samples/test_photos/
+samples/try_*
+.claude/

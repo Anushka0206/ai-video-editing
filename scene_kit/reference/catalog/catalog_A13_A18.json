@@ -1,0 +1,922 @@
+{
+  "A13": {
+    "moments": [
+      {
+        "t": "0.3",
+        "what": "Three-line hook stack in the upper-left quarter, above and beside the head, not touching the face: 'every' small white, 'seo' huge lowercase yellow with a soft glow (about half the frame width), 'tool' medium white stepped to the lower right. Tight rounded grotesque, letters almost touching. A yellow light leak tints the lower-left corner of the picture.",
+        "speaker": "plain, medium shot at a table",
+        "kind": "type_in_front",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "words placed above/beside the head in the top-left instead of under the face; three sizes in one staggered stack; glow on the yellow word; yellow light-leak tint over the picture"
+      },
+      {
+        "t": "1.1-1.8",
+        "what": "The speaker picture shrinks into a circle on a pure white page: first a big circle (about 95% of frame width) with a soft white rim, then a small circle (about 50% width) in the centre surrounded by thin grey concentric rings like a radar; a small grey browser-window wireframe card sits on a ring at the upper right.",
+        "speaker": "inside a circle on white",
+        "kind": "speaker_treatment",
+        "app_tool": "avatar_timeline",
+        "fit": "partial",
+        "missing": "white page with concentric ring lines and a UI card riding on a ring; used as a 1.5 s transition, no timeline of stages under the circle"
+      },
+      {
+        "t": "4.0",
+        "what": "'fix it.' in huge yellow glowing letters across the chest (about 60% of frame width) with a thin white line struck through the whole phrase. No replacement word follows in the next frame.",
+        "speaker": "plain, closer framing",
+        "kind": "type_in_front",
+        "app_tool": "strike_replace",
+        "fit": "partial",
+        "missing": "strike-only version: one yellow phrase crossed by a white line, drawn over the live speaker, with no second 'right' word"
+      },
+      {
+        "t": "7.0-14.6",
+        "what": "Full-screen cream paper page with light grain. Upper 45%: an outlined rounded window wireframe ('SEO audit tab'): a row of five tab pills along the top, one black; three rows each starting with an empty circle. Rows fill one at a time: row 1 gets a grey bar that runs past a dashed limit mark and continues in black, and its circle turns into a black warning triangle ('The Title is too long,'); row 2 gets an empty dashed box plus warning triangle ('the meta description missing'); row 3 gets a short loading bar with a spinner plus warning triangle ('or the homepage too slow.'). Text below the window in black grotesque: small lead-in word above, big bold keyword under it ('Your / SEO audit', 'a tab', 'that mentions', 'all of this.').",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "phone_steps",
+        "fit": "partial",
+        "missing": "a desktop tool-window wireframe (tab row + three rows) instead of a phone; per-row pictograms (overflowing bar, dashed empty box, slow loader) and warning-triangle badges; closest diagram kind is checklist with bad=true but it shows text lines, not pictograms"
+      },
+      {
+        "t": "15.3-18.3",
+        "what": "Speaker back; across the top 15-30% of the frame small objects appear left to right: a dark glass document card with grey lines and a yellow tick badge (15.3), a white line-art person icon (16.8), a yellow-outlined empty note card with a pencil (17.6) that fills with yellow lines (18.3). Captions run under the face.",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "floating_cards",
+        "fit": "partial",
+        "missing": "dark translucent cards with white line-art rather than accent-coloured cards; an icon-only item (person) in the row; a card that draws its lines in yellow; tick badge on a card"
+      },
+      {
+        "t": "22.8-28.1",
+        "what": "Cream paper page. Two outlined page wireframes with grey text lines start side by side, then slide apart; between them a grey column bounded by dashed vertical lines fades downward like a gap. Two black warning triangles sit on the left page, a black tick badge on the right page (25.1). Black rounded blocks then tumble into the gap (25.8-28.1). Text below: 'between', '“here's what's wrong”', 'and', '“it's fixed”', 'is where most', 'SEO work', 'quietly dies.'",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "versus",
+        "fit": "partial",
+        "missing": "a full-screen paper cutaway; the gap metaphor (two page wireframes pulling apart, a void between them, blocks falling in); warning and tick badges on the pages"
+      },
+      {
+        "t": "28.8, 43.8, 46.8, 55.0",
+        "what": "One sampled frame each time where the whole speaker picture is heavily out of focus while the caption stays sharp ('quietly dies.' big yellow at 28.8; 'and / apply it.' at 46.8; 'Reach out to' at the top at 55.0).",
+        "speaker": "blurred",
+        "kind": "speaker_treatment",
+        "app_tool": "blur_text",
+        "fit": "partial",
+        "missing": "used as a short blur-in/blur-out at a cut (under 0.75 s) with the normal caption, not as a held scene with large centred words"
+      },
+      {
+        "t": "29.6-32.5",
+        "what": "Speaker; above the head a tiny two-bar chart on a thin baseline: a short grey bar with a calendar icon under it and a yellow bar with a yellow '$' coin on top; the yellow bar grows from short to about four times the grey bar (29.6 to 30.3); at 32.5 a dashed line runs from the grey bar's top and a small down arrow marks the difference.",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "bars",
+        "fit": "partial",
+        "missing": "icon badges on bars ($ coin, calendar) instead of text labels; one bar growing while the other stays; dashed comparison line with arrow"
+      },
+      {
+        "t": "31.8-32.5",
+        "what": "'02' in very bold yellow digits with glow (about 35% of frame width) in front of the chest, 'years ago' in white under it.",
+        "speaker": "plain",
+        "kind": "type_in_front",
+        "app_tool": "stat",
+        "fit": "partial",
+        "missing": "number shown in the caption slot in front of the chest with its unit as the small line under it; app's stat sits in the diagram area, chapter_number sits behind the head"
+      },
+      {
+        "t": "33.3-41.5",
+        "what": "Cream paper page. An 'AI answer' card wireframe: rounded outline, ChatGPT knot logo in a black circle, two grey text lines, two dashed pill outlines (empty citation chips). From 35.5 two page wireframes under it: left page has a thin weak title line, a small signal icon, a dashed empty box and crooked lines; right page has a thick black title bar and neat lines. Black '!' dots appear on the left page one per phrase ('weak titles,', 'missing descriptions', 'and bad headings.'); at 40.0 the left page greys out and gets a crossed-eye badge ('It skips you'); at 40.8 the right page gets a bold outline and a line connects it to a citation chip that turns solid black ('and names your competitor.').",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "phone_steps",
+        "fit": "partial",
+        "missing": "a multi-part wireframe story: answer card on top, two competing pages below, issue markers landing per word, a 'hidden' badge, a connector line that fills a citation chip"
+      },
+      {
+        "t": "42.3-43.0",
+        "what": "Caption jumps to the top of the frame above the head: 'Unwork9' big yellow (42.3), then 'closes / that gap.' (43.0). At 43.0, over the chest, two dark page cards sit joined side by side with a yellow line on the seam and a yellow circle outline drawn around the seam.",
+        "speaker": "plain, closer framing",
+        "kind": "ui_or_diagram",
+        "app_tool": "floating_cards",
+        "fit": "partial",
+        "missing": "object placed over the chest while the caption moves above the head; a hand-drawn-style yellow circle highlighting a spot on the object"
+      },
+      {
+        "t": "44.5-46.0",
+        "what": "Above the head a thin horizontal line with yellow filled circles on it: magnifier icon first (with a larger thin ring pulsing around it at 44.5), then a pencil icon (with the ring at 46.0); the line turns yellow up to the active step. Captions: 'We / find the / issue,' then 'and / apply it.'",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "flow",
+        "fit": "partial",
+        "missing": "icon-only step nodes (no text labels) on one line, with a ring pulse on the active node"
+      },
+      {
+        "t": "47.5-49.8",
+        "what": "Top of frame: a dark card with grey lines carrying a ChatGPT knot badge (right), then a dark document card with a yellow outline (left, 48.3), a thin yellow line drawn between them (49.0), then one line in the right card turns yellow while the left card dims (49.8). Captions: 'are', 'AI Search' (yellow), 'pulls from.'",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "flow",
+        "fit": "partial",
+        "missing": "two card-shaped nodes (document and AI answer) with a logo badge, a drawn connector and a highlighted line that shows content being pulled across"
+      },
+      {
+        "t": "50.5-54.3",
+        "what": "Above the head, left: a white line-art globe (circle with latitude and longitude arcs, about 30% of frame width); right: ChatGPT knot logo in a black circle. Yellow map pins drop onto the globe one per phrase ('New York,' 52.0, 'or Dubai' 52.8, a third at 53.5); the globe turns slightly between frames. At 54.3 a small dark search pill appears under the logo.",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "a line-art globe that turns, with location pins dropping on spoken place names, plus a brand logo badge beside it (nodes is the nearest idea but has no globe or pins)"
+      },
+      {
+        "t": "55.0-55.8",
+        "what": "Call to action written at the top of the frame above the head: 'Reach out to' white (over a blurred frame), then 'Unwork9.' big yellow.",
+        "speaker": "blurred, then plain",
+        "kind": "type_in_front",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "caption position above the head (about 15% from the top) for the closing line"
+      },
+      {
+        "t": "2.5-3.3, 4.8-6.3, 19.1-22.1",
+        "what": "Speaker alone with the two-tier caption only: 'but / none / of them', 'And / ChatGPT', 'is / skipping / you', 'because of it.', 'find the / right field,', 'paste it in', 'it renders.'",
+        "speaker": "plain",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "small white lead-in word stacked over a big glowing yellow keyword; upcoming words of a plain line shown dimmed until spoken"
+      },
+      {
+        "t": "whole reel",
+        "what": "A small Instagram glyph with '@UNWORK9' in tiny condensed caps hops between three spots (right at 25% height, left at 70%, left at 85%); on cream pages it is nearly invisible (very pale).",
+        "speaker": "any",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "a handle watermark that changes position every few seconds and fades on light pages"
+      }
+    ],
+    "captions": "Two-tier caption, centred, lower case with normal sentence capitals, tight rounded grotesque with very tight letter spacing. A small white lead-in word (about 12% of frame width, e.g. 'has to', 'is more', 'find the') sits directly above one big keyword phrase in yellow with a soft glow (55-65% of frame width, 1-2 lines, e.g. 'write the fix,', 'expensive', 'ChatGPT'). Plain connective phrases are a single medium white line (about 40% width) where already-spoken words are solid white and coming words are dim grey ('paste it in', 'than it was'). 1-4 words on screen. Position: usually 68-72% of frame height when the speaker is framed higher, or 85-90% when the shot is wider; it moves to 15-18% (above the head) at 42.3-43.0 and 55.0-55.8. On cream pages the same two-tier system is black (small black word above a big bold black phrase) at the same heights.",
+    "palette": "Dark warm room (brown/black background, orange bokeh lights), speaker in green and white; accent yellow #FFF000-like with glow; white captions; cream paper pages (#F3F0EA-like) with black and mid-grey line art; dark translucent glass cards; pure white for the circle transition.",
+    "transitions": "Speaker to speaker: hard cuts with a change of framing (wider/closer and slightly different angle, seen as jumps in head size and table position). Speaker to cream page: at 1.1-1.8 the picture collapses into a circle on white (seen); other entries to the page show no intermediate frame at 0.75 s sampling, so hard cut or a very fast move, cannot tell which. Page to speaker: a blurred speaker frame follows the page at 28.8 and 43.8 (seen), inferred to be a blur-in. Blurred frames also at 46.8 and 55.0 mid-speech, inferred to be blur transitions between two takes.",
+    "pace": "About 56 s of content (stamps 0.3-55.8; frames from 56.5 are the brand end card). Captions change roughly every 0.75 s. Overlay graphics above the head hold 2-4.5 s each; the three cream-page cutaways hold 8.3 s, 6 s and 9 s, each building in 4-8 steps. Plain speaker with captions only: about 23% of sampled frames; cream pages about 41%; speaker with a graphic overlay about 33%.",
+    "signature": [
+      "Black-on-cream wireframe pages that explain an idea by building a UI (tabs, rows, pages) step by step, with warning-triangle and tick badges",
+      "Two-tier caption: small white word over a big glowing yellow keyword, set very tight",
+      "Tiny line-art objects above the head (cards, icons, mini chart, globe with pins) that assemble one piece per phrase",
+      "Whole-frame blur for a fraction of a second when returning to the speaker",
+      "Speaker collapsing into a circle on white as the first transition"
+    ]
+  },
+  "A14": {
+    "moments": [
+      {
+        "t": "0.3",
+        "what": "A flat bright-yellow rounded rectangle (about 80% of frame width, from 10% to 55% of frame height) stands BEHIND the speaker, who is cut out in front of it; the rest of the room is dimmed and tinted yellow. In the panel's top-left corner two small black slanted letters 'y o' are appearing (a word being typed; the full word is not visible in any sampled frame).",
+        "speaker": "cut out in front of a yellow panel",
+        "kind": "type_behind_head",
+        "app_tool": "sticker_speaker",
+        "fit": "partial",
+        "missing": "a flat accent-colour rounded card behind the cut-out speaker (no outline, no rays) on which words type in black"
+      },
+      {
+        "t": "1.1-1.8",
+        "what": "A big bold white word reveals at head-top height (about 25% from the top): first the fragment 'nki', then 'Nowhere' at about 70% of frame width. Yellow L-shaped corner marks sit at its top-left and bottom-right like a focus frame. The word is above the hair, in front of the background.",
+        "speaker": "plain",
+        "kind": "type_in_front",
+        "app_tool": "selection_box",
+        "fit": "partial",
+        "missing": "two yellow corner brackets instead of a full box with handles; word reveals letter group by letter group; no cursor seen"
+      },
+      {
+        "t": "2.5-4.8",
+        "what": "Full-screen page with a soft pale-yellow to white gradient. 2.5: extreme close-up of a white search pill, text 'al implants|' with a cursor (camera is inside the typed query). 3.3: pulled back to the whole pill 'how do dental implants work' with a yellow underline, and one result row under it (document icon, grey lines, yellow 'Blog' tag); small black caption 'a blog,' at 75% height. 4.0: the search fades and a white card rises. 4.8: a white browser-window wireframe tilted in 3D (three dots, grey picture block, grey lines, yellow 'Book now' button) with a black round cursor at its upper right.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "search",
+        "fit": "partial",
+        "missing": "full-screen light gradient cutaway; camera push-in on the typed text then pull back; a tagged result row; morph into a tilted 3D page mock-up with a call-to-action button"
+      },
+      {
+        "t": "5.5",
+        "what": "One blurred speaker frame with the caption 'service page.' sharp in big yellow.",
+        "speaker": "blurred",
+        "kind": "speaker_treatment",
+        "app_tool": "blur_text",
+        "fit": "partial",
+        "missing": "sub-second blur used as the way back from a cutaway, with the normal caption"
+      },
+      {
+        "t": "6.3-8.6",
+        "what": "Above the head one object builds in four steps: a yellow pill with three dark dashes (6.3); a small white tick badge on its corner (7.0); a dark glass card appears around the pill (7.8); the card grows, gets a yellow outline and white text lines under the pill (8.6). Captions: 'isn't the / problem.', 'you put it on', 'is.'",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "floating_cards",
+        "fit": "partial",
+        "missing": "one object that grows in stages (pill, tick, card, lines) rather than separate cards; dark glass card style"
+      },
+      {
+        "t": "10.1",
+        "what": "A small round dark badge with a white line-art tooth icon above the head on the words 'a / dental clinic,'.",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "a single line-art topic icon in a round badge popping above the head for a named thing"
+      },
+      {
+        "t": "10.8-13.8",
+        "what": "A white search pill above the head (about 60% of frame width) with a magnifier; the query types itself: empty, 'best de', 'best dental impla', 'best dental implant clinic'. At 13.8 the pill sits inside a dark glass card with one result line under it; caption 'service page.' in yellow.",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "search",
+        "fit": "good"
+      },
+      {
+        "t": "14.6-16.1",
+        "what": "The speaker picture shrinks into a rounded-corner portrait card (about 85% of frame width) on a cream paper page (14.6), then into a small circle (about 45% width) in the centre with a black dot on it (15.3), then is replaced by a line-art person icon in a circle with a black '?' badge (16.1). Black caption under it: 'still deciding,'.",
+        "speaker": "in a rounded card, then in a circle, then replaced by an icon",
+        "kind": "speaker_treatment",
+        "app_tool": "avatar_timeline",
+        "fit": "partial",
+        "missing": "cream page instead of a dark stage; the live circle morphing into a generic person icon with a question badge; no stage line"
+      },
+      {
+        "t": "16.8-22.1",
+        "what": "Cream paper page. An outlined search pill types 'are dental impl|' then 'are dental implants worth it?|' (16.8-18.3). It turns into a grey pill (19.1) and then into two overlapping page-card wireframes pinned by a black circle at the overlap (19.8-22.1): the left card has text lines and a black button pill, the right card a document icon and text lines. Text below: 'It is the / same topic,', 'but a', 'completely / different / page', 'on Google.'",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "versus",
+        "fit": "partial",
+        "missing": "paper cutaway; a typed search that morphs into two different page-type wireframes joined at one pivot"
+      },
+      {
+        "t": "22.8-25.8",
+        "what": "An oversized stopwatch in thin white line art (circle with tick marks and a crown button) fills the upper frame around the head, wider than the frame on the left; a thick yellow arc sweeps round it from about 1 o'clock to nearly a full circle over 3 s. No digits. Captions: 'Now here is', 'the / 10-second / check' (yellow), 'that most brands', 'skip.' The arc appears to pass behind the head, cannot tell for certain.",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "timer",
+        "fit": "partial",
+        "missing": "a stopwatch scaled to about 90% of frame width, drawn around/behind the head rather than in the small diagram box, with a thick accent sweep and no number"
+      },
+      {
+        "t": "26.6-28.1",
+        "what": "Above the head a white Google search pill (coloured G) types 'dental implants' with a yellow search button; three dark result rows numbered with yellow dots 1, 2, 3 drop under it; row 1 gets a yellow outline and a yellow magnifier circle (28.1). Captions: 'your keyword', 'and look at', 'what's / ranking.'",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "search",
+        "fit": "good"
+      },
+      {
+        "t": "29.6-37.0",
+        "what": "Cream paper page. A pin icon in a circle (29.6) becomes three outlined list rows, each with a pin and grey lines (30.3-31.1); each row gets a black button pill on its right (31.8); a dashed empty slot with a tooth badge appears above them (32.5), turns into a solid black row with the tooth icon (33.3) and gets a white tick (34.0). Then the row icons swap one at a time: document ('mostly / blogs,'), open book ('guides,'), speech bubble ('Reddit / threads,'). Text below or beside: 'mostly / clinic / pages,', 'they want', 'and your', 'service / page', 'belongs there.'",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "stack_cards",
+        "fit": "partial",
+        "missing": "result-row wireframes with an icon per row that swaps on the word; a dashed insert slot that fills black and gets ticked to show where the viewer's page fits; no numbers on the rows"
+      },
+      {
+        "t": "37.8-40.0",
+        "what": "Above the head: a dark speech-bubble outline (37.8) fills with white lines (38.5), then becomes a dark card with a small yellow title chip and lines being typed with a cursor (39.3), then a full card with a yellow title bar and a yellow tick badge (40.0). Captions: 'answers.' (yellow), 'the', 'instead.'",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "floating_cards",
+        "fit": "partial",
+        "missing": "speech-bubble shape; text lines typing inside a card; morph from bubble to page card; tick badge"
+      },
+      {
+        "t": "40.8-46.0",
+        "what": "Cream paper page. Word 'Volume' alone over a thin line (40.8); a black five-bar chart on a baseline (41.5); three small line-art people appear above the bars one by one (42.3-43.0); the chart slides left and an outlined page card with a black '1' badge appears on the right (43.8) and fills with three rows (document, document, pin icons) (44.5-46.0). Text below: 'how many', 'people / search.', 'page one', 'what they', 'expect / to find.'",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "bars",
+        "fit": "partial",
+        "missing": "two diagrams side by side in one scene (bars with people icons, then a 'page one' card filling with rows); paper cutaway"
+      },
+      {
+        "t": "9.3, 28.8, 46.8-51.3",
+        "what": "Speaker alone with the two-tier caption only: 'Say you run', 'mostly', 'If you want', 'to show up', 'when someone asks', 'ChatGPT' (yellow), 'best dentist / near them,', 'Reach out to'.",
+        "speaker": "plain",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "small white lead-in word stacked over a big glowing yellow keyword; upcoming words dimmed until spoken"
+      },
+      {
+        "t": "whole reel",
+        "what": "Instagram glyph with '@UNWORK9' hopping between right-upper, left-middle and left-lower positions; from 1.1 to 8.6 a second tiny line 'Swiss Portrait • Photobooth' sits under it.",
+        "speaker": "any",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "moving handle watermark"
+      }
+    ],
+    "captions": "Same system as A13: tight rounded grotesque, sentence case. Small white lead-in word (about 10-12% of frame width) above a big yellow glowing keyword phrase (50-65% width, 1-2 lines: 'dental clinic,', '10-second / check', 'what's / ranking.', 'near them,'). Connective phrases are one medium white line with spoken words solid and upcoming words dim ('that most brands', 'to show up'). 1-4 words at a time. Position 68-72% of frame height in close shots, 85-90% in wider shots. On cream pages: black, small word over big bold phrase, at 62-78% of frame height (lower block) or right under the diagram.",
+    "palette": "Dark warm room with orange bokeh; green/white outfit; accent yellow with glow; white captions; cream paper pages with black/grey line art; one pale-yellow gradient page (2.5-4.8); flat yellow panel in the first frame; white search pills; dark glass cards.",
+    "transitions": "Hard cuts between speaker framings (head size changes at 9.3, 22.8, 26.6, 46.8, 49.0). Speaker to cream page at 14.6: the picture is seen shrinking into a rounded card, then a circle (seen). Yellow gradient page to speaker at 5.5: blurred speaker frame (seen), inferred blur-in. Other page entries and exits (2.5, 22.8, 29.6, 37.8, 40.8, 46.8) show no in-between frame: cannot tell beyond 'cut or faster than 0.75 s'.",
+    "pace": "About 51 s of content (0.3-51.3; from 52.0 it is the end card). Overlay diagrams over the speaker hold 2-4 s; page cutaways hold 3 s, 7.5 s, 8 s and 6 s, each with 4-8 build steps, so something new lands roughly every 0.75-1 s. Plain speaker with captions only: about 15% of sampled frames (mostly the last 5 s); cream/gradient pages about 49%; speaker with overlay about 36%.",
+    "signature": [
+      "Search bars that type the query, both over the speaker and on full pages",
+      "Cream wireframe pages where list rows, slots and icons swap in time with the words",
+      "Speaker shrinking into a card, then a circle, then a generic person icon",
+      "Oversized line-art stopwatch with a thick yellow sweep around the head",
+      "Two-tier white/yellow captions that continue in black on the pages"
+    ]
+  },
+  "A15": {
+    "moments": [
+      {
+        "t": "0.3-4.8",
+        "what": "Hook words scattered around the head, each at a new spot, and they stay as more arrive: 'Unanswered' white at top centre (15% height); 'bad' yellow at the left of the hair; 'are' then 'are the reason' white across the chest; 'your' small yellow with 'brand' bold yellow larger under it at chest height; then 'is' (white, left), 'not' (white, right of the head), 'cited' bold yellow large at the left; then 'by' (yellow) and 'AI' (bold white) at the lower right. Rounded sans, medium weight, each word 15-35% of frame width, no glow. All sit in front of the picture beside the head; none clearly behind it.",
+        "speaker": "plain",
+        "kind": "type_in_front",
+        "app_tool": "kinetic_words",
+        "fit": "partial",
+        "missing": "words in a normal rounded sans (not tall poster type) in two colours and mixed sizes, which accumulate around the head for a sentence instead of replacing each other"
+      },
+      {
+        "t": "7.0-7.8",
+        "what": "Full-screen screenshot of an Amazon product listing (title 'Softouch Tissue Paper Napkins 100 pcs', 'Brand: Softouch', '4.1' with stars, 'Amazon's Choice', '-17% ₹150'), on light grey with radial blur so only the rating row is sharp (7.0); then the same screenshot inverted to white-on-black with motion blur (7.8). Caption in a grey translucent box: 'the star rating', then 'but what'.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "a real web screenshot as the picture, with focus blur that keeps one row sharp, and a colour-invert flash"
+      },
+      {
+        "t": "8.6-10.8",
+        "what": "Pure white page with one logo at a time, centred: a faint Gemini mark with a boxed caption 'ChatGPT' (8.6), the Gemini logo large in colour (9.3), then a purple spark with 'AI Overview' in grey (10.1-10.8). Captions in grey boxes: 'and Google's', 'AI overview', 'does'.",
+        "speaker": "not visible",
+        "kind": "icon_or_object",
+        "app_tool": "logos",
+        "fit": "partial",
+        "missing": "one large logo at a time on a full white page, swapping on the spoken name, instead of several tiles above the head"
+      },
+      {
+        "t": "11.6-12.3",
+        "what": "White page: a small Gemini logo chip at the top; a rating line '3.2' with three and a half orange stars and '1,284 reviews'; review cards in pale grey drop in under it one by one: four stars '“It was okay.”', three stars '“Took weeks to get a reply.”', a third fading in. Caption boxes: 'is that it', 'words underneath'.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "cards",
+        "fit": "partial",
+        "missing": "a headline rating (number, stars, review count) above the cards; star rows inside each card; full-screen white layout with a logo chip"
+      },
+      {
+        "t": "16.1-18.3",
+        "what": "Dark page (black with an olive-yellow glow from the lower left). A thin-outlined article card with the small label 'source: semrush' above its right corner; headline 'Semrush Releases Expanded 2026 AI Visibility Index, Analyzing 126 Million AI Search Prompts', a date, and a paragraph of small text. The first sentence ('Third-party sources now play a critical role in shaping brand narratives.') turns yellow from 16.8. At 18.3 the card streaks away with motion blur. Captions in a translucent box under the card: 'SEMRUSH notes', 'that AI', 'brand sentiment', 'is shaped'.",
+        "speaker": "not visible",
+        "kind": "cutaway_page",
+        "app_tool": "source",
+        "fit": "partial",
+        "missing": "full-screen dark page showing the article's real headline and paragraph with one sentence highlighted in the accent colour; source label; motion-blur exit"
+      },
+      {
+        "t": "19.1-24.3",
+        "what": "Same dark page; evidence cards replace each other, each a dark outlined card with white text: three comment cards with initial avatar, name and age ('Priya S. — Still waiting on my refund. — 2 days ago', 'Rahul M. — No refund after 3 weeks. — 1 week ago', 'Anjali K. — Refund never came. Again. — 3 weeks ago'), caption 'complaints'; two one-star review cards ('Rude staff. Won't be coming back.' Neha P.; 'Worst experience I've had.' Karan D.), caption 'negative reviews'; a forum post card ('r/smallbusiness · 14h', 'Has anyone else had issues with their service?', '128', '46 comments'), caption 'forums'; a 'Business info' card with Hours, Phone, Address rows and a footer 'Last updated: March 2021', captions 'and outdated details', 'across the web'.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "cards",
+        "fit": "partial",
+        "missing": "full-screen dark cutaway; four card types in a row (comment with avatar and time, star review, forum post, key-value info card with a 'last updated' footer); post covers only the forum card"
+      },
+      {
+        "t": "25.1-28.8",
+        "what": "Speaker; a dark glass browser card lies across the chest (55-68% of frame height): three dots and 'yourbrand.com', then two rows. 'Services — Coming soon' is rewritten to 'Branding, SEO & Reels' with a yellow tick; 'Phone — +91 98250 0000' becomes '+91 98250 12345' with a tick. From 28.1 small ticked chips appear under the card: 'Business', 'Justdial', 'Directories'. Captions move to the top (about 20% height) in a translucent box: 'and fixing vague', 'or wrong', 'information', 'on your site', 'and third party', 'sources'.",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "checklist",
+        "fit": "partial",
+        "missing": "key-value rows whose value is rewritten from the vague one to the fixed one before the tick; browser bar with a URL; a second row of ticked chips; captions relocating to the top while the card is low"
+      },
+      {
+        "t": "31.8-38.5",
+        "what": "Speaker; across the chest a dark glass rating card '4.8' with five yellow stars (32.5), then three tiny quotes under it '“Fine, I guess.” “Nothing special.” “Average stay.”' (34.0). At 35.5 a white card '4.5' with outlined stars slides in below, then rises above the dark card (36.3) and gains the quote '“Best property out there”' (37.0) and a yellow 'AI pick' tag (37.8). Captions at the top in a box: 'A 4.8 star', 'rating', 'full of', 'can lose to a', '4.5 star rating', 'saying the', 'best property', 'out there'.",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "versus",
+        "fit": "partial",
+        "missing": "two rating cards with stars and quote text that swap places so the lower score ends on top with a winner tag; one dark and one white card; placed over the chest with captions at the top"
+      },
+      {
+        "t": "34.0-34.8",
+        "what": "The word '“Okay”' with quote marks, bold white, about 65% of frame width, at head-top height; the hair covers the lower middle of the letters, so it reads as behind the head. It is fading by 34.8.",
+        "speaker": "plain, picture stays in colour",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "white word with quote marks behind the head without turning the picture black-and-white; about 1 s with a fade-out; captions stay at the top"
+      },
+      {
+        "t": "41.5",
+        "what": "'Don't / care' in two lines of heavy yellow rounded type (about 40% of frame width) on the chest, in a closer framing of the speaker. The only big-type caption after the hook.",
+        "speaker": "plain, punched in",
+        "kind": "type_in_front",
+        "app_tool": "speaker_title",
+        "fit": "good"
+      },
+      {
+        "t": "42.3-45.3",
+        "what": "White page with a small forum-thread card in the middle: header 'Discuss', blue title 'Grand Theft Auto VI (GTA 6)', a comment by 'krinoah' at '6:29 PM' ('it works on me. but how can I make it fit the screen?') with 'Reply'. A grey reply bar opens and types 'Fixe|', 'Fixed it in today's update,|', then 'Fixed it in today's update, try Fullscreen!' with a yellow send button. Captions in grey boxes under the card: 'Check reviews', 'weekly', 'Reply calmly', 'with what you fixed'.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "chat",
+        "fit": "partial",
+        "missing": "a forum-thread card (title, one comment, reply link) with the answer typing itself in a reply bar inside the same card; full-screen white"
+      },
+      {
+        "t": "55.0",
+        "what": "One frame where the whole picture is smeared sideways (motion blur) between two takes; caption 'at that source' stays sharp.",
+        "speaker": "motion-blurred",
+        "kind": "speaker_treatment",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "whip/motion-blur transition between two speaker takes"
+      },
+      {
+        "t": "5.5-6.3, 13.1-15.3, 29.6-31.1, 39.3-40.8, 46.0-54.3, 55.8-60.3",
+        "what": "Speaker alone with one small thin yellow caption line on the chest ('most brands', 'and compares', 'your competitors', 'helps lift', 'ask clients', 'what problem', 'AI repeats', 'so fix it', 'rank on', 'Gemini', 'Reach out to').",
+        "speaker": "plain",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "a quiet caption mode: one small light-weight yellow line of 1-3 words at chest height with no big word"
+      },
+      {
+        "t": "whole reel",
+        "what": "Instagram glyph with '@UNWORK9' hopping between right-upper and left-lower positions, pale on white pages.",
+        "speaker": "any",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "moving handle watermark"
+      }
+    ],
+    "captions": "Different from A13/A14. Over the speaker: one small line of 1-3 words in yellow, light rounded sans, sentence/lower case, about 30-40% of frame width, no box, centred at about 58% of frame height (on the chest); no keyword is enlarged except 'Don't / care' at 41.5. When a card covers the chest (25.1-38.5) the caption becomes white text in a dark translucent box at 16-20% of frame height. On white pages: white text on a mid-grey box at about 70% (or right under the card); on the dark page: pale text in a translucent olive box under the card.",
+    "palette": "Warm beige/brown room with bokeh, speaker in brown; yellow captions and accents; white pages with coloured brand logos and orange stars; dark page of black with olive-yellow glow; dark glass cards with white text; one white card.",
+    "transitions": "Speaker takes: hard cuts with framing changes (wider at 5.5, 13.8, 46.0, 52.0; closer at 29.6, 41.5, 47.5). 7.0-7.8: screenshot with radial blur then inverted colours, inferred to be a flash/invert transition. 13.1: speaker frame slightly soft and enlarged coming off the white page, inferred zoom/blur-in. 18.3: article card streaks left with motion blur (seen). 55.0: sideways motion-blur frame (seen), inferred whip transition. Card changes on the dark page: no in-between frames, cannot tell.",
+    "pace": "About 60 s of content (0.3-60.3; end card from 61.0). Hook words land about every 0.75 s for 4.5 s. Cutaways: 5.3 s (screenshot, logos, reviews), 8.2 s (article and evidence cards, each card 0.75-2.3 s), 3 s (forum reply). Chest cards hold 3.7 s and 6.7 s. Plain speaker with captions only: about 40% of sampled frames, including the whole last 14 s.",
+    "signature": [
+      "Hook built from loose white and yellow words collecting around the head",
+      "Realistic evidence cards with full readable text (reviews, comments, forum post, business info) on a black-olive page",
+      "Before/after data cards across the chest with the caption moved to the top",
+      "Small thin yellow one-line captions with no emphasis word",
+      "Real brand logos and a real article excerpt as proof"
+    ]
+  },
+  "A16": {
+    "moments": [
+      {
+        "t": "0.3-1.1",
+        "what": "0.3: yellow vertical bands close in from the left and right edges (about 7% of the width each) and thin white guide lines cross the picture like a design-tool grid; caption 'your' white on the chest. 1.1: the speaker picture has shrunk into a small rounded-square card (about 48% of frame width) in the upper middle of a white page; thin grey guide lines run through the card's edges across the whole page, tiny square handles sit on its corners (one red dot at the top right); black text 'has a' right under the card.",
+        "speaker": "in a small rounded card on white",
+        "kind": "speaker_treatment",
+        "app_tool": "speaker_card",
+        "fit": "partial",
+        "missing": "white page with design-tool guide lines and corner handles around the card; yellow side bands as the way in; a single caption under the card instead of numbered rows"
+      },
+      {
+        "t": "1.8-2.5",
+        "what": "White page with soft blurred yellow blobs in two corners; type only, centred at about 45-55% height: 'worst' arrives out of focus, then 'worst / than you' — 'worst' bold black shading to olive-yellow on its last letters, 'than you' in grey, about 60% of frame width.",
+        "speaker": "not visible",
+        "kind": "cutaway_page",
+        "app_tool": "fullscreen_text",
+        "fit": "partial",
+        "missing": "soft accent-colour blobs in the corners; word blurring into focus; a gradient-filled keyword instead of a pill"
+      },
+      {
+        "t": "3.3-4.8",
+        "what": "Speaker slightly dimmed and soft. 3.3: a grey-yellow block letter 'B' above the head (a word mid-animation) over a blurred frame. 4.0: 'show up' white at the top; over the chest two result pills: a dark glass pill with a '1' badge, person icon and lines, and below it a larger bright-yellow glowing pill with a globe icon. 4.8: caption 'above [Google G tile] you' at the top with a tilted white Google tile inside the sentence; the pills have swapped: the yellow globe pill is now rank '1' on top, the dark person pill rank '2' below.",
+        "speaker": "plain, softened",
+        "kind": "ui_or_diagram",
+        "app_tool": "tiers",
+        "fit": "partial",
+        "missing": "two result pills that trade places (rank 1 and 2) with a glow on the winner; icons instead of text labels; a brand logo tile set inside the caption sentence; placement over the chest with the caption at the top"
+      },
+      {
+        "t": "5.5-6.3",
+        "what": "The room is gone: the speaker is cut out on white, enlarged and pushed to the left two-thirds, with a big soft yellow glow behind the head at the top-left. Text beside the face on the right: 'Now here's / the' in black regular and 'reason.' in bold black inside a yellow highlighter box.",
+        "speaker": "cut out on white",
+        "kind": "speaker_treatment",
+        "app_tool": "paper_cutout",
+        "fit": "good"
+      },
+      {
+        "t": "7.0-15.3",
+        "what": "Cream paper page with an outlined phone wireframe (rounded rectangle, black notch pill) in the upper half. It fills part by part: grey lines at the bottom (7.0), a down chevron (9.3), a tick-circle with a black title bar on 'the / service,' (10.8-11.6), a pin with a grey line, a black button pill with an arrow on 'and / how to book' (12.3). At 13.1 the phone resets to one big grey picture block ('and yours says'). At 14.6-15.3 the phone outline is gone and under the grey block stands 'Welcome' huge in black shading to olive-yellow, with 'to our website.' in grey. Text under the phone: 'Look at what', 'each page says', 'before / you scroll.', 'Theirs says'.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "phone_steps",
+        "fit": "good"
+      },
+      {
+        "t": "16.1-19.8",
+        "what": "Speaker; above the head small yellow-gradient tiles pop in one per beat: tick-circle tile (16.1), pin tile and speech-bubble tile (16.8), the three shrink left (17.6) and a pill, then a dark card with a yellow title and white lines grows to their right (18.3-19.8). Captions: 'one page / per service.' (yellow), 'called “services”', 'with / 9 things / on it.' (yellow).",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "floating_cards",
+        "fit": "good"
+      },
+      {
+        "t": "20.6-25.1",
+        "what": "Cream paper page (blank for one frame at 20.6). Outlined review rows stack up: each row has five black stars, a dot and a grey line; one row, two, three (22.1-23.6), with a round calendar badge on the right. Below them a faded dashed row with three grey stars and its own calendar badge appears on 'and your / is / a year old.' Text below: 'They even got', 'new / Google / reviews', 'this month'.",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "stack_cards",
+        "fit": "partial",
+        "missing": "star-rating row wireframes instead of numbered text cards; a contrasting stale row drawn dashed and faded; calendar badges"
+      },
+      {
+        "t": "25.8-28.1",
+        "what": "Speaker; over the chest a yellow-gradient browser card with text lines sits inside thin concentric rings; round logo badges ride the rings and are added one by one: Google G (26.6), Gemini spark (27.3), ChatGPT knot (27.3-28.1). Captions at the top: 'And Google', 'isn't the / only one' (yellow), 'reading this.'",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "nodes",
+        "fit": "partial",
+        "missing": "brand logo badges circling a page card on ring lines (no straight connector lines, no text labels); placed over the chest with the caption at the top"
+      },
+      {
+        "t": "28.8-32.5",
+        "what": "Above the head: on the left a round badge with a phone-handset icon, struck through by a yellow diagonal slash from 29.6; on the right a dark document card with white lines whose lines turn yellow from top to bottom and whose outline turns yellow at 31.8-32.5. Captions: 'can't / phone you', 'what you do.', 'It / reads / your page.'",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "floating_cards",
+        "fit": "partial",
+        "missing": "an icon badge that gets a strike-through slash; a document card whose lines light up one after another as if being read"
+      },
+      {
+        "t": "33.3-34.8",
+        "what": "Above the head: a yellow-gradient document card (33.3); a ChatGPT knot badge to its left joined by a dashed line (34.0); a white 'AI Overview' pill with a purple spark to its right (34.8). Captions: 'So do / ChatGPT', 'and / AI / Overviews.'",
+        "speaker": "plain",
+        "kind": "ui_or_diagram",
+        "app_tool": "nodes",
+        "fit": "partial",
+        "missing": "logo badges as the outer nodes, a page card as the centre, dashed connectors, nodes added on the spoken names"
+      },
+      {
+        "t": "35.5-38.5",
+        "what": "Cream paper page: one outlined document with dark text lines (35.5-36.3) fades to grey (37.0), then shrinks to the top and three outlined column cards appear under it, headed by a magnifier, a speech bubble and a sparkle, each with a dashed empty slot and grey rows (37.8-38.5). Text below: 'So if', 'is', 'you don't', 'show up / anywhere.' (the last phrase is motion-blurred as it lands).",
+        "speaker": "not visible",
+        "kind": "ui_or_diagram",
+        "app_tool": "phone_steps",
+        "fit": "partial",
+        "missing": "three channel columns (search, chat, AI) each with an empty dashed slot under a source document; document fading out"
+      },
+      {
+        "t": "39.3-43.0",
+        "what": "Above the head: a yellow rounded tile with a '</>' code icon (39.3) gets a white diagonal strike (40.0-40.8); a dark card to its right types white lines with a cursor (41.5-42.3) and gets a yellow tick badge (43.0). Captions: 'needs', 'because these', 'are / words on / a page', 'you / already / own.'",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "floating_cards",
+        "fit": "partial",
+        "missing": "strike-through on an icon tile; a card that types its lines; tick badge on completion"
+      },
+      {
+        "t": "43.8, 51.3",
+        "what": "One blurred speaker frame each, caption sharp ('you / already / own.', 'which ones.').",
+        "speaker": "blurred",
+        "kind": "speaker_treatment",
+        "app_tool": "blur_text",
+        "fit": "partial",
+        "missing": "sub-second blur as a transition between takes with the normal caption"
+      },
+      {
+        "t": "44.5-50.5, 52.0-56.5",
+        "what": "Speaker alone with the two-tier caption only: 'we audit', 'have the same', '4 or 5 / Problems.' (yellow), 'Fixing them takes', 'one / afternoon' (yellow), 'once you know', 'to show up', 'when people ask', 'ChatGPT', 'or / Google AI / Overviews', 'who to / call?'",
+        "speaker": "plain",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "small white lead-in word stacked over a big glowing yellow keyword; upcoming words dimmed until spoken"
+      },
+      {
+        "t": "whole reel",
+        "what": "Instagram glyph with '@UNWORK9' hopping between right-upper, left-middle and left-lower positions; pale on light pages.",
+        "speaker": "any",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "moving handle watermark"
+      }
+    ],
+    "captions": "Same two-tier system as A13/A14: small white lead-in word (about 10% of frame width) over a big yellow glowing phrase (50-65% width, up to 3 short lines: '9 things / on it.', 'words on / a page', 'Google AI / Overviews'); connective phrases as one medium white line with unspoken words dimmed. 1-4 words. Position 68-72% of frame height in close shots, 85-90% in wide shots, and 12-18% (top) while a graphic covers the chest (4.0-4.8, 25.8-28.1). On cream pages: black, small word over a big bold phrase, about 62-70% of frame height or just under the drawing.",
+    "palette": "Dark warm room; green/white outfit; accent yellow (flat, glowing and as yellow-to-olive gradients on tiles and words); white captions; cream paper pages with black/grey line art; white pages with soft yellow blobs; dark glass cards; real Google, Gemini and ChatGPT logo badges.",
+    "transitions": "0.3 to 1.1: yellow side bands and guide lines, then the picture is a small card on white (seen), inferred squeeze/scale-down. 1.8-2.5: words blur into focus (seen). 3.3: blurred speaker frame coming off the white page (seen), inferred blur-in. 5.5: speaker cut out on white, cannot tell how it arrives. Cream page entries/exits (7.0, 16.1, 20.6, 25.8, 35.5, 39.3): no in-between frame except a blank cream frame at 20.6, cannot tell beyond cut or very fast. Speaker takes: hard cuts with framing changes; blurred frames at 43.8 and 51.3.",
+    "pace": "About 56 s of content (0.3-56.5; end card from 57.3). A new device starts every 2-5 s for the first 43 s; overlays above the head hold 2.3-4.5 s, cream pages 9 s, 5.3 s and 3.7 s. The last 13 s are the plain speaker with captions. Plain speaker with captions only: about 24% of sampled frames; pages about 36%; overlays about 38%.",
+    "signature": [
+      "Outlined phone and list wireframes on cream that fill part by part with the words written under them",
+      "Yellow-gradient tiles and dark glass cards assembling above the head",
+      "Cut-out speaker on white with a yellow highlighter on the key word",
+      "Real AI and search logos as small badges circling or connecting to a page",
+      "Words that shade from black to olive-yellow on cutaway pages"
+    ]
+  },
+  "A17": {
+    "moments": [
+      {
+        "t": "1.1-4.8",
+        "what": "Giant flat yellow numbers on the right half of the frame, each with a white label word under it, swapping on the beat: '16' + 'Hours' (1.1), '32' + 'Team' (1.8), '01' + 'Video' (2.5-4.0), '24' + 'Hours' (4.8). The digits are very tall and narrow, about 60% of frame height and 35% of its width, top at about 10%; the label is white, about 8% of frame height, at about 80%. The speaker's raised hand and wrist cover part of the digits, so the number is behind the speaker, beside the head rather than behind it. The frames of this reel look squeezed sideways in the sheets, so the true letter width cannot be judged.",
+        "speaker": "plain, cut out in front of the number",
+        "kind": "number_behind_head",
+        "app_tool": "chapter_number",
+        "fit": "partial",
+        "missing": "number placed to one side of the head at about 60% of frame height; a white label word under it; a quick count of several numbers one after another"
+      },
+      {
+        "t": "2.5-3.3",
+        "what": "While '01 Video' shows, a column of photo/video cards with yellow borders (red and orange festive pictures, about 30% of frame width each) slides down the left side behind the speaker.",
+        "speaker": "plain, in front of the cards",
+        "kind": "photo_or_footage",
+        "app_tool": "thumbs",
+        "fit": "partial",
+        "missing": "real stills of the finished work as a bordered strip that slides vertically behind the cut-out speaker at one side"
+      },
+      {
+        "t": "5.5-6.3",
+        "what": "Four white words spread around the head: 'we' (top left), 'delivered' (right, at eye height, with letters hidden by the raised hand at 5.5), 'the' (left, chest height), 'video' (lower right). Same size each, about 25-35% of frame width. The '24' is fading behind.",
+        "speaker": "plain, hand in front of one word",
+        "kind": "type_behind_head",
+        "app_tool": "depth_words",
+        "fit": "partial",
+        "missing": "four words of equal size at four corners around the head, all at the behind-the-speaker depth, in white"
+      },
+      {
+        "t": "7.0-7.8",
+        "what": "A thick flat yellow rectangle frames the whole picture (about 3% of the width, slightly inset) and the shot is closer. Word pairs in white stand left and right of the face at eye height: 'before' | 'you', then 'call' | 'it'.",
+        "speaker": "plain, punched in, inside a yellow frame",
+        "kind": "type_in_front",
+        "app_tool": "side_text",
+        "fit": "partial",
+        "missing": "a yellow border around the frame; two words split left and right of the face at eye level, changing per beat; cannot tell whether they sit behind the hair"
+      },
+      {
+        "t": "8.6-9.3",
+        "what": "'TOXIC' in giant flat yellow block capitals fills the picture behind the speaker inside the yellow frame: letters about 75% of frame height, the full inner width; the head covers the middle letters. The speaker stays in full colour. At 9.3 a white caption 'Hear me out' lies on the chest.",
+        "speaker": "cut out in front of the word, in colour",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "picture stays in colour (no black-and-white); word tall enough to fill most of the frame height; yellow frame border kept around it"
+      },
+      {
+        "t": "10.1-11.6",
+        "what": "New wider angle (desk with a red box and a laptop). '2025' in giant yellow digits behind the head: '20' left of the head, '25' right, the head covering the middle; about 45% of frame height, in the top half.",
+        "speaker": "plain, in front of the number",
+        "kind": "number_behind_head",
+        "app_tool": "chapter_number",
+        "fit": "good"
+      },
+      {
+        "t": "19.1-23.6",
+        "what": "Behind-the-scenes video (temple door, crew, a hall with a ladder and lights) plays in an inset rectangle (about 85% of frame width, 15-85% of its height) over the darkened, blurred speaker shot. Yellow dashed lines run along the inset's edges out to the frame borders like crop marks. A large olive eight-point starburst badge (about 40% of frame width) sits tilted at the top-left reading '150' in tall yellow digits with 'year old' small beside it. Captions inside the inset: '150 year', 'old mandir', 'as our location', 'We were supposed', 'to start our shoot'.",
+        "speaker": "not visible (blurred shot behind)",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "real video footage instead of a still; inset over the blurred speaker shot; dashed crop-mark lines; a starburst sticker badge carrying a number and label"
+      },
+      {
+        "t": "24.3-25.1",
+        "what": "Flat beige page with one rounded-corner video card (about 80% of frame width, yellow border) showing the crew from above; at the card's top-left a small yellow icon tile and '5:00 PM' in tall yellow type. Captions inside the card: 'to start our shoot', 'in the evening,'.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "rounded video card on a flat colour page with a clock-time stamp (icon + time) on it"
+      },
+      {
+        "t": "25.8-28.1",
+        "what": "Back on the speaker: a time stamp at the top-left, small icon tile plus '5:00 PM' in white (25.8-27.3), replaced by a moon icon plus '9:00 PM' in yellow (28.1). About 40% of frame width, at 12-15% from the top. Captions: 'but instead', 'we took our', 'first shot', 'at 9:00 o'clock'.",
+        "speaker": "plain",
+        "kind": "type_in_front",
+        "app_tool": "callout",
+        "fit": "partial",
+        "missing": "a corner time stamp with an icon that carries over from the previous cutaway and flips to a new time in the accent colour; no pointer line"
+      },
+      {
+        "t": "28.8-31.1, 35.5-38.5, 61.8-63.3, 66.3-67.8",
+        "what": "Video b-roll fills the frame inside a thick yellow border with rough, brushed edges (about 4% of the width): temple interior and crew; team walking down with lights; a close-up of a sheet of paper with handwritten names and times ('Durgesh – 5:30 AM', 'Kruti – 4:45 AM') and a pen. Normal small yellow captions run over it.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "real video clips; a painted accent-colour frame around the clip; no dark text band, the normal captions continue"
+      },
+      {
+        "t": "34.0-34.8",
+        "what": "The speaker shot turns black-and-white for about 1.5 s; the yellow captions stay in colour ('vahan se cross hi', 'nahi ho pa rahe the').",
+        "speaker": "black-and-white",
+        "kind": "speaker_treatment",
+        "app_tool": "duotone_wash",
+        "fit": "partial",
+        "missing": "plain greyscale picture (not two theme colours) with captions kept in colour"
+      },
+      {
+        "t": "40.0-43.8",
+        "what": "Vertical split screen with a thin yellow divider: the speaker in one half, b-roll in the other, and the halves swap sides per item (speaker left + light stand right; b-roll of a woman decorating left + speaker right; speaker left + dancer right). A big yellow keyword in two stacked lines lies over the lower part of the speaker half: 'light / setup', 'set / design', 'rehearsal'. At 43.8 a blurred in-between frame with 'makeup' sliding in at the top.",
+        "speaker": "in one half of a left/right split",
+        "kind": "speaker_treatment",
+        "app_tool": "split_screen",
+        "fit": "partial",
+        "missing": "left/right split instead of top/bottom; live video in the second half instead of a colour panel; sides swapping per listed item; keyword over the speaker half"
+      },
+      {
+        "t": "44.5",
+        "what": "Full-frame b-roll (make-up being applied) inside a thick solid yellow border, with 'makeup' in big yellow type at the top-left of the clip.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "video clip with a one-word label in the accent colour and a solid colour frame"
+      },
+      {
+        "t": "45.3-46.8, 53.5-55.0",
+        "what": "Full-bleed b-roll with no border: the speaker herself on set in a black T-shirt throwing her hands up ('Or chaos.'); a woman on the phone in the temple; the building's windows. Normal captions continue.",
+        "speaker": "not visible (seen in the footage itself at 45.3-46.8)",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "real video clips cut in full-bleed with the normal captions"
+      },
+      {
+        "t": "55.8-56.5",
+        "what": "Over b-roll of an old man at a window: '5:30' in giant yellow digits (about 35% of frame width) at the upper left and 'Morning' in smaller yellow type at the lower right. No caption on these frames.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "visual_scene",
+        "fit": "partial",
+        "missing": "a big clock time and its label laid diagonally over live footage rather than a number on a designed cutaway"
+      },
+      {
+        "t": "11.6-18.3, 31.8-33.3, 39.3, 47.5-52.8, 57.3-61.0, 64.0-65.5, 68.5-69.3",
+        "what": "Speaker alone with one small yellow caption line low in the frame ('before navratri', 'we were supposed', 'jewellery brand', 'finally we found', 'And then finally', 'authorities came', 'We took it up', 'as a challenge.', 'as a director said', '& guess who won?').",
+        "speaker": "plain",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "a quiet caption mode: one small yellow line of 2-3 words at about 82% of frame height with no big word"
+      },
+      {
+        "t": "whole reel",
+        "what": "Instagram glyph with '@UNWORK9' hopping between right-upper and left-lower positions.",
+        "speaker": "any",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "moving handle watermark"
+      }
+    ],
+    "captions": "After the hook: one small line of 2-3 words in yellow with a thin dark edge, mixed Hindi-in-Latin and English, sentence/lower case, about 30-40% of frame width, centred at about 82% of frame height (low, over the desk); no enlarged or differently coloured keyword. The same captions continue over b-roll. The hook (0.3-11.6) has no ordinary captions, only the big numbers and words; 'Hear me out' at 9.3 is white on the chest. The type looks narrow, but the frames appear squeezed sideways, so this cannot be judged.",
+    "palette": "Cool office (blue windows, grey desks), speaker in pale yellow with green glasses; flat pure yellow for numbers, words, frames and dividers; white labels; olive/khaki for the starburst badge; beige page; warm red/orange/pink temple footage; one black-and-white passage.",
+    "transitions": "Hook: numbers swap between frames with no in-between visible, inferred hard swaps on the beat. Speaker takes: hard cuts with a change of camera angle (0.3 side close, 10.1 wide desk, 31.8 wide other side, 57.3 frontal). Speaker to b-roll at 18.3-19.1: the speaker shot stays blurred and dark behind the inset (seen). 43.8: blurred frame between split screen and b-roll (seen), inferred blur/whip. 34.0: colour to black-and-white with no in-between, cannot tell if cut or fade. Other b-roll entries: cannot tell.",
+    "pace": "About 69 s of content (0.3-69.3; end card from 70.0). Hook devices change every 0.75-1.5 s for 11 s. B-roll runs 2-5 s per block, seven blocks; split screen 3.8 s with a new item every 0.75-1.5 s. Plain speaker with captions only: about 35% of sampled frames, in stretches of 2-7 s; b-roll about 35%.",
+    "signature": [
+      "Giant flat yellow numbers and one giant word standing behind the cut-out speaker, with a small white label",
+      "Thick yellow frames (solid or brushed) around the picture and around every b-roll clip",
+      "Real behind-the-scenes footage with sticker-like extras: starburst number badge, dashed crop marks, clock-time stamps",
+      "Left/right split of speaker and b-roll with a stacked yellow keyword",
+      "Small low yellow captions in Hinglish with no emphasis word"
+    ]
+  },
+  "A18": {
+    "moments": [
+      {
+        "t": "0.3-3.3",
+        "what": "A short phrase in large bold white type at head-top height (about 24% from the top, 70-85% of frame width), semi-transparent, with the head covering its middle: 'we delivered' (0.3), 'for a brand' (1.8, mostly hidden behind the head), 'there were like' (3.3).",
+        "speaker": "plain, in front of the words",
+        "kind": "type_behind_head",
+        "app_tool": "giant_word",
+        "fit": "partial",
+        "missing": "a 2-3 word phrase on one line behind the top of the head, white and semi-transparent, picture kept in colour, changing each second"
+      },
+      {
+        "t": "1.1",
+        "what": "'27' in giant yellow-green narrow digits behind the head ('2' left, '7' right, about 35% of frame height), with 'Reels' in bold yellow on the chest in front of the speaker.",
+        "speaker": "plain, between the number (behind) and the label (in front)",
+        "kind": "number_behind_head",
+        "app_tool": "chapter_number",
+        "fit": "partial",
+        "missing": "a unit word in front of the speaker while the number stands behind"
+      },
+      {
+        "t": "1.1-2.5",
+        "what": "Two rows of small portrait photos with yellow borders (saree model shots, 4-5 per row) slide sideways across the bottom third of the frame in front of the speaker's desk, the two rows offset like film strips.",
+        "speaker": "plain, photo strips over the lower third",
+        "kind": "photo_or_footage",
+        "app_tool": "frames",
+        "fit": "partial",
+        "missing": "many real photos of the delivered work as two scrolling strips across the lower third; frames shows three cards from this video only"
+      },
+      {
+        "t": "2.5",
+        "what": "Hand-drawn yellow tally marks (four strokes crossed by a fifth) at the upper left of the head and the word 'days' in bold yellow at the upper right.",
+        "speaker": "plain",
+        "kind": "icon_or_object",
+        "app_tool": "doodle_boil",
+        "fit": "partial",
+        "missing": "a tally-mark drawing used as the count beside its unit word"
+      },
+      {
+        "t": "4.0-4.8",
+        "what": "Black-and-white photos (a pile of clothes on a rail; a man holding a clapperboard beside a model) in an inset over the dark blurred speaker shot, with yellow dashed crop-mark lines along the inset edges. Sticker badges: an olive starburst at the top-left with '50' in yellow and 'Sarees' small; at 4.8 also an olive oval at the lower right with '03' in yellow and 'Days of…' small.",
+        "speaker": "not visible (blurred shot behind)",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "inset photo in black-and-white over the blurred speaker; dashed crop marks; starburst and oval sticker badges with a number and a label"
+      },
+      {
+        "t": "5.5-7.0",
+        "what": "A yellow colour wash covers the upper-left half of the speaker shot like a light leak. Tall narrow yellow-green type grows in letter by letter at the bottom centre (about 80-90% of frame height): '45°' then '45° / heat'.",
+        "speaker": "plain with a yellow wash",
+        "kind": "type_in_front",
+        "app_tool": "liquid_stretch",
+        "fit": "partial",
+        "missing": "an accent-colour wash over part of the picture; a number-plus-word in tall narrow letters rising in at the bottom of the frame"
+      },
+      {
+        "t": "10.8-11.6",
+        "what": "Full-screen moodboard: a three-column wall of rounded-corner fashion photos with white gaps, different heights, scrolling. Caption pill in the middle: 'made the moodboard.', 'jaise hi moodboard'.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "a scrolling masonry wall of many real photos instead of one picture"
+      },
+      {
+        "t": "18.3-20.6",
+        "what": "Flat mustard-yellow page. A square photo card of a red haveli with a drop shadow (about 85% of frame width) sits in the middle; behind it a narrower vertical strip of other photos of the same building runs above and below. At 18.3 the first photo arrives small and blurred. Caption pill on the card: 'a very', 'beautiful haveli', 'corner of'.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "photo card with shadow on a flat colour page with a moving strip of more photos behind it"
+      },
+      {
+        "t": "21.3-29.6",
+        "what": "Full-bleed behind-the-scenes video, a new clip every 0.75-1.5 s: two models in sarees in a decorated hall; a photographer shooting a model outdoors; crew filming; a gimbal operator; a model in red-lit smoke at night. At 23.6 one clip is a rounded photo card on beige (team group selfie). Caption pills continue over everything: 'that haveli / was aesthetic.', 'And yeah,', 'the whole team went.', 'We were', 'there for 3 days', 'We did', 'shoot day', 'and night', 'because', 'for like 50 sarees.'",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "real video clips cut quickly one after another, full-bleed, with the normal caption pill instead of a dark band"
+      },
+      {
+        "t": "31.1-34.8",
+        "what": "Office b-roll: a colleague with a drink can, a hand on a trackpad with a video-editing timeline (coloured clip blocks, time ruler) laid over the lower half of the frame at 31.8, editors at a table, a hand on a keyboard, an ear with an earphone. Caption pills: 'data sort hua', 'aur our', 'editors team,', 'vo log sab shuru ho gaye', 'And yeah,'.",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "story_scene",
+        "fit": "partial",
+        "missing": "real video clips; a screen recording of an editing timeline composited over footage"
+      },
+      {
+        "t": "35.5",
+        "what": "'5 DAYS' in giant yellow-green narrow capitals behind the head at the top (12-32% of frame height, about 60% of frame width); the hair covers the bottom of the letters.",
+        "speaker": "plain, in front of the words",
+        "kind": "number_behind_head",
+        "app_tool": "chapter_number",
+        "fit": "partial",
+        "missing": "number and unit word on one line behind the head"
+      },
+      {
+        "t": "36.3-39.3",
+        "what": "White page filling with a grid of portrait photos with thin yellow borders, four columns and five or more rows (saree shots): faint at 36.3, tilted in perspective at 37.0, then flat and slowly scrolling. Caption pills: 'we did', 'give 27', 'reels to be precise.', 'Brand was / very happy.'",
+        "speaker": "not visible",
+        "kind": "photo_or_footage",
+        "app_tool": "thumbs",
+        "fit": "partial",
+        "missing": "a full-screen wall of twenty or more real thumbnails that flies in with perspective and scrolls; thumbs shows three fanned pictures above the head"
+      },
+      {
+        "t": "7.8-10.1, 12.3-17.6, 30.3, 40.0-45.3",
+        "what": "Speaker alone with the white pill caption only ('I'll tell you', 'what we did.', 'client ki requirement', 'approve hua', 'we hired', 'the models.', 'finalized the location.', '50 kilometers', 'They were', 'amazed to', 'itne kam time mein', 'your next / shoot?'), with strong punch-ins between takes.",
+        "speaker": "plain",
+        "kind": "caption_only",
+        "app_tool": "speaker_title",
+        "fit": "partial",
+        "missing": "caption style of a small white rounded box with bold black text and no big word"
+      },
+      {
+        "t": "whole reel",
+        "what": "Instagram glyph with '@UNWORK9' hopping between right-upper and left positions.",
+        "speaker": "any",
+        "kind": "other",
+        "app_tool": "none",
+        "fit": "none",
+        "missing": "moving handle watermark"
+      }
+    ],
+    "captions": "From 7.8 on: a white rounded box with bold black text, tight grotesque, sentence case, 1-4 words, usually one line (two lines for 'that haveli / was aesthetic.', 'Brand was / very happy.', 'your next / shoot?'). The box is small: text about 4% of frame height, box 10-45% of frame width depending on the words. Centred at about 70% of frame height in close shots and about 85% in wide shots. Mixed Hindi-in-Latin and English. No word is enlarged or coloured. The same pill runs over b-roll and photo pages. In the hook (0.3-7.0) there are no pills; the big white and yellow words carry the sentence.",
+    "palette": "Cool grey-teal office, speaker in black with green glasses; yellow-green (chartreuse) for big numbers and words; olive sticker badges; white caption pills with black text; mustard page; white pages; warm red, maroon and green saree photos and footage.",
+    "transitions": "Hook elements change between sampled frames, inferred hard swaps on the beat; the photo strips are seen sliding sideways. 4.0: speaker shot dark and blurred behind the inset (seen). 18.3: first photo small and blurred arriving on the mustard page (seen), inferred scale/blur-in. 36.3-37.0: photo grid faint, then tilted (seen), inferred 3D fly-in. 40.0: speaker frame soft with motion (seen), inferred blur or whip back to the speaker. B-roll clip to clip: hard cuts (no in-between frames). Speaker takes: cuts with strong framing changes (wide at 9.3, extreme close at 12.3).",
+    "pace": "About 45 s of content (0.3-45.3; end card from 46.0). Hook: a new device every 0.75-1.5 s for 7 s. Photo and video cutaways: 1.5 s, 11.3 s (16 sampled frames, clips of 0.75-1.5 s), 3.7 s, 3 s. Plain speaker with caption pills only: about 34% of sampled frames; photos or footage about half.",
+    "signature": [
+      "Hook that reads as one sentence built from giant numbers behind the head, white phrases behind the head and small drawn extras (tally marks, starbursts)",
+      "Heavy use of real photos and behind-the-scenes clips: strips, walls, card stacks and fast full-bleed cuts",
+      "White pill captions with bold black text, no emphasis word",
+      "Yellow-green tall narrow display type for numbers and units",
+      "Olive sticker badges and dashed crop marks on black-and-white inset photos"
+    ]
+  }
+}

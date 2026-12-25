@@ -1,0 +1,81 @@
+{
+ "name": "social_proof",
+ "use_for": "Talk about social media itself: followers, views, the algorithm, going viral, accounts and creators compared.",
+ "learned_from": "second set, reels 05, 19, 23 and 27 (dark maroon with a fine grid, profile cards, counters, snapshots of the speaker, rows of faces and video cards)",
+ "themes": [
+  "rose",
+  "coral"
+ ],
+ "brand": {
+  "cap": "boxwhite",
+  "bg": "grid",
+  "fx": "corners",
+  "grade": "warm"
+ },
+ "hero": null,
+ "swap": [
+  "pop",
+  "punch",
+  "morph",
+  "peel",
+  "through"
+ ],
+ "cover": [
+  "bars",
+  "circle"
+ ],
+ "reveal": [
+  "iris",
+  "slide_up"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "avoid": [
+  "chalkboard",
+  "clipboard_note",
+  "couch_wall",
+  "headline_wall",
+  "cinema_screen",
+  "sky_world",
+  "duotone_wash"
+ ],
+ "prefer": {
+  "templates": [
+   "freeze_frame",
+   "speaker_card",
+   "phone_frame",
+   "sticker_speaker",
+   "scribble_circle",
+   "split_screen",
+   "phone_comments",
+   "dashed_outline",
+   "phone_steps"
+  ],
+  "graphics": [
+   "profile",
+   "frames",
+   "faces",
+   "thumbs",
+   "alerts",
+   "post",
+   "ring",
+   "people",
+   "dashboard"
+  ]
+ },
+ "sfx": "sharp",
+ "direction": "Show the platform. Every figure about followers or views becomes a card or a counter; the speaker is framed like a post (snapshot, phone, card). Proof first, big words second.",
+ "words": [
+  "followers",
+  "views",
+  "algorithm",
+  "viral",
+  "instagram",
+  "reel",
+  "reels",
+  "account",
+  "creator",
+  "engagement",
+  "likes"
+ ]
+}

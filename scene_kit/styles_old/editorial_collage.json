@@ -1,0 +1,77 @@
+{
+ "name": "editorial_collage",
+ "use_for": "A playful magazine collage: history, culture, marketing ideas, surprising facts, opinions.",
+ "learned_from": "reels 06, 08, 23, 24, 29 (paper textures, yellow condensed capitals, cut-outs, stickers, doodles)",
+ "themes": [
+  "gold",
+  "coral"
+ ],
+ "brand": {
+  "sans": "Poppins-SemiBold.ttf",
+  "cap": "scraps",
+  "bg": "halftone",
+  "fx": "tape",
+  "grade": "faded"
+ },
+ "hero": null,
+ "swap": [
+  "whip",
+  "flash",
+  "punch",
+  "tear",
+  "peel"
+ ],
+ "cover": [
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "avoid": [
+  "ui_world",
+  "orbit",
+  "green_screen",
+  "scramble_swap"
+ ],
+ "direction": "Cut and paste: paper_cutout, doodle_boil, headline_wall, couch_wall, pull_back_reveal, stack_cards, real photos as evidence.",
+ "words": [
+  "history",
+  "people",
+  "market",
+  "marketer",
+  "brand",
+  "news",
+  "actually",
+  "question",
+  "why",
+  "years"
+ ],
+ "prefer": {
+  "templates": [
+   "tape_label",
+   "arc_text",
+   "scribble_circle",
+   "freeze_frame",
+   "paper_cutout",
+   "playing_cards",
+   "doodle_boil",
+   "strike_replace",
+   "face_collage",
+   "tiny_speaker_big_word"
+  ],
+  "graphics": [
+   "fan",
+   "book",
+   "thumbs",
+   "photo_steps",
+   "post",
+   "faces",
+   "swatches"
+  ]
+ },
+ "sfx": "soft"
+}

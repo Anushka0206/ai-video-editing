@@ -1,0 +1,178 @@
+{
+ "per_reel": {
+  "_about": {
+   "moments": 0,
+   "good": 0,
+   "partial": 0,
+   "none": 0
+  },
+  "A01": {
+   "moments": 9,
+   "good": 4,
+   "partial": 5,
+   "none": 0
+  },
+  "A02": {
+   "moments": 15,
+   "good": 7,
+   "partial": 7,
+   "none": 1
+  },
+  "A03": {
+   "moments": 15,
+   "good": 7,
+   "partial": 8,
+   "none": 0
+  },
+  "A04": {
+   "moments": 23,
+   "good": 12,
+   "partial": 11,
+   "none": 0
+  },
+  "A05": {
+   "moments": 20,
+   "good": 8,
+   "partial": 11,
+   "none": 1
+  },
+  "A06": {
+   "moments": 15,
+   "good": 5,
+   "partial": 10,
+   "none": 0
+  },
+  "_notes": {
+   "moments": 0,
+   "good": 0,
+   "partial": 0,
+   "none": 0
+  },
+  "A07": {
+   "moments": 12,
+   "good": 0,
+   "partial": 9,
+   "none": 3
+  },
+  "A08": {
+   "moments": 13,
+   "good": 1,
+   "partial": 10,
+   "none": 2
+  },
+  "A09": {
+   "moments": 14,
+   "good": 0,
+   "partial": 12,
+   "none": 2
+  },
+  "A10": {
+   "moments": 12,
+   "good": 0,
+   "partial": 10,
+   "none": 2
+  },
+  "A11": {
+   "moments": 15,
+   "good": 0,
+   "partial": 12,
+   "none": 3
+  },
+  "A12": {
+   "moments": 15,
+   "good": 0,
+   "partial": 13,
+   "none": 2
+  },
+  "A13": {
+   "moments": 17,
+   "good": 0,
+   "partial": 15,
+   "none": 2
+  },
+  "A14": {
+   "moments": 16,
+   "good": 2,
+   "partial": 12,
+   "none": 2
+  },
+  "A15": {
+   "moments": 14,
+   "good": 1,
+   "partial": 11,
+   "none": 2
+  },
+  "A16": {
+   "moments": 15,
+   "good": 3,
+   "partial": 11,
+   "none": 1
+  },
+  "A17": {
+   "moments": 17,
+   "good": 1,
+   "partial": 15,
+   "none": 1
+  },
+  "A18": {
+   "moments": 14,
+   "good": 0,
+   "partial": 13,
+   "none": 1
+  },
+  "B09": {
+   "moments": 28,
+   "good": 1,
+   "partial": 25,
+   "none": 2
+  },
+  "B10": {
+   "moments": 32,
+   "good": 3,
+   "partial": 27,
+   "none": 2
+  },
+  "B11": {
+   "moments": 31,
+   "good": 1,
+   "partial": 29,
+   "none": 1
+  },
+  "B12": {
+   "moments": 21,
+   "good": 0,
+   "partial": 20,
+   "none": 1
+  },
+  "B13": {
+   "moments": 22,
+   "good": 1,
+   "partial": 20,
+   "none": 1
+  },
+  "B14": {
+   "moments": 18,
+   "good": 0,
+   "partial": 17,
+   "none": 1
+  },
+  "B18": {
+   "moments": 18,
+   "good": 0,
+   "partial": 16,
+   "none": 2
+  },
+  "B08": {
+   "moments": 10,
+   "good": 0,
+   "partial": 8,
+   "none": 2
+  },
+  "B24": {
+   "moments": 26,
+   "good": 0,
+   "partial": 24,
+   "none": 2
+  }
+ }
+}

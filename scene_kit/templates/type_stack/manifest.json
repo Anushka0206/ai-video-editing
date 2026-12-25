@@ -1,0 +1,13 @@
+{
+ "name": "type_stack",
+ "styles": ["big", "serif"],
+ "visual": false,
+ "fullscreen": false,
+ "band": [985, 1425],
+ "under_face": true,
+ "hero": "all",
+ "most": 4,
+ "least": 2,
+ "seconds": [1.6, 5.5],
+ "use_for": "A phrase is built as a stack of lines beside the speaker's face, every line in another lettering (thin white, heavy colour, slanted serif), each landing on its word and staying. Use for a sentence said in beats that must be read as a whole: 'nobody cares / about your / logo'. 2 to 4 emphasis spans, in the order they are said."
+}

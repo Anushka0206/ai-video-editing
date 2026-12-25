@@ -1,0 +1,11 @@
+.tstack{position:absolute;top:0;width:0;height:0}
+.tsl{position:absolute;white-space:nowrap;line-height:1;color:#fff;text-shadow:0 5px 22px rgba(0,0,0,.8)}
+.tstack.left .tsl{left:0}
+.tstack.right .tsl{right:0}
+.tstack.centre{left:0!important;width:1080px}
+.tstack.centre .tsl{left:0;width:1080px;text-align:center}
+.tsl.thin{font-family:KitSans;font-weight:400;letter-spacing:.01em}
+.tsl.heavy{color:var(--accent)}
+.tsl.heavy .disp{color:var(--accent);text-shadow:0 6px 0 rgba(0,0,0,.5),0 12px 28px rgba(0,0,0,.6)}
+.tsl.script{font-family:KitSerif;font-style:italic;font-weight:400}
+.type_stack .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

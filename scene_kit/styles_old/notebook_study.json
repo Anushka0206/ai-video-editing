@@ -1,0 +1,72 @@
+{
+ "name": "notebook_study",
+ "use_for": "Lessons, study, frameworks, how to think about something.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "azure",
+  "amber"
+ ],
+ "brand": {
+  "cap": "marker",
+  "bg": "notebook",
+  "fx": "tape",
+  "grade": "bright_clean"
+ },
+ "hero": null,
+ "swap": [
+  "punch",
+  "through",
+  "peel"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "some",
+ "showpieces": 2,
+ "avoid": [
+  "headline_wall",
+  "giant_word",
+  "orbit",
+  "green_screen"
+ ],
+ "direction": "Explain like notes on a page: checklist, framework, flow, doodle_boil.",
+ "words": [
+  "learn",
+  "think",
+  "rule",
+  "study",
+  "reason"
+ ],
+ "prefer": {
+  "templates": [
+   "chalkboard",
+   "clipboard_note",
+   "scribble_circle",
+   "speaker_card",
+   "strike_replace",
+   "callout",
+   "framework",
+   "chapter_number",
+   "stack_cards",
+   "typewriter"
+  ],
+  "graphics": [
+   "steps",
+   "checklist",
+   "hexes",
+   "nodes",
+   "book",
+   "flow",
+   "photo_steps"
+  ]
+ },
+ "sfx": "soft"
+}

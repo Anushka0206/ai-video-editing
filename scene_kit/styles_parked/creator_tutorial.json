@@ -1,0 +1,144 @@
+{
+ "name": "creator_tutorial",
+ "title": "Creator tutorial",
+ "use_for": "A tutorial about a tool, an app, AI, editing or design: steps, settings, a prompt, before and after, how I do it.",
+ "look": "A dark studio with one coloured light (blue or purple). Captions in clean white with the key word in slanted serif of the accent colour. The lesson is shown: app windows, step cards, sliders, notifications, a split screen with the speaker in one half. A glowing word behind the head for the hook.",
+ "learned_from": {
+  "videos": [
+   "B02",
+   "B04",
+   "B19",
+   "B20",
+   "B21",
+   "B28"
+  ],
+  "match": 0.64,
+  "cuts_per_10s": 2.5
+ },
+ "themes": [
+  "azure",
+  "violet",
+  "electric"
+ ],
+ "brand": {
+  "caps": false,
+  "bg": "spotlight"
+ },
+ "hero": "serif",
+ "pace": {
+  "scene_seconds": [
+   2.5,
+   5
+  ],
+  "hidden": 0.35,
+  "designed_per_30s": 4,
+  "graphics_per_30s": 4
+ },
+ "only": [
+  "neon_word",
+  "script_accent",
+  "split_screen",
+  "phone_frame",
+  "ui_world",
+  "speaker_card",
+  "stack_cards",
+  "phone_steps",
+  "selection_box",
+  "callout",
+  "giant_word",
+  "typewriter",
+  "card_orbit"
+ ],
+ "when": {
+  "neon_word": "The hook word or the result promised ('clients', 'well'): glowing behind the head. Once.",
+  "script_accent": "The one word that names the idea of a step ('smaller', 'always', 'feels').",
+  "split_screen": "A rule or a setting being taught: the rule large in the top half, the speaker below.",
+  "phone_frame": "Only when the speaker talks about a reel, a post or what the viewer sees on the phone.",
+  "ui_world": "2 to 4 apps, windows, tools or panels named in a row.",
+  "speaker_card": "Numbered steps or points being listed: the speaker in a card, the points under it.",
+  "stack_cards": "Step 1, step 2, step 3 with a short name each.",
+  "phone_steps": "The parts of a screen or a layout built one by one.",
+  "selection_box": "A design or editing action on one element ('make it bigger', 'select this').",
+  "callout": "Pointing at one tool, button or setting by name.",
+  "giant_word": "One verdict word ('pro', 'wrong'). Once.",
+  "typewriter": "A prompt, a search or a command that is typed.",
+  "card_orbit": "2 to 4 results, dashboards or examples shown as cards."
+ },
+ "prefer": {
+  "templates": [
+   "neon_word",
+   "script_accent",
+   "split_screen",
+   "phone_frame",
+   "ui_world",
+   "speaker_card",
+   "stack_cards",
+   "phone_steps",
+   "selection_box",
+   "callout",
+   "giant_word",
+   "typewriter",
+   "card_orbit"
+  ],
+  "graphics": [
+   "steps",
+   "slider",
+   "prompt",
+   "dashboard",
+   "alerts",
+   "timer",
+   "swatches",
+   "voice",
+   "button",
+   "progress",
+   "tiers",
+   "folders",
+   "source",
+   "checklist",
+   "versus"
+  ]
+ },
+ "never": [
+  "story worlds and old photos",
+  "red or yellow poster type",
+  "a frame or REC marks over the video",
+  "more than two full-screen scenes in 30 seconds"
+ ],
+ "swap": [
+  "morph",
+  "pixel",
+  "glitch",
+  "pop",
+  "liquid"
+ ],
+ "cover": [
+  "wipe",
+  "circle"
+ ],
+ "reveal": [
+  "dissolve",
+  "iris"
+ ],
+ "zooms": "few",
+ "showpieces": 3,
+ "sfx": "minimal",
+ "direction": "Teach by showing. Every step gets its own small interface: a slider for an amount, a prompt for what is typed, a card for a setting, a notification for a result. Keep the speaker present between the demonstrations.",
+ "words": [
+  "tutorial",
+  "edit",
+  "editing",
+  "tool",
+  "app",
+  "prompt",
+  "claude",
+  "ai",
+  "step",
+  "steps",
+  "design",
+  "effect",
+  "setting",
+  "settings",
+  "click",
+  "use"
+ ]
+}

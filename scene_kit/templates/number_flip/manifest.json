@@ -1,0 +1,14 @@
+{
+ "name": "number_flip",
+ "styles": ["big", "serif"],
+ "visual": false,
+ "fullscreen": true,
+ "band": [1180, 1440],
+ "under_face": false,
+ "world": true,
+ "hero": "figure",
+ "echo": true,
+ "alone": true,
+ "seconds": [1.4, 5],
+ "use_for": "A full screen on which a spoken number rolls up digit by digit in chunky tiles, with the word it counts under it. Use for the one figure the talk turns on: an amount, a percentage, a year, a count ('230 percent', '381 billion', '1999'). The scene must contain that number."
+}

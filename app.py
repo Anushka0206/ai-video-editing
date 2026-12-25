@@ -80,6 +80,8 @@ def follow(j):
                     j["done"] = j["step"]
             elif line.startswith("QC:"):
                 j["qc"] = line[3:].strip()
+            elif line.startswith("WARNING:"):
+                j["warning"] = line[8:].strip()
             elif line.startswith("video:"):
                 j["final"] = Path(line[6:].strip())
             j["log"] = (j["log"] + [line])[-150:]
@@ -87,10 +89,10 @@ def follow(j):
             break
     code = j["process"].wait()
     final = j.get("final")
-    if final and final.is_file():
+    if code == 0 and final and final.is_file():  # the first step also prints a "video:" line: an edit that stopped half way must never be shown as finished
         j.update(state="done", video=final.relative_to(OUTPUT).as_posix(), done=7)
     elif j["state"] != "cancelled":
-        error = next((l for l in reversed(j["log"]) if l.strip() and not l.startswith("[")), f"the editor stopped with code {code}")
+        error = next((l for l in reversed(j["log"]) if l.strip() and not l.startswith(("[", "video:", "sheet:"))), f"the editor stopped with code {code}")
         if "MemoryError" in error or "bad allocation" in error:
             error = "Not enough free memory. Close Chrome tabs and other programs, then try again."
         j.update(state="failed", error=error)
@@ -120,7 +122,7 @@ def status():
     if not job:
         return dict(state="idle")
     seconds = int(job.get("ended", time.time()) - job["started"])
-    return {**{k: job.get(k) for k in ("state", "name", "step", "done", "qc", "video", "error")}, "seconds": seconds, "log": job["log"][-60:]}
+    return {**{k: job.get(k) for k in ("state", "name", "step", "done", "qc", "video", "error", "warning")}, "seconds": seconds, "log": job["log"][-60:]}
 
 
 class Handler(BaseHTTPRequestHandler):

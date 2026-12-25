@@ -1,0 +1,213 @@
+{
+ "name": "creator",
+ "title": "Creator",
+ "use_for": "A creator or founder teaching, showing their method or selling a tool: editing, AI, content, money and business lessons, a routine or a story with figures and named things.",
+ "look": "A motion-design world in warm cream and orange. Every thing said gets its own object: a rolling number, a framed photo with a tape label, a card, a chalkboard, a clipboard, a phone, a timeline under the speaker. Headlines are huge and stacked; captions are small white words on a soft dark pill; the key word big in orange.",
+ "learned_from": {
+  "videos": [
+   "B01",
+   "B25",
+   "B26",
+   "B29"
+  ],
+  "match": 0.17,
+  "cuts_per_10s": 3.5,
+  "also": "the four reels the owner picked: two talk to the camera, two are pure motion graphics"
+ },
+ "loose": true,
+ "owner_picked": true,
+ "themes": [
+  "tangerine"
+ ],
+ "brand": {
+  "cap": "creator",
+  "caps": false,
+  "bg": "grid",
+  "close_up": "chest",
+  "framing": "headroom",
+  "watermark": "moving",
+  "story": "card",
+  "hero_px": 128,
+  "giant_mono": false,
+  "pages": [
+   [
+    "#fff6e9",
+    "#1b0f02"
+   ],
+   [
+    "#17120d",
+    "#fff6e9"
+   ],
+   [
+    "#1d5a39",
+    "#fff6e9"
+   ],
+   [
+    "#1c43bd",
+    "#fff6e9"
+   ]
+  ]
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   1.8,
+   4
+  ],
+  "hidden": 0.5,
+  "designed_per_30s": 7,
+  "graphics_per_30s": 4,
+  "photos_per_30s": 3
+ },
+ "only": [
+  "number_flip",
+  "taped_photo",
+  "giant_word",
+  "pixel_block_text",
+  "avatar_timeline",
+  "callout",
+  "sticker_speaker",
+  "phone_frame",
+  "freeze_frame",
+  "card_orbit",
+  "photo_wall",
+  "chart_grow",
+  "scribble_circle",
+  "paper_cutout",
+  "chalkboard",
+  "clipboard_note",
+  "sky_world",
+  "story_scene",
+  "tape_label",
+  "typewriter",
+  "script_accent",
+  "chapter_number"
+ ],
+ "when": {
+  "number_flip": "The one figure the talk turns on, said in digits (an amount, a percentage, a year, a count): each digit rolls up in its own tile on a full screen. Once or twice.",
+  "taped_photo": "A thing, a place, a person or a moment that deserves the whole screen ('go to work at 6', 'the office'): the real photo in a frame with a torn tape label. Give it a broll.",
+  "giant_word": "A brand, a tool or the topic word named out loud ('Claude', 'editors'): it stands huge behind the head.",
+  "pixel_block_text": "A rule, a time or a slogan said like a punchline ('go home at 5', 'then bought big'): chunky pixel blocks. One short word, once.",
+  "avatar_timeline": "Years or stages of a journey ('2019', 'then 2024'): the speaker in a circle over a line of dates.",
+  "callout": "Introducing who someone or something is ('the podcast guy', 'the founder'): a label with a line pointing.",
+  "sticker_speaker": "'I', 'this is me', introducing themselves, or 'look at this': a white sticker outline round the speaker. Once.",
+  "phone_frame": "Talking about recording, a clip, a reel or the camera: the speaker inside a phone with REC and a timer.",
+  "freeze_frame": "'Freeze', 'that moment', a before and after: the picture becomes a snapshot. Once.",
+  "card_orbit": "2 to 4 results, styles or examples shown together as cards.",
+  "photo_wall": "Several real things named and then summed up: their photos land together. Needs 3 brolls.",
+  "chart_grow": "Followers, money or results going up or down: the chart draws itself.",
+  "scribble_circle": "The one phrase that is the point ('it is leverage'): circled by hand.",
+  "paper_cutout": "An announcement or the turn of the argument: the speaker cut out on the page.",
+  "chalkboard": "A fact, a name of an index or a figure being taught ('S&P 500 went up').",
+  "clipboard_note": "'The real question is ...', a checklist mindset, something to think about.",
+  "sky_world": "The call to action or a big promise at the end ('visit now', 'for editors').",
+  "story_scene": "A scene in another place or time that should fill the frame.",
+  "tape_label": "A label for a time, a task or a name the first time it is said ('6 am', 'train').",
+  "typewriter": "A command, a search or a prompt that is typed.",
+  "script_accent": "One word written by hand across the picture ('billion', 'every').",
+  "chapter_number": "A spoken count ('three years', 'step 2'): the number giant behind the head."
+ },
+ "prefer": {
+  "templates": [
+   "number_flip",
+   "taped_photo",
+   "giant_word",
+   "pixel_block_text",
+   "avatar_timeline",
+   "callout",
+   "sticker_speaker",
+   "phone_frame",
+   "freeze_frame",
+   "card_orbit",
+   "photo_wall",
+   "chart_grow",
+   "scribble_circle",
+   "paper_cutout",
+   "chalkboard",
+   "clipboard_note",
+   "sky_world",
+   "story_scene",
+   "tape_label",
+   "typewriter",
+   "script_accent",
+   "chapter_number"
+  ],
+  "graphics": [
+   "ring",
+   "tags",
+   "hexes",
+   "people",
+   "book",
+   "prompt",
+   "tiers",
+   "profile",
+   "post",
+   "price",
+   "stat",
+   "timer",
+   "call",
+   "button",
+   "alerts",
+   "logos",
+   "frames",
+   "thumbs",
+   "calendar",
+   "steps",
+   "photo_steps",
+   "source"
+  ]
+ },
+ "never": [
+  "a frame or REC marks over the whole video",
+  "a second accent colour",
+  "walls of repeated type",
+  "shaking or repeated zooms on the face",
+  "plain captions for more than one scene in a row"
+ ],
+ "swap": [
+  "whip",
+  "flash",
+  "pop",
+  "morph",
+  "peel",
+  "liquid",
+  "strips"
+ ],
+ "cover": [
+  "wipe",
+  "circle",
+  "bars"
+ ],
+ "reveal": [
+  "iris",
+  "dissolve",
+  "slide_up",
+  "shutter"
+ ],
+ "zooms": "few",
+ "showpieces": 8,
+ "sfx": "sharp",
+ "icon_scenes": false,
+ "direction": "Show every idea as a thing on screen. A figure rolls up, a named thing gets its photo or card, a lesson goes on the chalkboard or clipboard, a journey goes on the timeline, a rule becomes pixel blocks. Change the picture every 2 to 3 seconds and never use the same object twice in a row.",
+ "words": [
+  "edit",
+  "editing",
+  "editor",
+  "tool",
+  "ai",
+  "claude",
+  "prompt",
+  "content",
+  "creator",
+  "followers",
+  "money",
+  "billion",
+  "percent",
+  "market",
+  "buy",
+  "sell",
+  "habit",
+  "routine",
+  "work"
+ ]
+}

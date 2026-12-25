@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--demo", action="store_true", help="one scene of every new template")
     ap.add_argument("--theme", choices=sorted(scene_theme.themes()), default="acid")
     ap.add_argument("--face", type=float, nargs=4, default=(.36, .2, .64, .4), metavar=("X0", "Y0", "X1", "Y1"), help="where the stand-in face is, as shares of the frame")
+    ap.add_argument("--look", help="an editing style in scene_kit/styles, to see its captions and colours")
     ap.add_argument("--no-cutout", action="store_true", help="as on a computer without a cutout model")
     a = ap.parse_args()
     kit = sd.templates(matte=not a.no_cutout)
@@ -54,6 +55,9 @@ def main():
         words = Timing.model_validate(read_json(a.timing)).words
         cut = sd.repair(sd.SceneCut.model_validate(read_json(a.scenes)), words, kit) if a.scenes else sd.by_rules(words, kit)
     cut.theme = a.theme
+    if a.look:
+        from pipeline import looks
+        cut.look, cut.theme = a.look, (looks.get(a.look).get("themes") or [a.theme])[0]
     seconds = words[-1].end + .6
     faces = Faces(width=1080, height=1920, fps=30, duration=seconds, frames=[FaceFrame(t=i / 30, boxes=[tuple(a.face)]) for i in range(int(seconds * 30))])
     plan = sv.build(cut, words, faces, Shots(shots=[Shot(start=0, end=seconds)]), load_rules(), seconds, matte=not a.no_cutout)

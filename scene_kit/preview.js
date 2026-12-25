@@ -53,5 +53,7 @@
     addEventListener("resize", size);
     addEventListener("keydown", e => { if (e.code === "Space") button.onclick(); });
     window.__seek = t => { tl.pause(); tl.seek(t); show(); };
+    const at = new URLSearchParams(location.search).get("t");  // ?t=3.2 opens the page on that second, for a still picture
+    if (at !== null) document.fonts.ready.then(() => window.__seek(+at));
     size(); show();
   })();

@@ -1,6 +1,6 @@
 T.stack_cards = (box, s) => {
   const ground = el("ground", box), cards = [];
-  if (s.from_flood) tl.fromTo(ground, { backgroundColor: B.accent }, { backgroundColor: B.paper, duration: .4, ease: "power2.inOut" }, s.start);
+  if (s.from_flood) tl.fromTo(ground, { backgroundColor: B.accent }, { backgroundColor: box.style.getPropertyValue("--paper") || B.paper, duration: .4, ease: "power2.inOut" }, s.start);
   s.hero.forEach((h, i) => {
     const card = el("scard" + (i === s.hero.length - 1 ? " last" : ""), box), text = (el("no", card, String(i + 1)), el("txt", card));
     card.style.top = h.y + "px"; text.style.fontSize = h.px + "px";

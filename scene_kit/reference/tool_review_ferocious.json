@@ -1,0 +1,165 @@
+{
+ "style": "ferocious",
+ "used": {
+  "arc_text": {
+   "seen_in": "B09 B10 B11 B12 B13 B14 B18",
+   "when": "A short side phrase said in passing ('before anyone', 'here's the truth', 'half this app', 'and that'): bent over the head. The most used device of these reels."
+  },
+  "ring_text": {
+   "seen_in": "B13 B18 B24",
+   "when": "Something that goes round or closes a thought ('you know where', 'turn what you', 'that's just a plus'): the words wrap round the speaker."
+  },
+  "ribbon_text": {
+   "seen_in": "B09 B13",
+   "when": "A thought that flows on into the next ('the way your brand looks'): words along a wave."
+  },
+  "floor_text": {
+   "seen_in": "B09 B10",
+   "when": "'Here', 'for you', a place: the words lie on the floor in perspective."
+  },
+  "extruded_word": {
+   "seen_in": "B09 B11 B13 B14",
+   "when": "The heaviest single word of the talk as thick 3D letters ('online', 'market', 'stop', 'copy'). Once or twice."
+  },
+  "giant_word": {
+   "seen_in": "B10 B12 B14",
+   "when": "One tall red word behind the head for a hard verdict or a shout ('seriously', 'cancel', 'out', 'steal', 'attention')."
+  },
+  "chapter_number": {
+   "seen_in": "B09 B12",
+   "when": "A count ('8 seconds', '90 days', 'month two'): the number, giant and red, behind the head."
+  },
+  "depth_words": {
+   "seen_in": "B09 B18",
+   "when": "A claim of 2 or 3 words ('that you lost', 'filmed properly'): the key word large and red, the rest white around it."
+  },
+  "kinetic_words": {
+   "seen_in": "B18",
+   "when": "A run of single words said fast ('I'm gonna', 'nobody cares'): each lands at a new place."
+  },
+  "script_accent": {
+   "seen_in": "B11 B12 B14",
+   "when": "One feeling or belief word ('believe', 'hard', 'the one', 'two') in slanted script."
+  },
+  "side_text": {
+   "seen_in": "B14",
+   "when": "One word standing down the side of a dark scene ('copies')."
+  },
+  "tiny_speaker_big_word": {
+   "seen_in": "B12 B13",
+   "when": "A time marker or a chapter opening ('month one', 'when to stop'): the speaker small on white under one giant word."
+  },
+  "paper_cutout": {
+   "seen_in": "B09 B12 B13",
+   "when": "An announcement or the turn of the argument: the speaker cut out alone on white."
+  },
+  "clone_trio": {
+   "seen_in": "B13",
+   "when": "Several roles or options the speaker plays ('the writer, the editor, the director'): copies of the speaker side by side."
+  },
+  "face_collage": {
+   "seen_in": "B18 B24",
+   "when": "A demand for attention or a strong reaction ('none are showing you', 'look'): eyes and mouth pasted large. Once."
+  },
+  "halftone_speaker": {
+   "seen_in": "B09",
+   "when": "'Already', the past, what everyone else does: the picture in printed dots. Once."
+  },
+  "spotlight_dim": {
+   "seen_in": "B10 B14",
+   "when": "A secret, a confession, 'here is the truth': the room goes dark, light on the face."
+  },
+  "story_scene": {
+   "seen_in": "B09 B10 B11 B12 B18",
+   "when": "A scene of the story in another time or place ('an old city', 'a shop with 39% off', 'a museum'): the picture fills the frame."
+  },
+  "cinema_screen": {
+   "seen_in": "B09 B12",
+   "when": "An audience, a show, being watched."
+  },
+  "playing_cards": {
+   "seen_in": "B11 B14",
+   "when": "Roles, choices, chances, 'pick one'."
+  },
+  "headline_wall": {
+   "seen_in": "B11",
+   "when": "News, 'everyone said', a public claim: newspaper strips with the key word as headline."
+  },
+  "card_orbit": {
+   "seen_in": "B13",
+   "when": "2 to 4 pieces of work, reels or examples shown as cards in 3D."
+  },
+  "orbit": {
+   "seen_in": "B13",
+   "when": "2 to 4 tools or things named in a row circling the head."
+  },
+  "phone_comments": {
+   "seen_in": "B10",
+   "when": "What people write or message: notifications stacking up."
+  },
+  "type_stack": {
+   "seen_in": "B09 B10 B11 B13 B18 B24",
+   "when": "A sentence said in beats that must be read whole ('nobody cares / about your / logo', 'none are showing you / what they / do'): a stack beside the face, each line in another lettering. One of the two most used devices of these reels."
+  },
+  "tape_label": {
+   "seen_in": "B09 B10 B11",
+   "when": "A phrase slapped on as a strip of torn paper, one strip per phrase ('that you lost', 'here is the truth')."
+  },
+  "photo_wall": {
+   "seen_in": "B10 B13 B09",
+   "when": "Several pieces of work, covers or examples shown at once ('everywhere', 'all of these'): their pictures land together on a dark red wall. Needs 3 pictures."
+  }
+ },
+ "always": {
+  "speaker_title": "The speaker with captions.",
+  "fullscreen_text": "The strongest line alone on the screen.",
+  "visual_scene": "A rolling number on its own.",
+  "blur_text": "A question: the speaker goes soft behind the words.",
+  "floating_cards": "Small tiles above the head, one per thing named."
+ },
+ "left_out": {
+  "avatar_timeline": "Not in the barsol reels.",
+  "callout": "A label chip: the unwork reels.",
+  "chalkboard": "A chalkboard: in none of the reels.",
+  "chart_grow": "A paper chart: the unwork reels.",
+  "cinema_strip": "Not in the barsol reels.",
+  "clipboard_note": "A clipboard: in none of the reels.",
+  "couch_wall": "A sofa wall: in none of the reels.",
+  "cover_story": "A magazine cover: in none of the reels.",
+  "dashed_outline": "Not in the barsol reels.",
+  "doodle_boil": "Not in the barsol reels.",
+  "duotone_wash": "Not in the barsol reels.",
+  "echo_stack": "A stack of the same phrase: the dark studio reels of another maker.",
+  "face_hud": "Not in the barsol reels.",
+  "font_letters": "Not in the barsol reels.",
+  "font_wave": "A wall of repeated type: not in these reels.",
+  "framework": "A paper diagram: the unwork reels.",
+  "freeze_frame": "Not in the barsol reels.",
+  "green_screen": "Not in the barsol reels.",
+  "liquid_stretch": "Not in the barsol reels.",
+  "metal_text": "Gold letters: the warm reels.",
+  "neon_word": "Neon glow: the blue studio reels.",
+  "outline_echo": "Not in the barsol reels.",
+  "outline_fill": "Not in the barsol reels.",
+  "phone_frame": "Not in the barsol reels.",
+  "phone_steps": "A paper phone: the unwork reels.",
+  "pixel_block_text": "Not in the barsol reels.",
+  "pull_back_reveal": "Not in the barsol reels.",
+  "scramble_swap": "Not in the barsol reels.",
+  "scribble_circle": "A hand-drawn circle: the unwork reels.",
+  "selection_box": "A selection box: the unwork and tutorial reels.",
+  "sky_world": "A bright sky: these reels are dark red.",
+  "speaker_card": "Not in the barsol reels.",
+  "split_screen": "A split screen: the story reels of other makers.",
+  "stack_cards": "Numbered paper cards: the unwork reels.",
+  "sticker_speaker": "A sticker outline: the unwork reels.",
+  "strike_replace": "Crossed-out words: the unwork reels.",
+  "text_roll": "Not in the barsol reels.",
+  "text_window": "Not in the barsol reels.",
+  "type_spread": "Not in the barsol reels.",
+  "typewriter": "Typed text: not in these reels.",
+  "ui_world": "App windows: the tutorial reels.",
+  "number_flip": "Rolling digit tiles: the creator reels.",
+  "taped_photo": "A taped framed photo on a squared page: the creator reels."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "name": "dashed_outline",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "needs": [
+  "matte"
+ ],
+ "seconds": [
+  1.3,
+  5
+ ],
+ "use_for": "A dashed line walks around the speaker, like a selection in an editing app. Use when the speaker talks about cutting out, selecting, focusing on one thing or drawing a boundary. Once."
+}

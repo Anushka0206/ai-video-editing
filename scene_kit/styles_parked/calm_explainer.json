@@ -1,0 +1,132 @@
+{
+ "name": "calm_explainer",
+ "title": "Calm explainer",
+ "use_for": "A calm expert explanation of how something works: a system, search, AI, data, a process with parts. One person talking steadily, no drama.",
+ "look": "A dim warm room, one steady shot. Small glass diagrams and icons build ABOVE the head, one idea each. Captions in two weights: a small white lead-in and the key phrase large in yellow. Now and then a full-screen cream paper page with a grey wireframe drawing and black words.",
+ "learned_from": {
+  "videos": [
+   "A08",
+   "A09",
+   "A10",
+   "A11",
+   "A12",
+   "A13",
+   "A14",
+   "A15",
+   "A16"
+  ],
+  "match": 0.74,
+  "cuts_per_10s": 2.1
+ },
+ "themes": [
+  "acid",
+  "amber"
+ ],
+ "brand": {
+  "cap": "twoweight",
+  "caps": false
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   3,
+   6
+  ],
+  "hidden": 0.3,
+  "designed_per_30s": 3,
+  "graphics_per_30s": 5
+ },
+ "only": [
+  "phone_steps",
+  "stack_cards",
+  "framework",
+  "chart_grow",
+  "selection_box",
+  "phone_frame",
+  "giant_word",
+  "callout"
+ ],
+ "when": {
+  "phone_steps": "The parts of a page, an app screen or a profile are named one by one: the paper phone fills up part by part.",
+  "stack_cards": "2 to 4 short items or findings named in a row: numbered cards on the paper page.",
+  "framework": "A system with a main thing and its parts ('your site has three layers'): the paper diagram.",
+  "chart_grow": "Something rises or falls, or a share of a total is said: the chart on paper.",
+  "selection_box": "One exact term being defined ('information gain', 'service page'): the word in corner brackets.",
+  "phone_frame": "Only the very first scene, when the talk opens on what people see in their feed.",
+  "giant_word": "One word of warning or the topic itself ('never', 'SEO') behind the head. Once.",
+  "callout": "Naming one thing the speaker points at: a label with a thin line."
+ },
+ "prefer": {
+  "templates": [
+   "phone_steps",
+   "stack_cards",
+   "framework",
+   "chart_grow",
+   "selection_box",
+   "phone_frame",
+   "giant_word",
+   "callout"
+  ],
+  "graphics": [
+   "search",
+   "dots",
+   "flow",
+   "nodes",
+   "bars",
+   "chat",
+   "checklist",
+   "progress",
+   "cards",
+   "stat",
+   "source",
+   "steps",
+   "alerts",
+   "versus",
+   "timer",
+   "profile",
+   "post",
+   "logos",
+   "ring"
+  ]
+ },
+ "never": [
+  "fast cuts",
+  "giant coloured words in every scene",
+  "the speaker cut out, shrunk or tinted",
+  "more than one paper page in a row",
+  "a frame or REC marks over the video"
+ ],
+ "swap": [
+  "liquid",
+  "morph",
+  "peel"
+ ],
+ "cover": [
+  "wipe"
+ ],
+ "reveal": [
+  "dissolve",
+  "slide_up"
+ ],
+ "zooms": "few",
+ "showpieces": 2,
+ "sfx": "minimal",
+ "direction": "Quiet and exact. Most scenes are the speaker with ONE small diagram above the head that builds in step with the words: this is the style, use a diagram on most speaker scenes and choose its kind by meaning. A paper page only where a structure must be seen whole. Blur the speaker for a question.",
+ "words": [
+  "search",
+  "ai",
+  "google",
+  "data",
+  "keyword",
+  "page",
+  "website",
+  "brand",
+  "content",
+  "model",
+  "answer",
+  "question",
+  "results",
+  "why",
+  "how"
+ ]
+}

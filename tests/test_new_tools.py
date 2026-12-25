@@ -1,4 +1,6 @@
 """The tools added from the second set of reference reels: new templates, diagram kinds, the speaker card and the end card. No paid call, no render."""
+import json
+
 import cv2
 import numpy as np
 from conftest import make_faces, make_shots, make_words
@@ -292,3 +294,110 @@ def test_picture_diagrams_and_story_scene(rules, tmp_path, monkeypatch):
     project = sv.write_project(p, tmp_path / "run")
     html = project.joinpath("index.html").read_text(encoding="utf-8")
     assert "T.story_scene =" in html and len(list((project / "assets" / "broll").glob("*_graphic*.png"))) == 2 and len(list((project / "assets" / "broll").glob("*_photo0.png"))) == 1
+
+
+def test_the_speaker_keeps_most_of_the_video():
+    names = ["speaker_title", "chalkboard", "speaker_title", "sky_world", "fullscreen_text"]
+    cuts = [("they", "friend", "podcast"), ("honestly", "time", "lonely"), ("this", "day", "day"), ("you", "today", "photos")]
+    scenes = [one(n, *c) for n, c in zip(names, cuts)] + [dict(template=names[4], first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.repair(sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[])), TALK, KIT)
+    total = TALK[-1].end - TALK[0].start
+    hidden = sum(sd.seconds(s, TALK) for s in cut.scenes if KIT[s.template]["fullscreen"])
+    assert hidden <= sd.SPEAKER_HIDDEN * total and any("hidden for too much" in w for w in cut.warnings)
+    assert any(KIT[s.template]["fullscreen"] for s in cut.scenes)  # not every full-screen scene is taken away
+
+
+def test_a_close_up_makes_room_for_a_diagram(rules, tmp_path):
+    scenes = [one("speaker_title", "they", "friend", "podcast"), one("speaker_title", "honestly", "time", "lonely"), one("speaker_title", "this", "day", "day"),
+              one("speaker_title", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[], graphics=[dict(word=find("honestly"), kind="tags", items=["honest", "lonely", "long"])]))
+    p = sv.build(sd.repair(cut, TALK, KIT), TALK, make_faces((.2, .1, .8, .62)), make_shots(), rules, TALK[-1].end + .1, True)  # a face that fills the frame
+    s = next(s for s in p["scenes"] if "graphic" in s)
+    assert s["roomy"] and s["shrink"] == sv.ROOM and s["graphic"]["y"] > sv.ROOM["box"][3] and s["band"][0] >= s["graphic"]["y"] + s["graphic"]["h"]
+    assert sv.value(p["camera"]["card"], (s["start"] + s["end"]) / 2) == 1 and not any("no room" in w for w in p["warnings"])
+    assert "s.roomy" in sv.write_project(p, tmp_path).joinpath("index.html").read_text(encoding="utf-8")
+
+
+def test_second_pass_asks_for_the_style_tools():
+    scenes = [one("speaker_title", "they", "friend", "podcast"), one("speaker_title", "honestly", "time", "lonely"), one("speaker_title", "this", "day", "day"),
+              one("speaker_title", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.SceneCut.model_validate(dict(source="ai", look="red_agency", scenes=scenes, zooms=[], visuals=[]))
+    asked = []
+
+    def call(user, cfg, system=None):
+        asked.append(json.loads(user))
+        return json.dumps(dict(graphics=[], scenes=[dict(number=1, template="arc_text", emphasis=[dict(first=find("lonely"), last=find("lonely"), style="big")])]))
+    out = sd.enrich(cut, TALK, KIT, dict(check_photos=False), call)
+    assert "arc_text" in asked[0]["style_tools"]["templates"] and any("style's own tools" in m for m in asked[0]["missing"])
+    assert out.scenes[1].template == "arc_text"
+
+
+def test_tenth_batch_templates(rules, tmp_path):
+    scenes = [one("tiny_speaker_big_word", "they", "friend", "podcast"), one("face_collage", "honestly", "time", "lonely"), one("dashed_outline", "this", "day", "day"),
+              one("card_orbit", "you", "today", "photos", "reviews", "timings"), dict(template="pixel_block_text", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    cut = sd.SceneCut.model_validate(dict(source="file", look="bold_creator", scenes=scenes, zooms=[], visuals=[]))  # not repaired: all five are big effects
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    tiny, collage, dash, orbit, pixel = p["scenes"]
+    assert [s["type"] for s in p["scenes"]] == ["tiny_speaker_big_word", "face_collage", "dashed_outline", "card_orbit", "pixel_block_text"]
+    assert tiny["matte"] and tiny["band"][0] > tiny["hero"][0]["top"] + tiny["hero"][0]["px"] * .8 and .3 < tiny["tiny"] <= .6
+    assert collage["collage"] and collage["groups"] and collage["band"][0] >= 1180
+    assert dash["outline"] == "dash" and sv.value(p["camera"]["outline"], (dash["start"] + dash["end"]) / 2) == 1
+    assert orbit["fullscreen"] and len(orbit["hero"]) == 3
+    assert pixel["hero"][0]["px"] * len(pixel["hero"][0]["text"]) <= 940
+    shown = {w["i"] for s in p["scenes"] for g in s["groups"] for l in g["lines"] for w in l["words"]} | {w["i"] for s in p["scenes"] for h in s.get("hero", []) for w in h["words"]}
+    assert shown == set(range(len(TALK)))
+    project = sv.write_project(p, tmp_path)
+    html = project.joinpath("index.html").read_text(encoding="utf-8")
+    assert all(f"T.{s['type']} =" in html for s in p["scenes"]) and (project / "assets" / "fonts" / "PressStart2P.ttf").exists()
+    assert all(s["type"] in sd.EXTRA and s["type"] in sd.ENRICH for s in p["scenes"])
+
+
+def test_one_word_style_shows_one_word_at_a_time(rules):
+    brand = dict(one_word=True, sans="InterTight.ttf", serif="InstrumentSerif-Italic.ttf", hindi="Mukta-ExtraBold.ttf", display="InterTight.ttf")
+    cut = sd.SceneCut.model_validate(dict(source="file", look="minimal_focus", scenes=[dict(template=sd.SPEAKER, first=0, last=len(TALK) - 1)], zooms=[], visuals=[]))
+    p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), rules, TALK[-1].end + .1, True)
+    assert all(len([w for l in g["lines"] for w in l["words"]]) == 1 for g in p["scenes"][0]["groups"])
+    assert len(p["scenes"][0]["groups"]) == len(TALK) and brand["one_word"]
+
+
+def test_dashes_leave_gaps_and_the_collage_keeps_colour_only_in_the_pieces():
+    from pipeline import scene_matte as sm
+    img = np.full((192, 108, 3), 40, np.uint8)
+    alpha = np.zeros((192, 108), np.float32)
+    alpha[40:192, 30:78] = 1
+    solid = sm.outline(img, alpha, [255, 255, 255], 1.0, 5, gap=3)
+    dashed = sm.outline(img, alpha, [255, 255, 255], 1.0, 5, gap=3, march=0)
+    assert 0 < int((dashed[..., 0] > 200).sum()) < int((solid[..., 0] > 200).sum())
+    assert not np.array_equal(dashed, sm.outline(img, alpha, [255, 255, 255], 1.0, 5, gap=3, march=9))  # the dashes walk
+    frame = np.full((1920, 1080, 3), (30, 90, 200), np.uint8)
+    out = sm.collage(frame, (380, 420, 700, 840), 1.0)
+    assert len(set(out[1800, 100].tolist())) == 1  # grey away from the pieces
+    assert int((np.abs(out.astype(int) - [30, 90, 200]).sum(2) < 12).sum()) > 20000  # colour in the pieces
+
+
+def test_cuts_move_only_into_a_silence_and_beats_are_found():
+    from pipeline import beats
+    assert sv.beat_near([2.05], 2.0, 1.95, 2.10) == 2.05
+    assert sv.beat_near([2.12], 2.0, 1.95, 2.10) is None  # would cut into the next word
+    assert sv.beat_near([2.4], 2.0, 1.5, 2.6) is None  # too far
+    clicks = np.zeros(beats.RATE * 12, np.float32)
+    for k in range(24):  # 120 beats a minute
+        clicks[int(k * .5 * beats.RATE):int(k * .5 * beats.RATE) + 300] = 1
+    found = beats.pulse(clicks)
+    assert abs(float(np.median(np.diff(found))) - .5) < .01
+    assert max(abs(t - round(t * 2) / 2) for t in found) < .08
+
+
+def test_every_style_holds_the_same_standard():
+    from pipeline import looks
+    for name, look in looks.every().items():
+        assert len(look["prefer"]["templates"]) >= 8 and len(look["prefer"]["graphics"]) >= 6, name
+    scenes = [one("speaker_title", "they", "friend", "podcast"), one("speaker_title", "honestly", "time", "lonely"), one("speaker_title", "this", "day", "day"),
+              one("speaker_title", "you", "today", "photos"), dict(template="speaker_title", first=find("today") + 1, last=len(TALK) - 1, emphasis=[dict(first=len(TALK) - 1, last=len(TALK) - 1)])]
+    for name in ("calm_explainer", "red_agency"):  # the calmest and the loudest: the same steady camera, and no transition twice before its others
+        cut = sd.SceneCut.model_validate(dict(source="file", look=name, scenes=scenes, zooms=[dict(word=find("friend"), move="punch"), dict(word=find("podcast"), move="punch")], visuals=[]))
+        cut = sd.repair(cut, TALK, KIT)
+        p = sv.build(cut, TALK, make_faces((.36, .22, .64, .42)), make_shots(), __import__("pipeline.schema", fromlist=["x"]).read_json(sv.ROOT / "config" / "rules.json"), TALK[-1].end + .1, True)
+        swaps = [s["swap"] for s in p["scenes"] if s.get("swap")]
+        assert all(x != y for x, y in zip(swaps, swaps[1:])) and len(set(swaps)) >= min(len(swaps), 3) and not set(swaps) & set(sv.SHAKY), (name, swaps)
+        assert max(v for _, v in p["camera"]["zoom"]) <= 1.2, name

@@ -1,0 +1,71 @@
+{
+ "name": "news_bulletin",
+ "use_for": "News, updates, something that just happened, market facts.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "crimson",
+  "tangerine"
+ ],
+ "brand": {
+  "cap": "news",
+  "bg": "stripes",
+  "fx": "ticker",
+  "grade": "punchy",
+  "caps": true
+ },
+ "hero": null,
+ "swap": [
+  "whip",
+  "glitch",
+  "strips"
+ ],
+ "cover": [
+  "bars",
+  "wipe"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "avoid": [
+  "couch_wall",
+  "doodle_boil",
+  "font_wave"
+ ],
+ "direction": "Like a bulletin: headline_wall, stat, chart_grow, strong headlines.",
+ "words": [
+  "today",
+  "news",
+  "announced",
+  "update",
+  "report"
+ ],
+ "prefer": {
+  "templates": [
+   "split_screen",
+   "headline_wall",
+   "callout",
+   "outline_echo",
+   "tape_label",
+   "chalkboard",
+   "cinema_screen",
+   "freeze_frame",
+   "chapter_number",
+   "type_spread"
+  ],
+  "graphics": [
+   "dashboard",
+   "post",
+   "source",
+   "ring",
+   "people",
+   "logos",
+   "stat"
+  ]
+ },
+ "sfx": "sharp"
+}

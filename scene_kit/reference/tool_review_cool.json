@@ -1,0 +1,176 @@
+{
+ "style": "cool",
+ "used": {
+  "split_screen": {
+   "seen_in": "B19",
+   "when": "A rule, a tip or an example that is being explained ('make every element 25% smaller', 'reserve your effects'): the top half becomes a clean white panel with the key phrase, the speaker goes on talking below. Put a diagram on the same line and it stands on the panel. The main device of this style: 2 to 4 times."
+  },
+  "neon_word": {
+   "seen_in": "B04",
+   "when": "The hook word or the thing everybody wants ('clients', 'viral', 'well'): it glows behind the head like a sign. Once."
+  },
+  "script_accent": {
+   "seen_in": "B02 B03",
+   "when": "The one feeling or promise word of a line ('lonely', 'finally', 'better'): written large in flowing handwriting across the chest, as in the reels."
+  },
+  "depth_words": {
+   "seen_in": "B28 B04",
+   "when": "A short phrase of 2 or 3 strong words said slowly ('listen to this', 'content agency'): one stands behind the speaker, the others in front."
+  },
+  "floating_cards": {
+   "seen_in": "B04 B02 B28",
+   "when": "Videos, posts, clients or examples named in passing: small cards float in around the head."
+  },
+  "selection_box": {
+   "seen_in": "B19 B28",
+   "when": "Talking about design, size, editing or changing one thing ('make it smaller', 'working in'): the word in a design tool's selection box."
+  },
+  "callout": {
+   "seen_in": "B02",
+   "when": "Naming a part of something or who somebody is ('text behind the object', 'co-founder'): a thin line with a small label."
+  },
+  "tape_label": {
+   "seen_in": "B04",
+   "when": "A role, a year or a small label the first time it is said ('as a video editor', 'in 2026'): a glowing pill."
+  },
+  "kinetic_words": {
+   "seen_in": "B06",
+   "when": "Short hard words fired one after another ('social media', 'followers', 'eyeballs'): tall words that replace each other."
+  },
+  "speaker_card": {
+   "seen_in": "B06",
+   "when": "The speaker lists what they did or what they offer: they become a card and the points line up under it."
+  },
+  "freeze_frame": {
+   "seen_in": "B06 B03",
+   "when": "'Back in the day', 'look at this moment', a before and after: the picture becomes a framed snapshot. Once."
+  },
+  "spotlight_dim": {
+   "seen_in": "B19 B06",
+   "when": "The quiet honest line or the sign-off: the room goes dark around the speaker."
+  },
+  "duotone_wash": {
+   "seen_in": "B03 B06",
+   "when": "The low point or a hard turn ('but it just wasn't working', 'I can't give it back'): the picture goes one colour. Once."
+  },
+  "phone_steps": {
+   "seen_in": "B02",
+   "when": "A step of a tutorial that is built up part by part ('white background, grid, texture, shadow'): a screen fills in piece by piece."
+  },
+  "stack_cards": {
+   "seen_in": "B28",
+   "when": "What was tried or what was done, 2 to 4 short lines on a dark page ('putting out content', 'spending on ads')."
+  },
+  "ui_world": {
+   "seen_in": "B28",
+   "when": "Results or parts of a system shown as app windows ('targeting, messaging, retention')."
+  },
+  "card_orbit": {
+   "seen_in": "B28 B04",
+   "when": "2 to 4 niches, offers or examples named together ('agency, SaaS, real estate'): cards turning in space."
+  },
+  "chart_grow": {
+   "seen_in": "B28",
+   "when": "Results going up, or not moving ('it just wasn't working'): a line or bars that draw themselves."
+  },
+  "photo_wall": {
+   "seen_in": "B06",
+   "when": "Many creators, videos or people named as a crowd ('everyone else', 'never be seen'): a wall of pictures. Needs 3 brolls."
+  },
+  "story_scene": {
+   "seen_in": "B03",
+   "when": "A scene from another place or a film-like memory that should fill the frame, with the words over it."
+  },
+  "typewriter": {
+   "seen_in": "B19",
+   "when": "A sentence that sums up the lesson, a search or a message typed out."
+  }
+ },
+ "always": {
+  "speaker_title": "The speaker with small white captions, the phrase that matters in slanted blue serif, and a diagram beside them.",
+  "fullscreen_text": "A sentence that sums up the lesson on a white or deep-blue page with a faint grid (B19 'Duller colors always look more high-end').",
+  "visual_scene": "An icon or object alone on a page (B19 the play icon, the eye).",
+  "blur_text": "A question or the sign-off: the speaker goes soft behind the words (B28, B19).",
+  "floating_cards": "Small cards around the head (B04, B02)."
+ },
+ "diagrams": {
+  "stepper": "B19 B02: the row of numbered dots that fills as the points are counted (new tool, built for this style)",
+  "slider": "B19 beginner to professional",
+  "steps": "B02 the numbered step with its ticks",
+  "swatches": "B19 harsh black, harsh white",
+  "logos": "B19 luxury brands",
+  "alerts": "B04 B28 B06 payments and messages dropping in",
+  "profile": "B06 the profile card with followers",
+  "dashboard": "B28 result cards",
+  "source": "B02 the YouTube tutorial card",
+  "frames": "B06 three videos with their views",
+  "bars": "B28 the glass bar chart",
+  "ring": "B28 64%",
+  "button": "B28 'Book free 30-min call'",
+  "checklist": "B28 what was tried",
+  "tags": "B04 B19 chips",
+  "chat": "B28 messages",
+  "thumbs": "B04 video cards",
+  "stat": "B06 '50 followers'",
+  "timer": "B06 the clock",
+  "progress": "B19 effect usage 1 of 9",
+  "faces": "B06 one in colour among many",
+  "versus": "B19 harsh against dull",
+  "flow": "B02 step to step",
+  "prompt": "tools and commands",
+  "post": "B06 a post with its views",
+  "search": "a search typed out"
+ },
+ "left_out": {
+  "arc_text": "Not seen in these seven reels.",
+  "avatar_timeline": "Not seen in these seven reels.",
+  "chalkboard": "A classroom prop, not seen in these reels.",
+  "chapter_number": "This style counts its points on a row of dots (the stepper diagram), never with a giant number behind the head.",
+  "cinema_screen": "Not seen in these seven reels.",
+  "cinema_strip": "Not seen in these seven reels.",
+  "clipboard_note": "A paper prop, not seen in these reels.",
+  "clone_trio": "Not seen in these seven reels.",
+  "couch_wall": "Not seen in these seven reels.",
+  "cover_story": "Not seen in these seven reels.",
+  "dashed_outline": "Not seen in these seven reels.",
+  "doodle_boil": "Not seen in these seven reels.",
+  "echo_stack": "Not seen in these seven reels.",
+  "extruded_word": "Not seen in these seven reels.",
+  "face_collage": "Not seen in these seven reels.",
+  "face_hud": "Not seen in these seven reels.",
+  "floor_text": "Not seen in these seven reels.",
+  "font_letters": "Not seen in these seven reels.",
+  "font_wave": "Not seen in these seven reels.",
+  "framework": "Not seen in these seven reels.",
+  "giant_word": "The large word of this style glows (neon_word); a flat giant word is the bold style's.",
+  "green_screen": "Not seen in these seven reels.",
+  "halftone_speaker": "Not seen in these seven reels.",
+  "headline_wall": "Not seen in these seven reels.",
+  "liquid_stretch": "Not seen in these seven reels.",
+  "metal_text": "Not seen in these seven reels.",
+  "number_flip": "Figures come as result cards and rings here (dashboard, ring, stat diagrams).",
+  "orbit": "Not seen in these seven reels.",
+  "outline_echo": "Not seen in these seven reels.",
+  "outline_fill": "Not seen in these seven reels.",
+  "paper_cutout": "Paper and torn edges belong to bold and creator; these reels are glass and light.",
+  "phone_comments": "Not seen in these seven reels.",
+  "phone_frame": "Not seen in these seven reels.",
+  "pixel_block_text": "Pixel type is the creator style's.",
+  "playing_cards": "Not seen in these seven reels.",
+  "pull_back_reveal": "Not seen in these seven reels.",
+  "ribbon_text": "Not seen in these seven reels.",
+  "ring_text": "Not seen in these seven reels.",
+  "scramble_swap": "Not seen in these seven reels.",
+  "scribble_circle": "Not seen in these seven reels.",
+  "side_text": "Not seen in these seven reels.",
+  "sky_world": "Not seen in these seven reels.",
+  "sticker_speaker": "A sticker outline is a paper look, not seen here.",
+  "strike_replace": "Not seen in these seven reels.",
+  "taped_photo": "Tape and paper frames belong to creator; photos here are glowing cards.",
+  "text_roll": "Not seen in these seven reels.",
+  "text_window": "Not seen in these seven reels.",
+  "tiny_speaker_big_word": "Not seen in these seven reels.",
+  "type_spread": "Not seen in these seven reels.",
+  "type_stack": "Not seen in these seven reels."
+ }
+}

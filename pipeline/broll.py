@@ -226,6 +226,9 @@ def find(subject, fetch=None, query="", kind="name"):
     found, problem = None, ""
     for source in sources(kind):
         asks = [subject] if source is from_web else list(dict.fromkeys([search, subject]))  # long search words find nothing: then the short label
+        last = subject.split()[-1] if subject.split() else ""
+        if kind != "name" and source is not from_web and len(subject.split()) > 1 and len(last) >= 5:
+            asks.append(last)  # "CRM dashboard" finds nothing: "dashboard" does. Never for a person or a brand, whose picture must be the right one
         for attempt, text in enumerate(asks + asks):
             try:
                 found = source(text)
@@ -248,11 +251,11 @@ def find(subject, fetch=None, query="", kind="name"):
     return CACHE / (key + ending), f"{credit['author']} · {credit['licence']}", None
 
 
-def place(head, H):
+def place(head, H, least=420):
     """Where the card goes so the face stays free: above the hair when there is room, else under the chin. None when neither fits."""
     hh = head["chin"] - head["top"]
     hair = head["top"] - .45 * hh
-    if hair - 170 >= 420:
+    if hair - 170 >= least:
         return dict(x=190, y=150, w=700, h=round(min(540, hair - 170)), band=None)
     y = round(head["chin"] + 50)
     bottom = min(1440, round(.75 * H))  # the Reels safe line; the captions keep their own strip under the card

@@ -1,0 +1,75 @@
+{
+ "name": "glass_modern",
+ "use_for": "Apps, products, services and launches.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "electric",
+  "violet"
+ ],
+ "brand": {
+  "cap": "glass",
+  "bg": "mesh",
+  "fx": "corners",
+  "grade": "cool_night"
+ },
+ "hero": null,
+ "swap": [
+  "through",
+  "defocus",
+  "punch",
+  "liquid",
+  "morph"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "some",
+ "showpieces": 2,
+ "avoid": [
+  "couch_wall",
+  "paper_cutout",
+  "stack_cards",
+  "doodle_boil"
+ ],
+ "direction": "Clean product film: ui_world, floating_cards, phone screens, smooth moves.",
+ "words": [
+  "launch",
+  "product",
+  "service",
+  "platform",
+  "feature"
+ ],
+ "prefer": {
+  "templates": [
+   "phone_frame",
+   "sticker_speaker",
+   "selection_box",
+   "ui_world",
+   "callout",
+   "speaker_card",
+   "card_orbit",
+   "dashed_outline",
+   "phone_steps",
+   "orbit"
+  ],
+  "graphics": [
+   "prompt",
+   "dashboard",
+   "price",
+   "tiers",
+   "alerts",
+   "button",
+   "voice",
+   "profile"
+  ]
+ },
+ "sfx": "minimal"
+}

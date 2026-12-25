@@ -44,6 +44,20 @@ Five ways of entering, taking turns: rise with a tilt, fly in from the left, zoo
 | Hook rule | Tells the director what the first two seconds need | rule only |
 | Quality check | No longer fails a video because of a style's border or progress bar | yes |
 
+## Added from REMAINING_TOOLS (24 December 2026, second laptop)
+
+| Tool | Kind | Seen |
+|---|---|---|
+| `dashed_outline` | speaker effect | yes, with MODNet |
+| `face_collage` | speaker effect | yes |
+| `tiny_speaker_big_word` | speaker effect | yes, with MODNet |
+| `pixel_block_text` | scene template (Press Start 2P, SIL OFL) | yes |
+| `card_orbit` | full-screen world | yes |
+| `one_word_centre` | new style `minimal_focus`, caption `cap-minimal` | yes |
+| `beat_cuts` | `pipeline/beats.py`; switch: `beat_cuts` in `scene_kit/brand.json` | runs; moves a cut only when a beat falls within 0.15 s inside a pause |
+
+All were placed by hand in test renders. The director has not chosen any of them by itself yet.
+
 ## Not built
 
-Nine tools, with how to build each: see `REMAINING_TOOLS.md`.
+Two tools, both waiting for pictures: see `REMAINING_TOOLS.md`.

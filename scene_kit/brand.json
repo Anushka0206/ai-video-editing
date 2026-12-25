@@ -1,12 +1,14 @@
 {
-  "sans": "InterTight.ttf",
-  "serif": "InstrumentSerif-Italic.ttf",
-  "hindi": "Mukta-ExtraBold.ttf",
-  "display": "InterTight.ttf",
-  "squeeze": 0.5,
-  "theme": "acid",
-  "end_card": {
-    "text": "Follow for more",
-    "handle": ""
-  }
+ "sans": "InterTight.ttf",
+ "serif": "InstrumentSerif-Italic.ttf",
+ "hindi": "Mukta-ExtraBold.ttf",
+ "display": "InterTight.ttf",
+ "squeeze": 0.5,
+ "theme": "acid",
+ "beat_cuts": true,
+ "end_card": {
+  "text": "Follow for more",
+  "handle": ""
+ },
+ "handle": ""
 }

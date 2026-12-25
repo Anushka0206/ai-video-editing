@@ -1,0 +1,69 @@
+{
+ "name": "sunset_vibe",
+ "use_for": "Dreams, travel, hope, feel-good advice.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "coral",
+  "rose"
+ ],
+ "brand": {
+  "cap": "gradient",
+  "bg": "mesh",
+  "fx": "leak",
+  "grade": "golden"
+ },
+ "hero": "serif",
+ "swap": [
+  "flash",
+  "through",
+  "defocus"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "dissolve",
+  "iris"
+ ],
+ "zooms": "some",
+ "showpieces": 2,
+ "avoid": [
+  "ui_world",
+  "headline_wall",
+  "scramble_swap"
+ ],
+ "direction": "Warm and open: pull_back_reveal, orbit, italic feeling words.",
+ "words": [
+  "dream",
+  "travel",
+  "hope",
+  "happy",
+  "grow"
+ ],
+ "prefer": {
+  "templates": [
+   "sky_world",
+   "story_scene",
+   "ribbon_text",
+   "script_accent",
+   "metal_text",
+   "arc_text",
+   "depth_words",
+   "freeze_frame",
+   "side_text",
+   "floating_cards"
+  ],
+  "graphics": [
+   "photo_steps",
+   "calendar",
+   "fan",
+   "people",
+   "book",
+   "ring",
+   "timer"
+  ]
+ },
+ "sfx": "soft"
+}

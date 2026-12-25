@@ -1,0 +1,71 @@
+{
+ "name": "lofi_dream",
+ "use_for": "Late night thoughts, reflection, calm honesty.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "violet",
+  "rose"
+ ],
+ "brand": {
+  "cap": "soft",
+  "bg": "blobs",
+  "fx": "scanlines",
+  "grade": "lofi"
+ },
+ "hero": "serif",
+ "swap": [
+  "defocus",
+  "flash"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 1,
+ "avoid": [
+  "kinetic_words",
+  "giant_word",
+  "doodle_boil",
+  "font_wave",
+  "scramble_swap",
+  "ui_world",
+  "headline_wall"
+ ],
+ "direction": "Slow and intimate: few elements, soft lowercase words, long holds.",
+ "words": [
+  "sometimes",
+  "night",
+  "alone",
+  "honestly",
+  "feeling"
+ ],
+ "prefer": {
+  "templates": [
+   "spotlight_dim",
+   "script_accent",
+   "side_text",
+   "sky_world",
+   "ribbon_text",
+   "duotone_wash",
+   "story_scene",
+   "depth_words",
+   "text_roll",
+   "cinema_strip"
+  ],
+  "graphics": [
+   "chat",
+   "timer",
+   "voice",
+   "calendar",
+   "book",
+   "ring",
+   "slider"
+  ]
+ },
+ "sfx": "soft"
+}

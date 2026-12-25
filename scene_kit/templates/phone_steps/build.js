@@ -3,7 +3,7 @@ const STEP = ['<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="
   '<u><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></u>', '<em></em>'];
 T.phone_steps = (box, s) => {
   const ground = el("ground", box);
-  if (s.from_flood) tl.fromTo(ground, { backgroundColor: B.accent }, { backgroundColor: B.paper, duration: .4, ease: "power2.inOut" }, s.start);
+  if (s.from_flood) tl.fromTo(ground, { backgroundColor: B.accent }, { backgroundColor: box.style.getPropertyValue("--paper") || B.paper, duration: .4, ease: "power2.inOut" }, s.start);
   const phone = el("wire", box);
   el("ear", phone);
   tl.fromTo(phone, { y: 340, opacity: 0, rotation: 6 }, { y: 0, opacity: 1, rotation: 0, duration: .6, ease: "expo.out" }, s.start + .02);

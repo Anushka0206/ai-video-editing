@@ -1,0 +1,77 @@
+{
+ "name": "warm_studio",
+ "use_for": "A calm, close explanation of how something works behind the scenes: a tool, a trick, a setup, a personal method.",
+ "learned_from": "second set, reels 02, 18, 21, 22 and 25 (warm brown room, soft gold words, tracking frames on the face, labels with thin lines, words behind the head, a strip of film)",
+ "themes": [
+  "gold",
+  "amber"
+ ],
+ "brand": {
+  "cap": "glass",
+  "bg": "spotlight",
+  "fx": "viewfinder",
+  "grade": "warm"
+ },
+ "hero": "serif",
+ "swap": [
+  "defocus",
+  "through",
+  "tilt",
+  "flash"
+ ],
+ "cover": [
+  "circle"
+ ],
+ "reveal": [
+  "dissolve",
+  "iris"
+ ],
+ "zooms": "few",
+ "showpieces": 2,
+ "avoid": [
+  "kinetic_words",
+  "giant_word",
+  "extruded_word",
+  "clone_trio",
+  "playing_cards",
+  "headline_wall",
+  "pull_back_reveal",
+  "font_letters"
+ ],
+ "prefer": {
+  "templates": [
+   "face_hud",
+   "depth_words",
+   "ribbon_text",
+   "callout",
+   "cinema_strip",
+   "selection_box",
+   "metal_text",
+   "script_accent",
+   "split_screen"
+  ],
+  "graphics": [
+   "steps",
+   "slider",
+   "prompt",
+   "tiers",
+   "source",
+   "timer"
+  ]
+ },
+ "sfx": "minimal",
+ "direction": "Quiet and exact, like a demonstration. Point at things (callout, selection box, tracking frame), put one word behind the head, number the steps. Slow moves, no shouting.",
+ "words": [
+  "how",
+  "trick",
+  "behind",
+  "setup",
+  "captions",
+  "tool",
+  "step",
+  "tutorial",
+  "works",
+  "secret",
+  "method"
+ ]
+}

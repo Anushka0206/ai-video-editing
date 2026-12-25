@@ -7,9 +7,9 @@ The full list of 112 ideas is in `TOOLS_TO_ADD.md`. This file covers the 9 that 
 
 | | Tools |
 |---|---|
-| Built in this folder | 83 |
+| Built in this folder | 90 |
 | Already in the app before | 20 |
-| Not built (this file) | 9 |
+| Not built (this file) | 2 |
 
 Everything is in scene mode (`run.py --mode scenes`). Nothing here is pushed to GitHub.
 
@@ -64,69 +64,23 @@ Unit tests for all the new tools are in `tests/test_new_tools.py`:
 ```
 Older tests in `tests/test_edit_group_*.py` fail because `samples\clip.words.json` is missing. That was so before this work.
 
-## The 9 tools not built
-
-### Need BiRefNet (clean cut-out of the speaker in every frame)
-
-These were left because the current cut-out (MediaPipe) is rough around hands, legs and furniture. A single cut-out photo does not help: the speaker must be cut from every video frame.
-
-**1. `dashed_outline`**
-- Shows: a moving dashed line ("marching ants") tracing the speaker.
-- Use when: the speaker talks about cut-outs, selection, focus.
-- How: like `sticker_speaker`. In `scene_matte.outline()` multiply the ring by a dash pattern that moves with time, for example a diagonal stripe mask `((x + y + t * speed) % 40) < 22`.
-- Seen in: reference video 22.
-
-**2. `face_collage`**
-- Shows: the speaker's eyes and mouth as separate enlarged rectangles, pasted over the picture like a collage.
-- Use when: attention, "look at me", strong feelings.
-- How: needs face landmarks, not only a cut-out. `analyse.py` gives a face box per frame; eyes sit at about 38% of the box height, the mouth at about 78%. Crop those regions from the frame in `draw()`, enlarge 1.6 times, paste with a white border at fixed places. With BiRefNet the rest of the speaker can be turned black and white behind the pieces.
-- Seen in: reference videos 12, 14, 17, 24.
-
-**3. `tiny_speaker_big_word`**
-- Shows: the speaker small and full-body beside one giant word on a clean ground.
-- Use when: time markers ("month two"), chapter openings.
-- How: cut the speaker out (alpha from `scene_matte.Matte`), scale to about 35%, place bottom right on a paper-coloured ground, and draw the word with a template in the front layer. The code path is close to `carded()` plus `scene_matte.under()`. Bad cut-outs show badly here, which is why it waits for BiRefNet.
-- Seen in: reference videos 8, 15.
+## The 2 tools not built
 
 ### Need a specific picture
 
-**4. `desk_flatlay`**
+**1. `desk_flatlay`**
 - Shows: a desk seen from above with paper, pen, laptop; the sentence written on the paper.
 - Use when: money, planning, documents.
 - Needs: one top-down desk photo with an empty sheet of paper in the middle. Put it in `assets/broll` as `desk-flatlay.jpg`.
 - How: copy `clipboard_note` (a full-screen world), use the photo as the background instead of drawn shapes, and set the caption band to where the paper is.
 - Seen in: reference video 29.
 
-**5. `collage_scene`**
+**2. `collage_scene`**
 - Shows: black and white cut-out people with one coloured object, magazine style.
 - Use when: crowds, society, "everyone".
 - Needs: 3 or 4 photos of people. Cut-outs are made automatically by `lifted_subject()` in `pipeline/scene_video.py`, so plain photos are enough.
 - How: a full-screen template. Place the cut-outs in a row at the bottom in greyscale, the key word large above them. The picture lookup works like the `faces` diagram kind (`graphic.PICTURES`).
 - Seen in: reference videos 8, 12, 29.
-
-### Not done for other reasons
-
-**6. `pixel_block_text`**
-- Shows: chunky pixel letters, extruded like blocks.
-- Blocker: needs a pixel font. None is in `assets/fonts`. A free one with an open licence (for example Press Start 2P or Silkscreen, both SIL OFL) must be added, with its licence file, and loaded in `write_project()` the way `Anybody.ttf` is.
-- Then: copy `extruded_word` and change the font.
-- Seen in: reference videos 1, 29.
-
-**7. `one_word_centre`**
-- Shows: one small word at a time in the centre, very clean.
-- It is a caption style, not a scene. Add a `cap-minimal` block to `scene_kit/skin.css` and group size 1 in `make_groups()` for that style. It was left because every editing style already has its own caption style, and changing one changes that style's look. Decide which style should get it, or make a new style.
-- Seen in: reference videos 19, 25.
-
-**8. `card_orbit`**
-- Shows: the camera swings around flat cards in 3D.
-- How: CSS 3D in the front layer: a `perspective` parent, cards with `rotateY` and `translateZ`, the parent rotated over the scene. The `post` diagram kind already tilts one card in 3D and is a starting point.
-- Left because: it needs careful tuning to look good and each try costs a render.
-- Seen in: reference videos 7, 27.
-
-**9. `beat_cuts`**
-- Does: moves scene changes onto the beats of the music.
-- How: find beat times in the chosen track (for example `librosa.beat.beat_track`, a new dependency), then in `build()` snap each scene end to the nearest beat if it is within 0.15 s and does not cut a word.
-- Risk: scene ends are tied to word times, so the allowed shift is small.
 
 ## Open checks on tools that are built
 
@@ -138,7 +92,9 @@ These were left because the current cut-out (MediaPipe) is rough around hands, l
 | Sound effects, `riser` | Added without errors. Nobody has listened to the result. |
 | `outline_fill` | Works but looks thin and small. Needs a redesign. |
 | `clipboard_note` | A very long word can run past the paper edge. |
-| `sticker_speaker`, `clone_trio` | Work, but edges are MediaPipe quality. Re-test with BiRefNet. |
+| `sticker_speaker`, `clone_trio` | Work, but edges are MediaPipe quality. Re-test with MODNet or BiRefNet. |
+| `dashed_outline`, `tiny_speaker_big_word` | Seen with MODNet on one clip only. |
+| `beat_cuts` | On continuous speech it rarely moves anything. Not yet seen moving a cut by eye. |
 | Director | Every tool was placed by hand in samples. A fresh run where the director chooses by itself has not been done since these tools were added. |
 
 ## Things to know about this folder

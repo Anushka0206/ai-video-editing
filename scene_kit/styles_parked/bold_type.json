@@ -1,0 +1,123 @@
+{
+ "name": "bold_type",
+ "title": "Bold type",
+ "use_for": "Direct advice to creators and freelancers, motivation, a hard lesson, strong opinions said one line at a time.",
+ "look": "A dark room, the speaker close. Tall condensed capital letters stacked BEHIND the head, one line of the talk at a time. Small label chips and cards in front for lists and money. White with one accent.",
+ "learned_from": {
+  "videos": [
+   "B07",
+   "B15",
+   "B22"
+  ],
+  "match": 0.67,
+  "cuts_per_10s": 5.2
+ },
+ "themes": [
+  "electric",
+  "tangerine",
+  "gold"
+ ],
+ "brand": {
+  "cap": "tall",
+  "caps": true
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   2,
+   4
+  ],
+  "hidden": 0.2,
+  "designed_per_30s": 5,
+  "graphics_per_30s": 3
+ },
+ "only": [
+  "echo_stack",
+  "giant_word",
+  "depth_words",
+  "arc_text",
+  "metal_text",
+  "outline_echo",
+  "callout",
+  "selection_box",
+  "halftone_speaker",
+  "kinetic_words"
+ ],
+ "when": {
+  "echo_stack": "A full line the speaker states as a rule ('pick one niche', 'that is why I learned'): stacked tall behind the head. The signature of this style.",
+  "giant_word": "One word shouted or the hook word. Once or twice.",
+  "depth_words": "A 2 or 3 word claim: key word behind the head, the rest in front.",
+  "arc_text": "A short side phrase or the name of the brand over the head.",
+  "metal_text": "Money, winning, premium, the best: one gold word.",
+  "outline_echo": "A word said louder than the rest.",
+  "callout": "Naming a niche, a client type or a thing: a small label chip.",
+  "selection_box": "A list of options being chosen between: the chosen one in a selection box.",
+  "halftone_speaker": "The opening hook only, with the giant word.",
+  "kinetic_words": "A quick run of single words."
+ },
+ "prefer": {
+  "templates": [
+   "echo_stack",
+   "giant_word",
+   "depth_words",
+   "arc_text",
+   "metal_text",
+   "outline_echo",
+   "callout",
+   "selection_box",
+   "halftone_speaker",
+   "kinetic_words"
+  ],
+  "graphics": [
+   "tags",
+   "price",
+   "alerts",
+   "tiers",
+   "checklist",
+   "logos",
+   "stat",
+   "versus",
+   "button"
+  ]
+ },
+ "never": [
+  "full-screen cutaways that hide the speaker for long",
+  "script or serif fonts",
+  "a frame or REC marks over the video",
+  "soft pastel colours"
+ ],
+ "swap": [
+  "pop",
+  "glitch",
+  "flash",
+  "strips"
+ ],
+ "cover": [
+  "bars",
+  "wipe"
+ ],
+ "reveal": [
+  "shutter",
+  "slide_up"
+ ],
+ "zooms": "some",
+ "showpieces": 4,
+ "sfx": "sharp",
+ "direction": "The speaker stays on screen almost always. The wall of tall letters behind the head changes with every strong line; in front, a chip or a small card when a thing, a price or a list is named.",
+ "words": [
+  "niche",
+  "clients",
+  "money",
+  "learn",
+  "skill",
+  "work",
+  "hard",
+  "discipline",
+  "motivation",
+  "freelance",
+  "creator",
+  "editor",
+  "stop",
+  "start"
+ ]
+}

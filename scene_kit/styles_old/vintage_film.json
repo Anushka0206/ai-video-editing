@@ -1,0 +1,69 @@
+{
+ "name": "vintage_film",
+ "use_for": "Nostalgia, childhood, how things used to be.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "amber",
+  "gold"
+ ],
+ "brand": {
+  "cap": "retro",
+  "bg": "notebook",
+  "fx": "film",
+  "grade": "sepia"
+ },
+ "hero": null,
+ "swap": [
+  "flash",
+  "defocus"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "dissolve",
+  "shutter"
+ ],
+ "zooms": "few",
+ "showpieces": 2,
+ "avoid": [
+  "ui_world",
+  "orbit",
+  "green_screen",
+  "scramble_swap"
+ ],
+ "direction": "Old memories: photos, text_roll, couch_wall, slow and warm.",
+ "words": [
+  "childhood",
+  "used",
+  "back",
+  "old",
+  "remember"
+ ],
+ "prefer": {
+  "templates": [
+   "halftone_speaker",
+   "freeze_frame",
+   "cinema_strip",
+   "tape_label",
+   "clipboard_note",
+   "story_scene",
+   "tiny_speaker_big_word",
+   "paper_cutout",
+   "side_text",
+   "text_roll"
+  ],
+  "graphics": [
+   "calendar",
+   "book",
+   "post",
+   "thumbs",
+   "frames",
+   "fan",
+   "photo_steps"
+  ]
+ },
+ "sfx": "soft"
+}

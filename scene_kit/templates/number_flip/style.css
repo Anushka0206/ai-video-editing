@@ -1,0 +1,7 @@
+.nfrow{position:absolute;left:0;top:520px;width:1080px;display:flex;justify-content:center;align-items:center;gap:.06em;font-family:KitSans;font-weight:800;line-height:1}
+.nftile{width:.76em;height:1.12em;overflow:hidden;border-radius:.1em;background:var(--accent);box-shadow:0 .05em 0 rgba(0,0,0,.35),0 .1em .22em rgba(0,0,0,.3)}
+.nfstrip{display:flex;flex-direction:column}
+.nfd{height:1.12em;line-height:1.12em;text-align:center;color:#fff;flex:none}
+.nfsign{font-size:.62em;color:var(--ink)}
+.nflabel{position:absolute;left:0;top:900px;width:1080px;text-align:center;font-family:KitSans;font-weight:800;font-size:96px;letter-spacing:-.03em;text-transform:uppercase;color:var(--ink)}
+#root .scene.number_flip .type .line span{color:var(--ink);text-shadow:none;background:none}

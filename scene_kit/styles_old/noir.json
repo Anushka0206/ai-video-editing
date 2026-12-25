@@ -1,0 +1,69 @@
+{
+ "name": "noir",
+ "use_for": "A warning, a hard truth, something that went wrong.",
+ "learned_from": "the owner's reference reels",
+ "themes": [
+  "silver",
+  "crimson"
+ ],
+ "brand": {
+  "cap": "boxblack",
+  "bg": "halftone",
+  "fx": "letterbox",
+  "grade": "mono",
+  "caps": true
+ },
+ "hero": null,
+ "swap": [
+  "flash",
+  "glitch"
+ ],
+ "cover": [
+  "bars"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "some",
+ "showpieces": 2,
+ "avoid": [
+  "kinetic_words",
+  "font_wave",
+  "orbit"
+ ],
+ "direction": "Black and white and serious: headline_wall, big single words, silence between points.",
+ "words": [
+  "truth",
+  "wrong",
+  "fail",
+  "never",
+  "problem"
+ ],
+ "prefer": {
+  "templates": [
+   "duotone_wash",
+   "spotlight_dim",
+   "strike_replace",
+   "halftone_speaker",
+   "cinema_strip",
+   "side_text",
+   "giant_word",
+   "blur_text",
+   "typewriter",
+   "depth_words"
+  ],
+  "graphics": [
+   "price",
+   "timer",
+   "tiers",
+   "checklist",
+   "alerts",
+   "versus",
+   "source"
+  ]
+ },
+ "sfx": "minimal"
+}

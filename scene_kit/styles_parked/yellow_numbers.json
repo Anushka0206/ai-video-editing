@@ -1,0 +1,134 @@
+{
+ "name": "yellow_numbers",
+ "title": "Yellow numbers",
+ "use_for": "Tips and advice with counts and steps: 3 reasons, 4 signals, numbers, mistakes to avoid. Social media, marketing and business how-to told to the camera.",
+ "look": "Daylight office, the speaker large and in focus. One yellow accent. Giant white or yellow numbers and words stand BEHIND the head; small yellow captions sit low on the chest.",
+ "learned_from": {
+  "videos": [
+   "A02",
+   "A03",
+   "A04",
+   "A05",
+   "A06",
+   "A07",
+   "B17",
+   "B25"
+  ],
+  "match": 0.69,
+  "cuts_per_10s": 2.4
+ },
+ "themes": [
+  "acid"
+ ],
+ "brand": {
+  "cap": "plain",
+  "caps": false
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   2.5,
+   5
+  ],
+  "hidden": 0.25,
+  "designed_per_30s": 5,
+  "graphics_per_30s": 3
+ },
+ "only": [
+  "chapter_number",
+  "giant_word",
+  "depth_words",
+  "kinetic_words",
+  "echo_stack",
+  "paper_cutout",
+  "stack_cards",
+  "phone_frame",
+  "strike_replace",
+  "sticker_speaker",
+  "halftone_speaker",
+  "freeze_frame"
+ ],
+ "when": {
+  "chapter_number": "Every time a new point of a count starts ('first', 'second', 'signal 3', '4 weeks'): the giant number behind the head. This is the signature of the style.",
+  "giant_word": "The one word of a mistake or a verdict ('wrong', 'never'), behind the head; the picture goes black and white for it. Once or twice.",
+  "depth_words": "A short claim of 2 or 3 words ('more followers', 'share rate'): the key word large behind the head, the rest in front.",
+  "kinetic_words": "A run of single strong words said one after another: each pops beside the speaker.",
+  "echo_stack": "A phrase the speaker stresses as the lesson ('all your hooks'): stacked behind the head.",
+  "paper_cutout": "The hook or a turning line: the speaker cut out on white with the words beside them.",
+  "stack_cards": "2 to 4 short items named in a row: numbered white cards.",
+  "phone_frame": "Only when the speaker talks about the feed, scrolling, a reel or posting: the speaker inside a phone.",
+  "strike_replace": "A myth and then the truth: the wrong word crossed out, the right one under it.",
+  "sticker_speaker": "A moment of 'this is me' or 'look at this': white sticker outline. Once.",
+  "halftone_speaker": "A line about the past or how it used to be. Once.",
+  "freeze_frame": "Only when the speaker talks about filming, recording or a moment caught on camera. Once."
+ },
+ "prefer": {
+  "templates": [
+   "chapter_number",
+   "giant_word",
+   "depth_words",
+   "kinetic_words",
+   "echo_stack",
+   "paper_cutout",
+   "stack_cards",
+   "phone_frame",
+   "strike_replace",
+   "sticker_speaker",
+   "halftone_speaker",
+   "freeze_frame"
+  ],
+  "graphics": [
+   "stat",
+   "steps",
+   "calendar",
+   "bars",
+   "flow",
+   "checklist",
+   "timer",
+   "dots",
+   "progress",
+   "versus"
+  ]
+ },
+ "never": [
+  "a frame or REC marks over the whole video",
+  "full-screen dark type walls",
+  "magazine covers",
+  "more than one big effect in a row"
+ ],
+ "swap": [
+  "pop",
+  "flash",
+  "whip",
+  "strips"
+ ],
+ "cover": [
+  "wipe",
+  "circle"
+ ],
+ "reveal": [
+  "slide_up",
+  "shutter"
+ ],
+ "zooms": "some",
+ "showpieces": 3,
+ "sfx": "soft",
+ "direction": "Keep the speaker big and present. The numbers and words behind the head are the show: bring one on every new point. Between them plain speaker scenes with the small yellow captions and an icon or a small diagram above the head.",
+ "words": [
+  "first",
+  "second",
+  "third",
+  "signal",
+  "reason",
+  "step",
+  "mistake",
+  "wrong",
+  "followers",
+  "reach",
+  "content",
+  "post",
+  "tips",
+  "things",
+  "ways"
+ ]
+}

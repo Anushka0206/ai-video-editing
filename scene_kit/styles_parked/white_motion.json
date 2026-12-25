@@ -1,0 +1,122 @@
+{
+ "name": "white_motion",
+ "title": "White motion graphics",
+ "use_for": "A product, a service or a concept explained like an animated explainer: an offer, an abstract idea, numbers and flows, with little personal story.",
+ "look": "A clean white world. Thin black type, one accent colour, simple shapes that draw themselves: rings, hexagons, tags, people icons, a phone. The speaker appears cut out on white between the graphic pages.",
+ "learned_from": {
+  "videos": [
+   "B05",
+   "B16",
+   "B26"
+  ],
+  "match": 0.73,
+  "cuts_per_10s": 4.8
+ },
+ "themes": [
+  "emerald",
+  "azure",
+  "crimson"
+ ],
+ "brand": {
+  "cap": "twoweight",
+  "caps": false
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   2,
+   4.5
+  ],
+  "hidden": 0.6,
+  "designed_per_30s": 6,
+  "graphics_per_30s": 4
+ },
+ "only": [
+  "paper_cutout",
+  "tiny_speaker_big_word",
+  "framework",
+  "chart_grow",
+  "stack_cards",
+  "phone_steps",
+  "card_orbit",
+  "selection_box",
+  "phone_comments"
+ ],
+ "when": {
+  "paper_cutout": "Whenever the speaker is shown: cut out on the white page with the words beside them.",
+  "tiny_speaker_big_word": "The opening word of a new part ('attention', 'the problem').",
+  "framework": "A thing and its parts, causes or kinds.",
+  "chart_grow": "A number that rises or falls, a share, a comparison over time.",
+  "stack_cards": "2 to 4 points, benefits or reasons.",
+  "phone_steps": "What happens on a phone or in an app, step by step.",
+  "card_orbit": "2 to 4 offers, features or examples as cards.",
+  "selection_box": "One key term being defined.",
+  "phone_comments": "Calls, messages or notifications arriving."
+ },
+ "prefer": {
+  "templates": [
+   "paper_cutout",
+   "tiny_speaker_big_word",
+   "framework",
+   "chart_grow",
+   "stack_cards",
+   "phone_steps",
+   "card_orbit",
+   "selection_box",
+   "phone_comments"
+  ],
+  "graphics": [
+   "hexes",
+   "ring",
+   "tags",
+   "people",
+   "call",
+   "post",
+   "alerts",
+   "nodes",
+   "flow",
+   "timer",
+   "stat",
+   "progress",
+   "versus"
+  ]
+ },
+ "never": [
+  "dark scenes",
+  "photos and footage",
+  "heavy poster type",
+  "a frame or REC marks over the video"
+ ],
+ "swap": [
+  "morph",
+  "liquid",
+  "peel"
+ ],
+ "cover": [
+  "wipe",
+  "circle"
+ ],
+ "reveal": [
+  "dissolve",
+  "slide_up"
+ ],
+ "zooms": "few",
+ "showpieces": 3,
+ "sfx": "minimal",
+ "direction": "Almost a motion-graphics film: a full-screen white page for every idea, drawn with the simplest shape that explains it, and the speaker on white in between. One accent colour for everything.",
+ "words": [
+  "customer",
+  "customers",
+  "service",
+  "product",
+  "offer",
+  "attention",
+  "seconds",
+  "call",
+  "business",
+  "solution",
+  "problem",
+  "availability",
+  "lost"
+ ]
+}

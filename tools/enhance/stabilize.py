@@ -1,7 +1,8 @@
 """Strong stabilizer for talking-head footage. Needs opencv and numpy (both are in the editor's Python).
 
-The camera's movement is measured only on the lower corners of the picture (table, wall, furniture), so a screen with
-moving content or the speaker's hands behind cannot fool it. The path is then smoothed heavily and the picture cropped to fit."""
+The camera's movement is measured only on the background: everything that is not the speaker (found by their face).
+A speaker who moves their shoulders and hands must never be taken for a moving camera, because "correcting" that makes the
+whole room shake. A camera that already stands still (a tripod) is left alone. The path is smoothed and the picture cropped to fit."""
 import json
 import subprocess
 
@@ -31,16 +32,43 @@ def frames(video, width, height, fps):
     dec.wait()
 
 
+STILL = 1.6  # pixels (of a 1080 wide picture) of fast camera movement below which the camera counts as standing still
+
+
+def background(small, faces, last):
+    """255 where the camera can be measured: not the speaker's head, and not the body and hands below it. -> (mask, the face box used)."""
+    h, w = small.shape
+    found = faces.detectMultiScale(small, 1.15, 5, minSize=(w // 9, w // 9))
+    box = max(found, key=lambda b: b[2] * b[3]) if len(found) else last
+    mask = np.full((h, w), 255, np.uint8)
+    if box is None:  # nobody found yet: only the top of the picture, where a speaker's hands do not reach
+        mask[int(h * .3):] = 0
+        return mask, None
+    x, y, bw, bh = (int(v) for v in box)
+    mask[max(0, y - bh // 2):y + int(bh * 1.4), max(0, x - bw // 2):x + bw + bw // 2] = 0  # head and hair
+    mask[y + bh:, max(0, x - int(bw * 1.9)):x + bw + int(bw * 1.9)] = 0  # shoulders, arms, hands
+    return mask, box
+
+
+def shake(path, fps):
+    """How much the camera trembles: the fast part of its x and y movement, as pixels of a 1080 wide picture."""
+    if len(path) < 5:
+        return 0.0
+    return float(np.hypot(*(path[:, :2] - smooth(path, fps * .5)[:, :2]).std(0)))
+
+
 def camera_path(video, fps):
     """-> (n x 4) of the camera's x, y, angle, log scale in every frame, in pixels of the full frame, and the frame size."""
     prev, path, at, size = None, [], np.zeros(4), frame_size(video)
+    faces, box, k = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml"), None, 0
     for frame in frames(video, *size, fps):
         small = cv2.cvtColor(cv2.resize(frame, (540, round(540 * size[1] / size[0])), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
         if prev is not None:
             h, w = small.shape
-            mask = np.zeros((h, w), np.uint8)
-            mask[int(h * .76):, :int(w * .28)] = mask[int(h * .76):, int(w * .72):] = 255
-            for where in (mask, None):  # nothing to hold on to in the corners: the whole picture is used
+            if k % 5 == 0 or box is None:  # the face is looked for a few times a second; between, the last place holds
+                mask, box = background(prev, faces, box)
+            k += 1
+            for where in (mask,):  # only the background: when it has nothing to hold on to, this frame counts as no movement
                 points = cv2.goodFeaturesToTrack(prev, 300, .01, 6, mask=where)
                 if points is None or len(points) < 12:
                     continue
@@ -53,7 +81,7 @@ def camera_path(video, fps):
                     # how far the middle of the picture moved, and how much it turned and grew
                     centre = np.array([w / 2, h / 2])
                     shift = (m[:, :2] @ centre + m[:, 2] - centre) * size[0] / w
-                    at = at + [shift[0], shift[1], np.arctan2(m[1, 0], m[0, 0]), np.log(np.hypot(m[0, 0], m[1, 0]))]
+                    at = at + [shift[0], shift[1], np.arctan2(m[1, 0], m[0, 0]), 0.0]  # the size is not corrected: a measured "zoom" is mostly noise and makes the picture breathe
                     break
         path.append(at.copy())
         prev = small
@@ -70,6 +98,10 @@ def smooth(path, sigma):
 def stabilize(video, out, fps, seconds_smooth=2.0, most_crop=.12):
     """Writes `out` (picture only). -> the share of the picture that was cropped away."""
     path, (width, height) = camera_path(video, fps)
+    trembling = shake(path, fps) * 1080 / width
+    if trembling < STILL:  # a tripod or a steady hand: every correction would only add movement
+        print(f"stabilize: the camera already stands still ({trembling:.1f} px), the picture is left as it is")
+        return None
     fix = smooth(path, fps * seconds_smooth) - path
     room = np.array([width * most_crop / 2, height * most_crop / 2, np.radians(2), .03])
     fix = np.clip(fix, -room, room)

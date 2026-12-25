@@ -16,7 +16,12 @@ T.giant_word = (box, s) => {
   el("scrim", box);
   if (b) {
     if (back) el("shade", back);
-    giant(b, h, s, "#f6fff4");
+    const g = giant(b, h, s, B.giant_colour || "#f6fff4");
+    const first = s.groups[0] && s.groups[0].lines[0];
+    if (B.giant_lead && first) {  // a small slanted lead-in lies on the top edge of the word
+      const l = el("glead", g, first.words.slice(0, 3).map(w => w.text).join(" "));
+      tl.fromTo(l, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .3, ease: "power3.out" }, Math.max(s.start + .05, h.at - .25));
+    }
     at(el("flash", box), { opacity: .8 }, { opacity: 0, duration: .18, ease: "power2.out" }, h.at);  // one white frame sells the cut to black and white
   }
   s.groups.forEach(g => type(box, g, s.band, { anim: s.anim }));

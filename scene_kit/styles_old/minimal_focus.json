@@ -1,0 +1,76 @@
+{
+ "name": "minimal_focus",
+ "use_for": "One small word at a time, very clean. A quiet, thoughtful or personal talk where each word should land: a confession, a reflection, honest advice.",
+ "learned_from": "reels 19, 25 (one centred word at a time, nothing else on screen)",
+ "themes": [
+  "silver",
+  "sky"
+ ],
+ "brand": {
+  "cap": "minimal",
+  "one_word": true,
+  "grade": "natural"
+ },
+ "hero": "big",
+ "swap": [
+  "punch",
+  "defocus",
+  "through"
+ ],
+ "cover": [
+  "wipe"
+ ],
+ "reveal": [
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 1,
+ "avoid": [
+  "giant_word",
+  "headline_wall",
+  "couch_wall",
+  "kinetic_words",
+  "doodle_boil",
+  "font_wave",
+  "font_letters",
+  "echo_stack",
+  "chart_grow"
+ ],
+ "direction": "Stay quiet: mostly the speaker with one word at a time. A diagram or a big effect only for the single most important moment.",
+ "words": [
+  "feel",
+  "felt",
+  "honestly",
+  "truth",
+  "life",
+  "myself",
+  "remember",
+  "lonely",
+  "quiet",
+  "peace"
+ ],
+ "prefer": {
+  "templates": [
+   "spotlight_dim",
+   "script_accent",
+   "side_text",
+   "tiny_speaker_big_word",
+   "depth_words",
+   "cinema_strip",
+   "ribbon_text",
+   "blur_text",
+   "typewriter",
+   "callout"
+  ],
+  "graphics": [
+   "ring",
+   "timer",
+   "slider",
+   "tags",
+   "calendar",
+   "book",
+   "stat"
+  ]
+ },
+ "sfx": "soft"
+}

@@ -1,0 +1,159 @@
+{
+ "style": "bold",
+ "used": {
+  "chapter_number": {
+   "seen_in": "A02 A04 A05 A06 A17 A18",
+   "when": "Every new point of a count ('first', '2nd signal', '3 things', '04 weeks', '27 reels'): the number, giant, behind the head. The signature of these reels."
+  },
+  "giant_word": {
+   "seen_in": "A01 A04 A11 A13 A17",
+   "when": "The one word of a verdict or the topic ('wrong', 'never', 'simple', 'toxic'), giant behind the head. Once or twice."
+  },
+  "depth_words": {
+   "seen_in": "A03 A04 A05 A07",
+   "when": "A claim of 2 or 3 words ('more followers', 'share rate', 'without quality'): the key word large, the rest small around it."
+  },
+  "kinetic_words": {
+   "seen_in": "A01 A02",
+   "when": "Single strong words said one after another: each pops beside the speaker as it is said."
+  },
+  "echo_stack": {
+   "seen_in": "A06",
+   "when": "A phrase stressed as the lesson ('all your 20 hooks'): stacked behind the head."
+  },
+  "paper_cutout": {
+   "seen_in": "A05 and the owner's approved edits",
+   "when": "The hook or a turning line: the speaker cut out on the cream page with the yellow glow, words beside them."
+  },
+  "sticker_speaker": {
+   "seen_in": "A05",
+   "when": "'This is you', 'the mistake you are making': the speaker as a white-edged sticker. Once."
+  },
+  "halftone_speaker": {
+   "seen_in": "A05",
+   "when": "A line about the old way or what everyone does. Once."
+  },
+  "strike_replace": {
+   "seen_in": "A05",
+   "when": "A myth and then the real answer: the words crossed out and replaced."
+  },
+  "scribble_circle": {
+   "seen_in": "A02 A06",
+   "when": "One number or word the viewer must notice: circled by hand in yellow."
+  },
+  "doodle_boil": {
+   "seen_in": "A06",
+   "when": "A playful aside: a hand-drawn yellow line or sparks round the speaker. Once."
+  },
+  "selection_box": {
+   "seen_in": "A14 A16",
+   "when": "One exact term being defined ('service page'): the word inside corner brackets."
+  },
+  "callout": {
+   "seen_in": "A09 A10",
+   "when": "Naming one brand, tool or thing: a small chip with a thin line."
+  },
+  "phone_frame": {
+   "seen_in": "A03 A11",
+   "when": "Only when the talk is about the feed, a reel or scrolling: the speaker inside a phone."
+  },
+  "ui_world": {
+   "seen_in": "A07 A12",
+   "when": "2 to 4 websites, apps or profiles named in a row: windows flying past."
+  },
+  "stack_cards": {
+   "seen_in": "A03 A12 A13",
+   "when": "2 to 4 short items or findings in a row: numbered cards on the cream page."
+  },
+  "phone_steps": {
+   "seen_in": "A16",
+   "when": "The parts of a page or profile named one by one: the paper phone fills up."
+  },
+  "framework": {
+   "seen_in": "A13 A14",
+   "when": "A thing and its parts, two pages compared, a structure: the paper diagram."
+  },
+  "chart_grow": {
+   "seen_in": "A06 A14",
+   "when": "Something rises or falls, a share of a total: the chart draws itself on paper."
+  },
+  "split_screen": {
+   "seen_in": "A17",
+   "when": "What happened somewhere else while the speaker tells it: the phrase above, the speaker below."
+  },
+  "story_scene": {
+   "seen_in": "A01 A17 A18",
+   "when": "A place, an event or a film scene of the story: the real picture fills the frame."
+  },
+  "tape_label": {
+   "seen_in": "A01",
+   "when": "The name of a film, a client or a person the first time it is said: a yellow label."
+  },
+  "typewriter": {
+   "seen_in": "A14 and the owner's approved edits",
+   "when": "A search, a prompt or one hard word that is typed ('not')."
+  },
+  "font_wave": {
+   "seen_in": "the owner's approved edits",
+   "when": "The one line that should echo, said as the message of the whole talk. Once."
+  },
+  "photo_wall": {
+   "seen_in": "A18 A17",
+   "when": "Several real things, works or people have been named and are now summed up ('27 reels', 'all these shoots'): their pictures land together on a cream wall. Needs 3 pictures."
+  }
+ },
+ "always": {
+  "speaker_title": "The speaker with captions: most of every reel.",
+  "fullscreen_text": "The strongest line on the cream page with the yellow glow.",
+  "visual_scene": "One large icon or a rolling number on the cream page.",
+  "blur_text": "A question: the speaker goes soft behind the words.",
+  "floating_cards": "Small yellow and dark tiles above the head, one per thing named."
+ },
+ "left_out": {
+  "cover_story": "A magazine cover: in none of the reels.",
+  "chalkboard": "A chalkboard: in none of the reels.",
+  "clipboard_note": "A clipboard: in none of the reels.",
+  "couch_wall": "A sofa wall: in none of the reels.",
+  "sky_world": "A sky: not in the yellow and black world.",
+  "playing_cards": "Playing cards: only in the red agency reels.",
+  "cinema_screen": "A cinema: only in the red agency reels.",
+  "cinema_strip": "A film strip: only in the story reels of other makers.",
+  "neon_word": "A neon glow: belongs to the blue studio reels.",
+  "metal_text": "Gold metal letters: belong to the warm reels.",
+  "arc_text": "Curved type: the mark of the red agency reels.",
+  "ring_text": "Type in a ring: red agency reels.",
+  "floor_text": "Type on the floor: red agency reels.",
+  "ribbon_text": "A ribbon of type: red agency reels.",
+  "extruded_word": "3D block letters: red agency reels.",
+  "script_accent": "Script lettering: the unwork reels set words in clean sans type.",
+  "face_collage": "Pasted eyes and mouth: red agency reels.",
+  "tiny_speaker_big_word": "A tiny speaker on a page: red agency reels.",
+  "pixel_block_text": "Pixel letters: one reel of another maker.",
+  "dashed_outline": "A dashed cut-out line: one reel of another maker.",
+  "face_hud": "A tracking frame: one reel of another maker.",
+  "avatar_timeline": "A round portrait on a timeline: one reel of another maker.",
+  "freeze_frame": "A tilted snapshot: reels of other makers.",
+  "speaker_card": "The speaker in a card with rows: reels of other makers.",
+  "card_orbit": "Cards turning in 3D: reels of other makers.",
+  "clone_trio": "Copies of the speaker: in none of the unwork reels.",
+  "duotone_wash": "A two-colour wash: in none of the unwork reels.",
+  "spotlight_dim": "A spotlight: in none of the unwork reels.",
+  "green_screen": "A drawn studio: in none of the reels.",
+  "headline_wall": "A wall of newspaper strips: in none of the reels.",
+  "pull_back_reveal": "A poster wall: in none of the reels.",
+  "orbit": "Ideas circling the head: in none of the reels.",
+  "liquid_stretch": "Liquid letters: in none of the unwork reels.",
+  "outline_fill": "Outline letters filling up: in none of the unwork reels.",
+  "outline_echo": "Hollow echo letters: reels of other makers.",
+  "text_window": "The speaker seen through letters: in none of the unwork reels.",
+  "side_text": "Type down the side: in none of the unwork reels.",
+  "phone_comments": "A phone with comments: kept out until a talk quotes comments; the alerts diagram does this job.",
+  "font_letters": "A second wall of type: one is enough for one look.",
+  "type_spread": "A third wall of type: one is enough for one look.",
+  "scramble_swap": "Scrambled letters: in none of the reels.",
+  "text_roll": "A rolling list of words: the numbered cards do this job in these reels.",
+  "type_stack": "A stack of mixed letterings beside the face: the mark of the barsol reels.",
+  "number_flip": "Rolling digit tiles: the creator reels.",
+  "taped_photo": "A taped framed photo on a squared page: the creator reels."
+ }
+}

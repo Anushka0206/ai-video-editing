@@ -1,0 +1,153 @@
+{
+ "name": "red_agency",
+ "title": "Red agency",
+ "use_for": "A bold pitch, opinion or short story from an agency or founder: marketing, clients, brand, competition, selling an idea. Dramatic and confident.",
+ "look": "A dark red studio. White and red type that bends and wraps around the speaker, tall red words behind the head, slanted script words, the speaker cut out small on white. Short cutaways into story worlds: a cinema, playing cards, an old street. Very quick.",
+ "learned_from": {
+  "videos": [
+   "B08",
+   "B09",
+   "B10",
+   "B11",
+   "B12",
+   "B13",
+   "B14",
+   "B18",
+   "B24"
+  ],
+  "match": 0.72,
+  "cuts_per_10s": 8.4
+ },
+ "themes": [
+  "crimson"
+ ],
+ "brand": {
+  "cap": "serif",
+  "caps": false
+ },
+ "hero": "serif",
+ "pace": {
+  "scene_seconds": [
+   1.5,
+   3.5
+  ],
+  "hidden": 0.5,
+  "designed_per_30s": 7,
+  "graphics_per_30s": 2,
+  "photos_per_30s": 2
+ },
+ "only": [
+  "arc_text",
+  "ring_text",
+  "floor_text",
+  "extruded_word",
+  "giant_word",
+  "echo_stack",
+  "script_accent",
+  "tiny_speaker_big_word",
+  "paper_cutout",
+  "face_collage",
+  "halftone_speaker",
+  "playing_cards",
+  "cinema_screen",
+  "story_scene",
+  "card_orbit",
+  "depth_words",
+  "ribbon_text",
+  "phone_comments"
+ ],
+ "when": {
+  "arc_text": "A short side phrase said in passing ('and that', 'for your', 'half this app'): bent over the head. The most used tool of this style.",
+  "ring_text": "Something that goes round and round or never stops ('again and again', 'every day').",
+  "floor_text": "'Here', 'this is where', a place or a reveal: the phrase lies on the floor.",
+  "extruded_word": "The heaviest single word of the talk ('steal', 'copy', 'tools'). Once.",
+  "giant_word": "One tall red word behind the head for a hard verdict ('cancel', 'quit').",
+  "echo_stack": "A phrase repeated as a rule or a slogan.",
+  "script_accent": "One feeling or belief word ('believe', 'trust', 'love') in slanted script across the chest.",
+  "tiny_speaker_big_word": "A time marker or chapter opening ('month two', 'today'): small speaker under one giant word on white.",
+  "paper_cutout": "An announcement or the turn of the argument: the speaker alone on white.",
+  "face_collage": "A demand for attention or a strong feeling ('look', 'listen', 'I was shocked'). Once.",
+  "halftone_speaker": "'Back then', the old way, the past. Once.",
+  "playing_cards": "Roles, choices, chances or 'who wins': cards on a dark table.",
+  "cinema_screen": "An audience, a show, being watched, a premiere.",
+  "story_scene": "A scene of the story in another time or place ('in the old city', 'a shop with 39% off').",
+  "card_orbit": "2 to 4 services, examples or pieces of work shown as cards.",
+  "depth_words": "A claim of 2 or 3 words where one must hit.",
+  "ribbon_text": "A flowing thought or a question that leads on.",
+  "phone_comments": "What people write or message: notifications stacking up."
+ },
+ "prefer": {
+  "templates": [
+   "arc_text",
+   "ring_text",
+   "floor_text",
+   "extruded_word",
+   "giant_word",
+   "echo_stack",
+   "script_accent",
+   "tiny_speaker_big_word",
+   "paper_cutout",
+   "face_collage",
+   "halftone_speaker",
+   "playing_cards",
+   "cinema_screen",
+   "story_scene",
+   "card_orbit",
+   "depth_words",
+   "ribbon_text",
+   "phone_comments"
+  ],
+  "graphics": [
+   "fan",
+   "alerts",
+   "post",
+   "price",
+   "calendar",
+   "call",
+   "tags"
+  ]
+ },
+ "never": [
+  "glass diagrams and wireframes",
+  "long plain speaker scenes",
+  "a frame or REC marks over the video",
+  "yellow or blue accents"
+ ],
+ "swap": [
+  "whip",
+  "tear",
+  "liquid",
+  "tilt",
+  "flash",
+  "peel"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "iris",
+  "shutter",
+  "slide_up"
+ ],
+ "zooms": "some",
+ "showpieces": 6,
+ "sfx": "soft",
+ "direction": "Type is the picture and the speaker is part of the design. Change the picture every 2 to 3 seconds, each time with a different type treatment, and step into a story world where the talk paints one. Only red, white and black.",
+ "words": [
+  "brand",
+  "marketing",
+  "client",
+  "clients",
+  "agency",
+  "business",
+  "competitor",
+  "sell",
+  "attention",
+  "audience",
+  "ads",
+  "campaign",
+  "viral"
+ ]
+}

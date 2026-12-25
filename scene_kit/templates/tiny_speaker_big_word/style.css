@@ -1,0 +1,4 @@
+.tsw{position:absolute;left:0;width:1080px;display:flex;justify-content:center;align-items:center}
+.tsw .disp{color:var(--ink)}
+#root .scene.tiny_speaker_big_word .type .line{background:none;border:0;box-shadow:none}
+#root .scene.tiny_speaker_big_word .type .line span{color:var(--ink);text-shadow:none;-webkit-text-stroke:0;background:none}
