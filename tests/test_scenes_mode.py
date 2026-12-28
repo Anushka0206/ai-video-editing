@@ -122,7 +122,7 @@ def test_fonts_have_their_own_names():
     """'Serif' alone is a CSS keyword: the browser would show Times instead of the kit's font."""
     css = (sd.KIT / "base.html").read_text(encoding="utf-8") + "".join(p.read_text(encoding="utf-8") for p in sd.KIT.glob("templates/*/style.css"))
     names = {n.strip().lower() for n in re.findall(r"font-family:([^;}]+)", css)} | {n.lower() for n in re.findall(r"font:[^;}]* (\w+)[;}]", css)}
-    assert names == {"kitsans", "kitserif", "kitdisplay", "kitwave", "kitpixel", "kitscript"}
+    assert names == {"kitsans", "kitserif", "kitdisplay", "kitwave", "kitpixel", "kitscript", "kitround", "kitmid", "kithand", "kittall"}
 
 
 def test_camera_follows_the_chosen_words(rules):

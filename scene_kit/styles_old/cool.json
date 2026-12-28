@@ -31,7 +31,7 @@
   "watermark": "moving",
   "story": "card",
   "collage": "colour",
-  "hero_px": 112,
+  "hero_px": 132,
   "giant_mono": false,
   "giant_colour": "var(--accent)",
   "tint": "cool",
@@ -45,13 +45,17 @@
     "#f3f6ff"
    ]
   ],
-  "script": "GreatVibes-Regular.ttf"
+  "script": "GreatVibes-Regular.ttf",
+  "room": "#1a4fd0",
+  "backdrop": true,
+  "lockup": true,
+  "accents": true
  },
  "hero": "serif",
  "pace": {
   "scene_seconds": [
-   1.6,
-   4.5
+   1.5,
+   3.4
   ],
   "hidden": 0.35,
   "designed_per_30s": 6,
@@ -69,17 +73,14 @@
   "tape_label",
   "kinetic_words",
   "speaker_card",
-  "freeze_frame",
   "spotlight_dim",
-  "duotone_wash",
   "phone_steps",
-  "stack_cards",
-  "ui_world",
   "card_orbit",
   "chart_grow",
   "photo_wall",
   "story_scene",
-  "typewriter"
+  "typewriter",
+  "paper_cutout"
  ],
  "when": {
   "split_screen": "A rule, a tip or an example that is being explained ('make every element 25% smaller', 'reserve your effects'): the top half becomes a clean white panel with the key phrase, the speaker goes on talking below. Put a diagram on the same line and it stands on the panel. The main device of this style: 2 to 4 times.",
@@ -92,17 +93,14 @@
   "tape_label": "A role, a year or a small label the first time it is said ('as a video editor', 'in 2026'): a glowing pill.",
   "kinetic_words": "Short hard words fired one after another ('social media', 'followers', 'eyeballs'): tall words that replace each other.",
   "speaker_card": "The speaker lists what they did or what they offer: they become a card and the points line up under it.",
-  "freeze_frame": "'Back in the day', 'look at this moment', a before and after: the picture becomes a framed snapshot. Once.",
   "spotlight_dim": "The quiet honest line or the sign-off: the room goes dark around the speaker.",
-  "duotone_wash": "The low point or a hard turn ('but it just wasn't working', 'I can't give it back'): the picture goes one colour. Once.",
   "phone_steps": "A step of a tutorial that is built up part by part ('white background, grid, texture, shadow'): a screen fills in piece by piece.",
-  "stack_cards": "What was tried or what was done, 2 to 4 short lines on a dark page ('putting out content', 'spending on ads').",
-  "ui_world": "Results or parts of a system shown as app windows ('targeting, messaging, retention').",
   "card_orbit": "2 to 4 niches, offers or examples named together ('agency, SaaS, real estate'): cards turning in space.",
   "chart_grow": "Results going up, or not moving ('it just wasn't working'): a line or bars that draw themselves.",
   "photo_wall": "Many creators, videos or people named as a crowd ('everyone else', 'never be seen'): a wall of pictures. Needs 3 brolls.",
   "story_scene": "A scene from another place or a film-like memory that should fill the frame, with the words over it.",
-  "typewriter": "A sentence that sums up the lesson, a search or a message typed out."
+  "typewriter": "A sentence that sums up the lesson, a search or a message typed out.",
+  "paper_cutout": "The turn of the talk or an announcement ('but', 'that is why'): the speaker cut out on a clean page."
  },
  "prefer": {
   "templates": [
@@ -116,17 +114,14 @@
    "tape_label",
    "kinetic_words",
    "speaker_card",
-   "freeze_frame",
    "spotlight_dim",
-   "duotone_wash",
    "phone_steps",
-   "stack_cards",
-   "ui_world",
    "card_orbit",
    "chart_grow",
    "photo_wall",
    "story_scene",
-   "typewriter"
+   "typewriter",
+   "paper_cutout"
   ],
   "graphics": [
    "stepper",
@@ -138,7 +133,6 @@
    "swatches",
    "logos",
    "tags",
-   "source",
    "frames",
    "thumbs",
    "chat",
@@ -154,22 +148,27 @@
    "flow",
    "prompt",
    "post",
-   "search"
-  ]
+   "search",
+   "lower", "done", "marker", "compare", "funnel", "stars", "equation", "stamp"]
  },
  "never": [
   "a frame or REC marks over the whole video",
   "a second accent colour",
   "loud poster colours or paper textures",
   "shaking or repeated zooms on the face",
-  "plain captions for more than one scene in a row"
+  "plain captions for more than one scene in a row",
+  "the speaker tinted or repainted",
+  "the speaker frozen into a snapshot",
+  "a blank screen with floating windows"
  ],
  "swap": [
   "morph",
+  "leak",
+  "editorial",
   "liquid",
   "strips",
   "flash",
-  "pop"
+  "pop", "blink", "clock", "blocks", "slash"
  ],
  "cover": [
   "wipe",
@@ -212,7 +211,27 @@
   "reels",
   "results"
  ],
- "again": [
-  "split_screen"
- ]
+ "again": {
+  "split_screen": 4,
+  "script_accent": 3,
+  "tape_label": 2,
+  "paper_cutout": 2
+ },
+ "fill": {
+  "script_accent": 10,
+  "neon_word": 6,
+  "tape_label": 6,
+  "selection_box": 6,
+  "kinetic_words": 5,
+  "callout": 4,
+  "typewriter": 3,
+  "spotlight_dim": 8,
+  "speaker_card": 8,
+  "card_orbit": 9,
+  "chart_grow": 7,
+  "phone_steps": 7,
+  "split_screen": 12,
+  "paper_cutout": 12
+ },
+ "hook": "neon_word"
 }

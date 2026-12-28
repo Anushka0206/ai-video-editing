@@ -48,6 +48,76 @@ def problems():
     return out
 
 
+PHOTOS = ROOT / "assets" / "broll"
+KEYS = dict(coverr="COVERR_API_KEY", pexels="PEXELS_API_KEY", pixabay="PIXABAY_API_KEY", sarvam="SARVAM_API_KEY")  # free photo sites
+PICTURES = (".jpg", ".jpeg", ".png", ".webp")
+
+
+def has_key(name):
+    if os.environ.get(name, "").strip():
+        return True
+    env = ROOT / ".env"
+    return env.exists() and bool(re.search(rf"^{name}=[ \t]*\S", env.read_text(encoding="utf-8-sig", errors="ignore"), re.M))
+
+
+def save_key(name, value):
+    """Writes one line of .env; every other line stays byte for byte as it was."""
+    env = ROOT / ".env"
+    lines = env.read_bytes().splitlines(keepends=True) if env.exists() else []
+    end = b"\r\n" if any(x.endswith(b"\r\n") for x in lines) else b"\n"
+    at = next((i for i, x in enumerate(lines) if x.lstrip(b"\xef\xbb\xbf").startswith(name.encode() + b"=")), None)
+    new = f"{name}={value}".encode() + end
+    if at is None:
+        if lines and not lines[-1].endswith(b"\n"):
+            lines[-1] += end
+        lines.append(new)
+    else:
+        lines[at] = (b"\xef\xbb\xbf" if lines[at].startswith(b"\xef\xbb\xbf") else b"") + new
+    temp = env.with_name(".env.new")
+    temp.write_bytes(b"".join(lines))
+    os.replace(temp, env)
+    os.environ[name] = value
+
+
+def my_photos():
+    return sorted(p.name for p in PHOTOS.iterdir() if p.is_file() and p.suffix.lower() in (*PICTURES, ".mp4", ".mov", ".webm")) if PHOTOS.is_dir() else []
+
+
+def picture_ending(data):
+    if data[4:8] == b"ftyp":
+        return ".mov" if data[8:10] == b"qt" else ".mp4"
+    if data[:4] == b"\x1aE\xdf\xa3":
+        return ".webm"
+    if data[:3] == b"\xff\xd8\xff":
+        return ".jpg"
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return ".png"
+    return ".webp" if data[:4] == b"RIFF" and data[8:12] == b"WEBP" else None
+
+
+def save_photo(name, data):
+    """The file name is what the director reads, so it is made from the name the owner typed. Nothing is overwritten."""
+    ending = picture_ending(data)
+    if not ending:
+        return None
+    stem = re.sub(r"[^\w]+", "-", name.strip().lower()).strip("-")[:60] or "photo"
+    PHOTOS.mkdir(parents=True, exist_ok=True)
+    taken = {Path(x).stem.lower() for x in my_photos()}
+    free = next(s for s in [stem, *(f"{stem}-{n}" for n in range(2, 1000))] if s not in taken)
+    (PHOTOS / (free + ending)).write_bytes(data)
+    return free + ending
+
+
+def remove_photo(file):
+    """Moved aside, not deleted."""
+    if file not in my_photos():
+        return False
+    aside = PHOTOS / "rejected"
+    aside.mkdir(exist_ok=True)
+    os.replace(PHOTOS / file, aside / f"{time.strftime('%m%d-%H%M%S')}-{file}")
+    return True
+
+
 def videos():
     """Every finished video, newest first: {id: path}. Only these can be played or downloaded."""
     if not OUTPUT.exists():
@@ -80,7 +150,7 @@ def follow(j):
                     j["done"] = j["step"]
             elif line.startswith("QC:"):
                 j["qc"] = line[3:].strip()
-            elif line.startswith("WARNING:"):
+            elif line.startswith("WARNING:") and "absl" not in line:  # a library's own chatter is not a warning about the edit
                 j["warning"] = line[8:].strip()
             elif line.startswith("video:"):
                 j["final"] = Path(line[6:].strip())
@@ -156,6 +226,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, status())
         if url.path == "/api/health":
             return self.send(200, dict(problems=problems()))
+        if url.path == "/api/photos":
+            return self.send(200, dict(**{site: has_key(name) for site, name in KEYS.items()}, mine=my_photos()))
         if url.path == "/api/videos":
             return self.send(200, [dict(id=i, name=title(p), size=p.stat().st_size, made=p.stat().st_mtime) for i, p in videos().items()])
         if url.path == "/video":
@@ -210,9 +282,11 @@ class Handler(BaseHTTPRequestHandler):
                 job["state"] = "cancelled"
                 stop(job)
             return self.send(200, status())
+        query = parse_qs(url.query)
+        if url.path in ("/api/photokey", "/api/photo", "/api/photoremove"):
+            return self.photos(url.path, query)
         if url.path != "/api/upload":
             return self.send(404, dict(error="not found"))
-        query = parse_qs(url.query)
         given = Path(query.get("name", ["video.mp4"])[0].replace("\\", "/")).name
         ending = Path(given).suffix.lower()
         size = int(self.headers.get("Content-Length") or 0)
@@ -244,6 +318,24 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, status())
         finally:
             lock.release()
+
+    def photos(self, path, query):
+        size = int(self.headers.get("Content-Length") or 0)
+        if path == "/api/photoremove":
+            return self.send(200, dict(mine=my_photos())) if remove_photo(query.get("file", [""])[0]) else self.send(404, dict(error="No such photo"))
+        if path == "/api/photokey":
+            name = KEYS.get(query.get("site", [""])[0])
+            if not name or not 0 < size <= 200:
+                return self.refuse(400, "Paste the key from the site")
+            value = self.rfile.read(size).decode("ascii", errors="ignore").strip()
+            if not re.fullmatch(r"[A-Za-z0-9_-]{20,120}", value):
+                return self.send(400, dict(error="That does not look like a key: copy the whole key from the site"))
+            save_key(name, value)
+            return self.send(200, dict(saved=True))  # the key is never sent back
+        if not 0 < size <= 100 * 1024 ** 2:
+            return self.refuse(400, "A photo or clip must be under 100 MB")
+        saved = save_photo(query.get("name", [""])[0], self.rfile.read(size))
+        return self.send(200, dict(saved=saved, mine=my_photos())) if saved else self.send(400, dict(error="Use a JPG, PNG or WEBP photo, or an MP4, MOV or WEBM clip"))
 
     def refuse(self, code, message):
         """An answer before the file is read: the connection is closed so the rest is not taken for a new request."""

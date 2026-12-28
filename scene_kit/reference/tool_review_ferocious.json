@@ -57,14 +57,6 @@
    "seen_in": "B13",
    "when": "Several roles or options the speaker plays ('the writer, the editor, the director'): copies of the speaker side by side."
   },
-  "face_collage": {
-   "seen_in": "B18 B24",
-   "when": "A demand for attention or a strong reaction ('none are showing you', 'look'): eyes and mouth pasted large. Once."
-  },
-  "halftone_speaker": {
-   "seen_in": "B09",
-   "when": "'Already', the past, what everyone else does: the picture in printed dots. Once."
-  },
   "spotlight_dim": {
    "seen_in": "B10 B14",
    "when": "A secret, a confession, 'here is the truth': the room goes dark, light on the face."
@@ -72,10 +64,6 @@
   "story_scene": {
    "seen_in": "B09 B10 B11 B12 B18",
    "when": "A scene of the story in another time or place ('an old city', 'a shop with 39% off', 'a museum'): the picture fills the frame."
-  },
-  "cinema_screen": {
-   "seen_in": "B09 B12",
-   "when": "An audience, a show, being watched."
   },
   "playing_cards": {
    "seen_in": "B11 B14",
@@ -160,6 +148,9 @@
   "typewriter": "Typed text: not in these reels.",
   "ui_world": "App windows: the tutorial reels.",
   "number_flip": "Rolling digit tiles: the creator reels.",
-  "taped_photo": "A taped framed photo on a squared page: the creator reels."
+  "taped_photo": "A taped framed photo on a squared page: the creator reels.",
+  "face_collage": "The owner does not want pasted crops of the eyes and mouth.",
+  "cinema_screen": "An empty screen with a line of text looked unfinished.",
+  "halftone_speaker": "It repainted the speaker in printed dots; only the background may be changed."
  }
 }

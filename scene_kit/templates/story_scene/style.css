@@ -3,3 +3,5 @@
 .stshade{position:absolute;left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(0,0,0,.25) 0,transparent 22%,transparent 44%,rgba(0,0,0,.82) 66%,rgba(0,0,0,.9) 100%)}
 #root .scene.story_scene .type .line span{color:#fff}
 #root .scene.story_scene .type .line.accent span{color:var(--accent)}
+#root .scene.story_scene.playing{background:transparent}
+.story_scene.playing .type{z-index:3}

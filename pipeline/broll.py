@@ -51,7 +51,8 @@ def named_in(words):
     out = []
     for name in own_files():
         parts = [norm(x) for x in name.split()]
-        out += [(i, name) for i in range(len(said) - len(parts) + 1) if said[i:i + len(parts)] == parts]
+        whole = [(i, name) for i in range(len(said) - len(parts) + 1) if said[i:i + len(parts)] == parts]
+        out += whole or [(i, name) for i, s in enumerate(said) if len(s) >= 4 and s in parts][:1]  # "office desk" is meant when "office" is said
     i = 0
     while i < len(words):
         run = []
@@ -146,7 +147,7 @@ def from_openverse(query):
         if re.search(r"\b(dog|dogs|puppy|canine|breed|kennel|paws|hound)\b", about) and not {"dog", "dogs", "puppy"} & set(words):
             continue
         wide = (p.get("width") or 0) >= 700 and (p.get("width") or 0) >= .9 * (p.get("height") or 1)
-        if not wide or not all(w in about for w in words) or not any(w in title for w in words):
+        if not wide or not all(w in about for w in words) or not any(w in title for w in words) or wrong_kind(f"{about} {p.get('creator', '')}", query):
             continue  # a picture that does not say it shows this is worse than no picture
         try:
             data = get(p["url"])
@@ -208,40 +209,104 @@ def is_code(data):
     return picture is not None and bool(cv2.QRCodeDetector().detect(picture)[0])
 
 
+OFFICIAL = re.compile(r"white ?house|government|senat|congress|president|minister|governor|embassy|army|navy|air ?force|military|soldier|police|sheriff|election|campaign rally|iaea|united nations|ambassador|delegation|commissioner|department of|missing (child|person)", re.I)
+
+
+def wrong_kind(about, asked):
+    """An official or news archive picture offered for an everyday thing ('business owner' gave a White House meeting)."""
+    return bool(OFFICIAL.search(about)) and not OFFICIAL.search(asked)
+
+
+SCREENS = re.compile(r"screen ?shot|wordpress|infographic|clip ?art|diagram|\blogo\b|poster|document|scan|flyer|\balert\b|notice", re.I)
+TOO_WIDE = {"owner", "people", "person", "work", "team", "business", "meeting", "dashboard", "screen"}  # searched alone these give any picture at all
+
+
+def flat_page(data):
+    """A screenshot, a document or a chart rather than a photograph: large flat white areas."""
+    import cv2
+    import numpy as np
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        return False
+    small = cv2.resize(img, (96, 96), interpolation=cv2.INTER_AREA)
+    return float((small.min(axis=2) > 232).mean()) > .38
+
+
+PEOPLE = {"owner", "person", "people", "team", "client", "clients", "customer", "customers", "man", "woman", "founder", "student", "students", "worker", "employee", "editor", "creator"}
+
+
+def no_face(data, asked):
+    """A picture offered for a person in which nobody is seen ('business owner' gave a small aeroplane)."""
+    if not PEOPLE & set(re.findall(r"[a-z]+", asked.lower())):
+        return False
+    import cv2
+    import numpy as np
+    img = cv2.imdecode(np.frombuffer(data, np.uint8), cv2.IMREAD_GRAYSCALE)
+    if img is None:
+        return False
+    k = 640 / max(img.shape)
+    img = cv2.resize(img, None, fx=k, fy=k, interpolation=cv2.INTER_AREA)
+    found = [cv2.CascadeClassifier(cv2.data.haarcascades + name).detectMultiScale(img, 1.1, 5, minSize=(28, 28)) for name in ("haarcascade_frontalface_default.xml", "haarcascade_profileface.xml")]
+    return not any(len(x) for x in found)
+
+
+STOCK = CACHE.parent / "stock"  # a few photos looked over by eye, for the moments nothing in the words names: always there, offline too
+CLOSED, SPENT, BUDGET = set(), [0.0], 90.0  # sites that refused us in this run; seconds spent searching and the most a video may spend
+
+
 def find(subject, fetch=None, query="", kind="name"):
     """(path, credit line, note). path is None when there is no usable picture; a network problem never stops the render."""
     key, search = slug(subject), query or subject
-    mine = own_files().get(key.replace("-", " "))
+    mine = own_files().get(key.replace("-", " "))  # the owner's own picture beats every other one
     if mine:
         return mine, "", None
+    for p in STOCK.glob(f"{key}.*") if STOCK.is_dir() and kind != "name" else []:
+        if p.suffix in KINDS:
+            c = read_json(STOCK / f"{key}.json") if (STOCK / f"{key}.json").exists() else {}
+            return p, f"{c['author']} · {c['licence']}" if c.get("author") else "", None
     for p in CACHE.glob(f"{key}.*") if CACHE.is_dir() else []:
         if p.suffix in KINDS:
             if is_code(p.read_bytes()):
                 p.unlink()  # fetched before this was checked
                 continue
             c = read_json(CACHE / f"{key}.json") if (CACHE / f"{key}.json").exists() else {}
+            if kind != "name" and wrong_kind(f"{c.get('author', '')} {c.get('page', '')}", search):
+                continue  # fetched before such pictures were refused
+            if kind != "name" and (SCREENS.search(str(c.get("page", ""))) or flat_page(p.read_bytes()) or no_face(p.read_bytes(), search)):
+                continue
             return p, f"{c['author']} · {c['licence']}" if c else "", None
     if not (config()["fetch"] if fetch is None else fetch):
         return None, "", f"no picture of {subject} in assets/broll (web search is off)"
     found, problem = None, ""
+    began = time.monotonic()
     for source in sources(kind):
+        if source.__name__ in CLOSED or SPENT[0] + time.monotonic() - began > BUDGET:
+            continue
         asks = [subject] if source is from_web else list(dict.fromkeys([search, subject]))  # long search words find nothing: then the short label
         last = subject.split()[-1] if subject.split() else ""
-        if kind != "name" and source is not from_web and len(subject.split()) > 1 and len(last) >= 5:
+        if kind != "name" and source is not from_web and len(subject.split()) > 1 and len(last) >= 5 and last.lower() not in TOO_WIDE:
             asks.append(last)  # "CRM dashboard" finds nothing: "dashboard" does. Never for a person or a brand, whose picture must be the right one
         for attempt, text in enumerate(asks + asks):
             try:
                 found = source(text)
             except (OSError, ValueError, KeyError, IndexError, StopIteration, TypeError) as e:
                 problem = f" ({e or type(e).__name__})"
+                if getattr(e, "code", None) in (401, 403, 429):  # it will not answer again soon: waiting and asking again only loses time
+                    CLOSED.add(source.__name__)
+                    break
+                if SPENT[0] + time.monotonic() - began > BUDGET:
+                    break
                 time.sleep(2 + 3 * attempt)  # busy: wait and ask again
             if found and is_code(found[0]):
                 found, problem = None, " (only a picture with a QR code)"
                 break  # this site would answer the same again: the next one
+            if found and kind != "name" and (flat_page(found[0]) or no_face(found[0], text) or SCREENS.search(str(found[2].get("page", ""))) or wrong_kind(f"{found[2].get('author', '')} {found[2].get('page', '')}", text)):
+                found = None  # not a photograph
             if found:
                 break
         if found:
             break
+    SPENT[0] += time.monotonic() - began
     if not found:
         return None, "", f"no free picture found for {subject}{problem}; put {key}.jpg in assets/broll to show your own"
     data, ending, credit = found
@@ -249,6 +314,97 @@ def find(subject, fetch=None, query="", kind="name"):
     (CACHE / (key + ending)).write_bytes(data)
     write_json(CACHE / f"{key}.json", credit)
     return CACHE / (key + ending), f"{credit['author']} · {credit['licence']}", None
+
+
+CLIPS = (".mp4", ".mov", ".webm")
+COVERR = "https://api.coverr.co/videos?"
+MOST_CLIP = 80 * 1024 ** 2
+
+
+def own_clips():
+    """{'swimming pool': path} for the video clips the user put in assets/broll."""
+    if not FOLDER.is_dir():
+        return {}
+    return {p.stem.lower().replace("-", " ").replace("_", " "): p for p in sorted(FOLDER.iterdir()) if p.suffix.lower() in CLIPS}
+
+
+def from_coverr(query, taken=()):
+    """(video bytes, credit) or None. Free clips only, an upright one first. Needs COVERR_API_KEY."""
+    key = os.environ.get("COVERR_API_KEY", "").strip()
+    if not key:
+        return None
+    q = dict(query=query, page_size=20, urls="true", filter="is_premium:false")
+    found = json.loads(get(COVERR + urllib.parse.urlencode(q), {"x-api-key": key}))["hits"]
+    words = set(re.findall(r"[a-z]{3,}", query.lower()))
+    about = lambda v: " ".join([str(v.get("title", "")), str(v.get("description", "")), *map(str, v.get("tags") or [])]).lower()
+    good = [v for v in found if v.get("id") not in taken and not v.get("is_premium") and float(v.get("duration") or 0) >= 2
+            and (v.get("urls") or {}).get("mp4") and any(x in about(v) for x in words)]
+    if not good:
+        return None
+    v = sorted(good, key=lambda v: not v.get("is_vertical"))[0]
+    with urllib.request.urlopen(urllib.request.Request(v["urls"]["mp4"], headers=AGENT), timeout=60) as r:
+        data = r.read(MOST_CLIP + 1)
+    if not 1000 < len(data) <= MOST_CLIP:
+        return None
+    return data, dict(subject=query, author="Coverr", licence="Coverr", page=f"https://coverr.co/videos/{v['id']}", id=v.get("id"))
+
+
+def from_pixabay_video(query, taken=()):
+    """(video bytes, credit) or None. Needs PIXABAY_API_KEY, the same one its photos use."""
+    key = os.environ.get("PIXABAY_API_KEY", "").strip()
+    if not key:
+        return None
+    q = dict(key=key, q=query[:100], safesearch="true", per_page=20)
+    found = json.loads(get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(q)))["hits"]
+    words = set(re.findall(r"[a-z]{3,}", query.lower()))
+    good = [v for v in found if f"px{v.get('id')}" not in taken and float(v.get("duration") or 0) >= 2
+            and (v.get("videos") or {}).get("medium", {}).get("url") and any(x in str(v.get("tags", "")).lower() for x in words)]
+    if not good:
+        return None
+    upright = lambda v: v["videos"]["medium"].get("height", 0) > v["videos"]["medium"].get("width", 0)
+    v = sorted(good, key=lambda v: not upright(v))[0]
+    with urllib.request.urlopen(urllib.request.Request(v["videos"]["medium"]["url"], headers=AGENT), timeout=60) as r:
+        data = r.read(MOST_CLIP + 1)
+    if not 1000 < len(data) <= MOST_CLIP:
+        return None
+    return data, dict(subject=query, author=str(v.get("user", "Pixabay"))[:40], licence="Pixabay", page=v.get("pageURL", ""), id=f"px{v.get('id')}")
+
+
+def find_clip(subject, fetch=None, query="", kind="name"):
+    """(path, note). A video for this subject: the owner's own clip, one fetched before, or a free one from Coverr or Pixabay. A problem never stops the render."""
+    key, search = slug(subject), query or subject
+    said = set(re.findall(r"[a-z]+", f"{subject} {query}".lower()))
+    mine = own_clips()
+    hit = mine.get(key.replace("-", " ")) or next((p for name, p in mine.items() if set(name.split()) <= said), None)
+    if hit:
+        return hit, None
+    if kind == "name":  # a person or a brand: a stock clip would show the wrong one
+        return None, None
+    for p in CACHE.glob(f"{key}.*") if CACHE.is_dir() else []:
+        if p.suffix in CLIPS:
+            return p, None
+    if not (config()["fetch"] if fetch is None else fetch):
+        return None, None
+    taken = {read_json(p).get("id") for p in CACHE.glob("*.clip.json")} if CACHE.is_dir() else set()
+    found, note = None, None
+    for site, source in (("Coverr", from_coverr), ("Pixabay", from_pixabay_video)):
+        if site in CLOSED:
+            continue
+        try:
+            found = source(search, taken) or (source(subject, taken) if subject != search else None)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            if getattr(e, "code", None) in (401, 403, 429):
+                CLOSED.add(site)
+            note = f"{site} did not answer for {subject} ({getattr(e, 'code', None) or type(e).__name__})"
+        if found:
+            break
+    if not found:
+        return None, note
+    data, credit = found
+    CACHE.mkdir(parents=True, exist_ok=True)
+    (CACHE / f"{key}.mp4").write_bytes(data)
+    write_json(CACHE / f"{key}.clip.json", credit)
+    return CACHE / f"{key}.mp4", None
 
 
 def place(head, H, least=420):

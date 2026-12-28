@@ -1,5 +1,15 @@
+import pytest
+
 from pipeline import looks, scene_director as sd
 from pipeline.schema import Word
+
+
+@pytest.fixture(autouse=True)
+def retired_styles(monkeypatch, tmp_path_factory):  # these tests are about the four earlier sheets, still readable by name
+    four = tmp_path_factory.mktemp("four")
+    for n in ("bold", "cool", "creator", "ferocious"):
+        (four / f"{n}.json").write_bytes((looks.OLD / f"{n}.json").read_bytes())
+    monkeypatch.setattr(looks, "FOLDER", four)
 
 
 def test_every_style_survives_repair():
@@ -74,7 +84,7 @@ def test_every_style_is_a_sheet_learned_from_matching_reference_reels():
         assert set(looks.kit(kit, name)) == set(look["only"]) | set(looks.BASE), name
         assert not look["brand"].get("fx"), name  # no frame or recording marks over the whole video
         pace = look["pace"]
-        assert 0 < pace["hidden"] <= .6 and pace["designed_per_30s"] <= 8 and pace["scene_seconds"][0] < pace["scene_seconds"][1], name
+        assert 0 < pace["hidden"] <= .6 and pace["designed_per_30s"] <= (12 if look.get("fill") else 8) and pace["scene_seconds"][0] < pace["scene_seconds"][1], name
     for gone in ("cover_story", "couch_wall"):  # never seen in any of these reels (a chalkboard is in one of the creator reels, a glowing word in one of the cool reels)
         assert not any(gone in looks.kit(kit, n) for n in looks.every())
 
@@ -310,3 +320,333 @@ def test_cool_counts_its_points_on_step_dots_and_puts_a_diagram_on_the_split_pan
     assert 'g.kind === "stepper"' in html and "cap-cool" in html and "tint-cool" in html
     assert (sv.ROOT / "assets" / "fonts" / look["brand"]["script"]).exists() and (tmp_path / "out" / "project_scenes" / "assets" / "fonts" / look["brand"]["script"]).exists()  # the handwriting font travels with the project
     assert f'assets/fonts/{look["brand"]["script"]}' in html and "{{SCRIPT}}" not in html
+
+
+TALK_OWNER = ("I'm building something I wish existed years ago. See, I'm a business owner and all I've seen in the market for 80 or 90 % of the times are softwares or CRMs "
+              "that offer you features. But those are not something that solve your problems end to end. That's why I decided let's build something that observes your problems, "
+              "offers you features that solves it. And that's where the concept of Aiden comes from.").split()
+
+
+def owner_words():
+    return [Word(text=w, start=i * .34, end=i * .34 + .3, confidence=1.0) for i, w in enumerate(TALK_OWNER)]
+
+
+def test_ferocious_leaves_no_plain_line_even_when_the_ai_was_shy():
+    """Her edit of 25 December: the AI ran, but only 3 of 10 scenes had an effect of the style, so it looked nothing like the reels."""
+    from pipeline import scene_rules
+    words, look = owner_words(), looks.every()["ferocious"]
+    kit = looks.kit(sd.templates(True), "ferocious")
+    n = len(words)
+    shy = sd.SceneCut(look="ferocious", source="ai", zooms=[], scenes=[sd.Scene(template=sd.SPEAKER, first=a, last=b, emphasis=[]) for a, b in ((0, 12), (13, 31), (32, n - 1))],
+                      graphics=[sd.Graphic(word=20, kind="stat", value="90%"), sd.Graphic(word=40, kind="versus", items=["a", "b"]), sd.Graphic(word=55, kind="flow", items=["a", "b"])])
+    cut = scene_rules.fill(shy, words, kit)
+    assert [(s.first, s.last) for s in cut.scenes][0][0] == 0 and cut.scenes[-1].last == n - 1
+    assert all(x.last + 1 == y.first for x, y in zip(cut.scenes, cut.scenes[1:]))
+    bare = [s for s in cut.scenes if s.template == sd.SPEAKER and not any(s.first <= g.word <= s.last for g in cut.graphics)]
+    assert len(bare) <= 1 and len(cut.scenes) >= 7
+    assert all(x.template != y.template for x, y in zip(cut.scenes, cut.scenes[1:]) if x.template != sd.SPEAKER)  # never the same treatment twice in a row
+    assert {"stat", "versus", "flow"} <= {g.kind for g in cut.graphics} and len(cut.graphics) >= 3  # what the director drew is never taken out
+    typed = sum(s.template in scene_rules.TYPE for s in cut.scenes)
+    assert typed <= len(cut.scenes) / 2  # moving type is one tool of many
+    assert cut.scenes[0].template == look["hook"] == "giant_word"
+    allowed = look["again"]
+    for name in {s.template for s in cut.scenes} - {sd.SPEAKER}:
+        assert sum(s.template == name for s in cut.scenes) <= allowed.get(name, 1), name
+        low, high = kit[name]["seconds"]
+        assert all(low <= scene_rules.seconds(s.first, s.last, words) <= high for s in cut.scenes if s.template == name), name
+
+
+def test_the_room_takes_the_light_of_the_style_and_the_speaker_does_not():
+    import numpy as np
+    from pipeline import scene_matte
+    img = np.full((640, 360, 3), 200, np.uint8)
+    img[200:, 100:260] = (90, 120, 180)
+    alpha = np.zeros((640, 360), np.float32); alpha[200:, 100:260] = 1
+    out = scene_matte.Room(looks.every()["ferocious"]["brand"]["room"], 360, 640)(img, alpha)
+    wall, skin = out[180, 40].astype(int), out[300, 180].astype(int)
+    assert wall[2] > 3 * max(wall[0], wall[1]) and wall.mean() < 90  # dark and red
+    assert abs(skin - (90, 120, 180)).max() < 30  # the speaker keeps their colours
+    assert out.shape == img.shape and out.dtype == np.uint8
+
+
+def test_a_phrase_over_a_face_at_the_side_stays_in_the_frame_and_a_heavy_word_is_clear_of_the_captions():
+    import numpy as np
+    from pipeline import scene_video as sv
+    from pipeline.schema import read_json
+    from conftest import make_faces, make_shots
+    words, rules = owner_words(), read_json(sv.ROOT / "config" / "rules.json")
+    n = len(words)
+    find = lambda t: next(i for i, w in enumerate(words) if w.text.startswith(t))
+    a, b = find("See"), find("and")
+    cut = sd.SceneCut(look="ferocious", source="file", zooms=[], scenes=[
+        sd.Scene(template=sd.SPEAKER, first=0, last=a - 1), sd.Scene(template="arc_text", first=a, last=b - 1, emphasis=[sd.Emphasis(first=b - 2, last=b - 1)]),
+        sd.Scene(template=sd.SPEAKER, first=b, last=n - 10), sd.Scene(template="extruded_word", first=n - 9, last=n - 1, emphasis=[sd.Emphasis(first=n - 3, last=n - 3)])])
+    p = sv.build(cut, words, make_faces((.23, .41, .60, .66)), make_shots(), rules, n * .34 + .3, True)
+    arc = next(s for s in p["scenes"] if s["type"] == "arc_text")["hero"][0]
+    length = sv.width(arc["text"].upper(), "big", p["brand"]) * arc["arc"]["px"]
+    reach = np.sin(min(np.pi / 2, length / arc["arc"]["r"] / 2)) * (arc["arc"]["r"] + arc["arc"]["px"] * .8)
+    assert arc["arc"]["cx"] - reach >= -10 and arc["arc"]["cx"] + reach <= 1090
+    heavy = next(s for s in p["scenes"] if s["type"] == "extruded_word")
+    top, tall = heavy["hero"][0]["top"], heavy["hero"][0]["px"] * .86
+    assert top + tall <= heavy["band"][0] or top >= heavy["band"][1]
+
+
+def test_every_video_in_every_style_has_at_least_ten_animations_or_visualisations():
+    """The owner's rule: 'koi si bhi style ka ho, at least 10 animation ya visualisation'. Moving type and captions do not count."""
+    from pipeline import scene_rules
+    words = owner_words()
+    n = len(words)
+    assert scene_rules.least(words) == 10 and scene_rules.least([Word(text="a", start=i * 1.0, end=i + .9, confidence=1.0) for i in range(30)]) == 10 and scene_rules.least([Word(text="a", start=i * 1.0, end=i + .9, confidence=1.0) for i in range(60)]) > 15  # more in a longer video
+    for name in looks.every():
+        kit = looks.kit(sd.templates(True), name)
+        for made in ([(0, n - 1)], [(0, 12), (13, 31), (32, n - 1)], [(i, min(i + 9, n - 1)) for i in range(0, n, 10)]):
+            lazy = sd.SceneCut(look=name, source="ai", zooms=[], scenes=[sd.Scene(template=sd.SPEAKER, first=a, last=b, emphasis=[]) for a, b in made])
+            cut = scene_rules.fill(lazy, words, kit)
+            assert sum(scene_rules.shown(s, cut) for s in cut.scenes) >= scene_rules.least(words), (name, len(cut.scenes), [s.template for s in cut.scenes])
+            assert cut.scenes[0].first == 0 and cut.scenes[-1].last == n - 1 and all(x.last + 1 == y.first for x, y in zip(cut.scenes, cut.scenes[1:]))
+            hidden = sum(scene_rules.seconds(s.first, s.last, words) for s in cut.scenes if kit[s.template]["fullscreen"])
+            assert hidden <= .65 * (words[-1].end - words[0].start), name  # the speaker is still seen
+
+
+def test_what_could_not_be_placed_is_replaced_until_the_finished_plan_has_ten():
+    """A close-up leaves no room for diagrams: they must not just disappear, as in her first Bold edits."""
+    from pipeline import scene_rules, scene_video as sv
+    from pipeline.schema import read_json
+    from conftest import make_faces, make_shots
+    words, rules = owner_words(), read_json(sv.ROOT / "config" / "rules.json")
+    n = len(words)
+    for name in looks.every():
+        kit = looks.kit(sd.templates(True), name)
+        cut = sd.SceneCut(look=name, source="ai", zooms=[], scenes=[sd.Scene(template=sd.SPEAKER, first=a, last=min(a + 7, n - 1), emphasis=[]) for a in range(0, n, 8)],
+                          graphics=[sd.Graphic(word=a + 1, kind="flow", items=["one", "two"]) for a in (8, 24, 40)])
+        cut.theme = looks.get(name)["themes"][0]
+        cut, plan = sv.build_full(scene_rules.fill(cut, words, kit), words, make_faces((.2, .12, .8, .62)), make_shots(), rules, n * .34 + .3)
+        assert sum(sv.shows(s) for s in plan["scenes"] if s["type"] != "outro") >= 8, (name, [(s["type"], s.get("graphic", {}).get("kind")) for s in plan["scenes"]])  # 23 seconds of talk
+
+
+def test_a_figure_is_not_written_twice_and_doodles_only_come_in_a_playful_talk():
+    from pipeline import scene_rules, scene_video as sv
+    from pipeline.schema import read_json
+    from conftest import make_faces, make_shots
+    words, rules = owner_words(), read_json(sv.ROOT / "config" / "rules.json")
+    n = len(words)
+    a = next(i for i, w in enumerate(words) if w.text == "80")
+    cut = sd.SceneCut(look="bold", source="file", zooms=[], graphics=[sd.Graphic(word=a, kind="stat", value="80-90%", title="feature based")], scenes=[
+        sd.Scene(template=sd.SPEAKER, first=0, last=a - 5), sd.Scene(template=sd.SPEAKER, first=a - 4, last=a + 3, emphasis=[sd.Emphasis(first=a, last=a + 2)]), sd.Scene(template=sd.SPEAKER, first=a + 4, last=n - 1)])
+    p = sv.build(cut, words, make_faces((.36, .22, .64, .42)), make_shots(), rules, n * .34 + .3, True)
+    scene = next(s for s in p["scenes"] if "graphic" in s)
+    written = [w["text"] for g in scene["groups"] for l in g["lines"] for w in l["words"]]
+    assert not {"80", "90", "%"} & set(written) and "market" in written and scene["graphic"]["says"] == [a - 1, a, a + 1, a + 2, a + 3]  # '80 or 90 %' is the diagram's figure
+    kit = looks.kit(sd.templates(True), "bold")
+    serious = sd.SceneCut(look="bold", source="ai", zooms=[], scenes=[sd.Scene(template="doodle_boil", first=0, last=12), sd.Scene(template=sd.SPEAKER, first=13, last=n - 1)])
+    assert "doodle_boil" not in {s.template for s in scene_rules.fill(serious, words, kit).scenes}
+    funny = serious.model_copy(update=dict(analysis=dict(summary="A funny, playful story about a party")))
+    assert scene_rules.fill(funny, words, kit).scenes[0].template == "doodle_boil"
+
+
+def test_every_style_gets_one_or_two_real_photos_where_a_line_names_something(tmp_path, monkeypatch):
+    """The owner's rule: '1-2 photos jaha use ho sakti thi', in every style. Only photos that exist are used."""
+    from pipeline import broll, scene_rules
+    import cv2, numpy as np
+    pic = tmp_path / "p.jpg"; cv2.imwrite(str(pic), np.full((60, 80, 3), 90, np.uint8))
+    words = owner_words()
+    n = len(words)
+    for name in looks.every():
+        kit = looks.kit(sd.templates(True), name)
+        lazy = sd.SceneCut(look=name, source="ai", zooms=[], scenes=[sd.Scene(template=sd.SPEAKER, first=a, last=min(a + 7, n - 1), emphasis=[]) for a in range(0, n, 8)])
+        monkeypatch.setattr(broll, "find", lambda subject, fetch=None, query="", kind="name": (pic, "", None))
+        cut = scene_rules.fill(lazy, words, kit)
+        assert 1 <= len(cut.brolls) <= 2 and len({b.subject for b in cut.brolls}) == len(cut.brolls), (name, cut.brolls)
+        for b in cut.brolls:  # each on a scene of its own that shows the speaker or the photo, never on the hook
+            scene = next(s for s in cut.scenes if s.first <= b.word <= s.last)
+            assert scene.first > 0 and not any(scene.first <= g.word <= scene.last for g in cut.graphics), name
+        monkeypatch.setattr(broll, "find", lambda subject, fetch=None, query="", kind="name": (None, "", "nothing"))
+        assert scene_rules.fill(lazy, words, kit).brolls == []  # no photo found: none is invented
+
+
+def test_in_auto_the_director_has_every_tool_and_is_not_held_to_one_style():
+    """The owner: 'jo bhi tools, animation, visualisations hai wo sab ai director decide kare'."""
+    from pipeline import scene_rules
+    every, kit = looks.every(), sd.templates(True)
+    look = looks.get("auto_cool")
+    union = {n for s in every.values() for n in s["only"]} - set(looks.BASE)
+    assert union <= set(look["only"]) and len(look["only"]) > max(len(s["only"]) for s in every.values()) + 15
+    assert not looks.UNWANTED & set(look["only"]) and set(look["when"]) == set(look["only"]) and set(look["fill"]) <= set(look["only"])
+    assert look["brand"]["cap"] == "cool" and set(looks.kit(kit, "auto_cool")) == set(look["only"]) | set(looks.BASE)
+    assert {g for s in every.values() for g in s["prefer"]["graphics"]} == set(look["prefer"]["graphics"])
+    words = owner_words()
+    lazy = sd.SceneCut(look="auto_cool", source="ai", zooms=[], scenes=[sd.Scene(template=sd.SPEAKER, first=a, last=min(a + 9, len(words) - 1), emphasis=[]) for a in range(0, len(words), 10)])
+    cut = scene_rules.fill(lazy, words, looks.kit(kit, "auto_cool"))
+    assert sum(scene_rules.shown(s, cut) for s in cut.scenes) >= scene_rules.least(words)
+    assert looks.get("auto_nothing") == {}
+
+
+def test_every_edit_has_a_photo_even_when_nothing_is_named(tmp_path, monkeypatch):
+    """The owner: photos not only where a name is spoken, and at least 1-2 in every edit."""
+    from pipeline import broll, scene_rules, scene_video as sv
+    from pipeline.schema import read_json
+    from conftest import make_faces, make_shots
+    import cv2, numpy as np
+    pic = tmp_path / "p.jpg"; cv2.imwrite(str(pic), np.full((600, 800, 3), 90, np.uint8))
+    monkeypatch.setattr(broll, "find", lambda subject, fetch=None, query="", kind="name": (pic, "", None))
+    texts = "so this is just a quick plan for the next four days and we complete the whole cycle properly before anyone says anything about it okay then".split()
+    words = [Word(text=w, start=i * .5, end=i * .5 + .4, confidence=1.0) for i, w in enumerate(texts)]
+    assert not [w for w in texts if w in scene_rules.PHOTOS]
+    rules = read_json(sv.ROOT / "config" / "rules.json")
+    for name in [*looks.every(), "auto_bold"]:
+        kit = looks.kit(sd.templates(True), name)
+        cut = sd.SceneCut(look=name, source="ai", zooms=[], scenes=[sd.Scene(template=sd.SPEAKER, first=a, last=min(a + 4, len(words) - 1), emphasis=[]) for a in range(0, len(words), 5)])
+        cut.theme = looks.get(name)["themes"][0]
+        cut, plan = sv.build_full(scene_rules.fill(cut, words, kit), words, make_faces((.36, .22, .64, .42)), make_shots(), rules, len(words) * .5 + .3)
+        assert sum(scene_rules.photos_in(s) for s in plan["scenes"]) >= 1, (name, [(s["type"], s.get("graphic", {}).get("kind")) for s in plan["scenes"]])
+    assert scene_rules.photos_wanted(30) == 2 and scene_rules.photos_wanted(8) == 1
+
+
+def test_the_strongest_lines_get_a_barsol_lockup_and_the_others_keep_their_captions(tmp_path):
+    """The owner loved the text styles of the barsolmedia reels: they come at the strong moments only."""
+    from pipeline import scene_video as sv
+    from pipeline.schema import read_json
+    from conftest import make_faces, make_shots
+    words, rules = owner_words(), read_json(sv.ROOT / "config" / "rules.json")
+    n = len(words)
+    cut = sd.SceneCut(look="ferocious", source="file", zooms=[], scenes=[sd.Scene(template=sd.SPEAKER, first=a, last=min(a + 7, n - 1), emphasis=[]) for a in range(0, n, 8)])
+    p = sv.build(cut, words, make_faces((.36, .22, .64, .42)), make_shots(), rules, n * .34 + .3, True)
+    groups = [g for s in p["scenes"] for g in s["groups"]]
+    accented = [g for g in groups if g.get("fx")]
+    assert 2 <= len(accented) <= 4 and len(accented) < len(groups) and len({g["fx"] for g in accented}) == len(accented)
+    for g in accented:
+        said = [w["i"] for l in g["lines"] for w in l["words"]]
+        assert [w["i"] for r in g["rows"] for w in r["words"]] == said  # every word once, in order
+        assert all(20 <= r["px"] <= 300 and r["font"] in sv.FACES_OF | {"tall": 0} for r in g["rows"])
+    html = sv.write_project(p, tmp_path / "out").joinpath("index.html").read_text(encoding="utf-8")
+    assert f'"fx": "{accented[0]["fx"]}"' in html and (tmp_path / "out" / "project_scenes" / "assets" / "fonts" / "Poppins-ExtraBold.ttf").exists()
+
+
+def test_the_ten_tools_taken_from_hyperframes_are_wired_in():
+    """Five caption lockups, four scene changes and a name card, adapted from the HyperFrames registry."""
+    from pipeline import graphic, scene_video as sv
+    from pipeline.schema import Word
+    words = [Word(text=t, start=i * .4, end=i * .4 + .3, confidence=1.0) for i, t in enumerate("that is why the concept of agentic software wins".split())]
+    for name in sv.ACCENTS:
+        rows = sv.accent_rows(name, list(range(len(words))), [6], words)
+        assert sorted(w["i"] for r in rows for w in r["words"]) == list(range(len(words))), name  # every word once
+        assert all(20 <= r["px"] <= 300 for r in rows), name
+    assert {"editorial", "slam", "wipe", "sweep", "pill"} <= set(sv.ACCENTS)
+    base = (sd.KIT / "base.html").read_text(encoding="utf-8")
+    for move in ("leak", "editorial", "scribble", "wordwall"):
+        assert move in sv.SWAP and f's.swap === "{move}"' in base and any(move in s["swap"] for s in looks.every().values())
+    for move in ("blink", "clock", "blocks", "slash"):
+        assert move in sv.SWAP and f's.swap === "{move}"' in base and all(move in s["swap"] for s in looks.every().values())
+    assert "spin" in sv.SWAP and "spin" not in sv.SHAKY
+    assert "lower" in graphic.KINDS and all("lower" in s["prefer"]["graphics"] for s in looks.every().values())
+    assert graphic.choose([dict(word=1, kind="lower", title="Aiden", items=["AI agent"])], words) and not graphic.choose([dict(word=1, kind="lower", items=["x"])], words)
+    assert "jsdelivr" not in base and "googleapis" not in base  # nothing is loaded from outside
+
+
+def test_the_owner_can_add_photos_and_photo_keys_from_the_app(tmp_path, monkeypatch):
+    import app
+    from pipeline import broll
+    from pipeline.schema import Word
+    monkeypatch.setattr(app, "ROOT", tmp_path)
+    monkeypatch.setattr(app, "PHOTOS", tmp_path / "broll")
+    monkeypatch.delenv("PEXELS_API_KEY", raising=False)
+    (tmp_path / ".env").write_bytes(b"OPENROUTER_API_KEY=abc\r\nPEXELS_API_KEY=\r\n# note\r\n")
+    assert not app.has_key("PEXELS_API_KEY")
+    app.save_key("PEXELS_API_KEY", "k" * 30)
+    assert (tmp_path / ".env").read_bytes() == b"OPENROUTER_API_KEY=abc\r\nPEXELS_API_KEY=" + b"k" * 30 + b"\r\n# note\r\n"
+    assert app.has_key("PEXELS_API_KEY")
+    monkeypatch.delenv("PEXELS_API_KEY")
+    jpg = b"\xff\xd8\xff" + b"0" * 20
+    assert app.save_photo("Office Desk", jpg) == "office-desk.jpg" and app.save_photo("Office Desk", jpg) == "office-desk-2.jpg"
+    assert app.save_photo("x", b"not a picture") is None and app.save_photo("../../run", jpg) == "run.jpg"
+    assert not app.remove_photo("../.env") and app.remove_photo("run.jpg") and "run.jpg" not in app.my_photos()
+    monkeypatch.setattr(broll, "FOLDER", tmp_path / "broll")
+    words = [Word(text=t, start=i * .4, end=i * .4 + .3, confidence=1.0) for i, t in enumerate("we met in the office today".split())]
+    assert (4, "office desk") in broll.named_in(words)
+    assert broll.find("office desk", fetch=False, kind="photo")[0].name == "office-desk.jpg"
+
+
+def test_the_director_sees_frames_and_its_review_changes_only_what_it_names():
+    from pipeline import scene_look
+    from pipeline.schema import Word
+    words = [Word(text=t, start=i * .4, end=i * .4 + .3, confidence=1.0) for i, t in enumerate("we build tools that solve your problems today".split())]
+    kit = looks.kit(sd.templates(True), "bold")
+    cut = sd.SceneCut(source="ai", scenes=[sd.Scene(template="giant_word", first=0, last=3), sd.Scene(template="giant_word", first=4, last=7)])
+    plan = dict(scenes=[dict(type="giant_word", first=0, last=3), dict(type="giant_word", first=4, last=7)])
+    fixed, notes = scene_look.apply(cut, plan, [dict(scene=1, why="blank", use="no_such_tool"), dict(scene=9)], words, kit)
+    assert [s.template for s in fixed.scenes] == ["giant_word", sd.SPEAKER] and len(notes) == 1 and cut.scenes[1].template == "giant_word"
+    base = (sd.KIT / "base.html").read_text(encoding="utf-8")
+    assert "__textHits" in base and "window.__textHits()" in scene_look.HITS
+
+
+def test_the_director_may_size_and_colour_a_line():
+    from pipeline import scene_video as sv
+    line = lambda: [dict(style="big", accent=False, px=100), dict(style="small", accent=False, px=50)]
+    g = line(); sv.dress(g, sd.Scene(template=sd.SPEAKER, first=0, last=1, text_size="large", text_color="accent"))
+    assert [l["px"] for l in g] == [118, 59] and [l["accent"] for l in g] == [True, False]
+    g = line(); sv.dress(g, sd.Scene(template=sd.SPEAKER, first=0, last=1, text_size="nonsense"))
+    assert g == line()
+
+
+def test_the_director_gets_one_marked_frame_for_every_two_seconds(tmp_path):
+    import cv2
+    import numpy as np
+    from pipeline import scene_look
+    from pipeline.schema import Word
+    path = str(tmp_path / "v.avi")
+    writer = cv2.VideoWriter(path, cv2.VideoWriter_fourcc(*"MJPG"), 2, (108, 192))
+    for k in range(60):
+        writer.write(np.full((192, 108, 3), k * 4, np.uint8))
+    writer.release()
+    words = [Word(text="hi", start=i, end=i + .5, confidence=1.0) for i in range(30)]
+    sheets = scene_look.frames_sheets(path, words, 30, tmp_path / "frames.jpg")
+    assert [p.name for p in sheets] == ["frames_1.jpg", "frames_2.jpg"]
+    assert cv2.imread(str(sheets[0])).shape == (1440, 1080, 3)
+    assert len(scene_look.frames_sheets(path, words, 30, tmp_path / "few.jpg", most=12)) == 1
+
+
+def test_loose_patches_leave_the_cutout_and_the_voice_is_measured(tmp_path):
+    import wave
+    import numpy as np
+    from pipeline import scene_look, scene_matte
+    from pipeline.schema import Word
+    a = np.zeros((100, 100), np.float32)
+    a[30:100, 20:70] = 1
+    a[80:90, 90:98] = .9  # a loose patch of the room
+    a[10:40, 80:100] = 1  # a large second shape, a hand
+    kept = a * scene_matte.near_speaker(a)
+    assert kept[60, 40] == 1 and kept[20, 90] == 1 and kept[85, 93] == 0
+    path = str(tmp_path / "v.wav")
+    t = np.arange(8000 * 8) / 8000
+    sound = np.sin(t * 2000) * np.where((t >= 2) & (t < 2.6), 20000, 3000)
+    with wave.open(path, "wb") as f:
+        f.setnchannels(1), f.setsampwidth(2), f.setframerate(8000)
+        f.writeframes(sound.astype(np.int16).tobytes())
+    words = [Word(text="word", start=i, end=i + .5, confidence=1.0) for i in range(8)]
+    heard = scene_look.voice(path, words)
+    assert heard["stressed_words"] == [2] and heard["pause_after_words"] == list(range(7))
+
+
+def test_the_tick_marker_and_compare_diagrams_are_wired_in():
+    from pipeline import graphic
+    from pipeline.schema import Word
+    words = [Word(text="w", start=i * 1.5, end=i * 1.5 + .4, confidence=1.0) for i in range(8)]
+    wanted = [dict(word=0, kind="done", title="Solved"), dict(word=2, kind="marker", title="solve it end to end", items=["end to end"]),
+              dict(word=4, kind="compare", title="Aiden", items=["Offers features", "Solves problems"]), dict(word=6, kind="marker", title="no such", items=["words"])]
+    assert [g["kind"] for g in graphic.choose(wanted, words)] == ["done", "marker", "compare"]
+    base, css = (sd.KIT / "base.html").read_text(encoding="utf-8"), (sd.KIT / "skin.css").read_text(encoding="utf-8")
+    for kind, cls in (("done", ".dg .done"), ("marker", ".dg .mrk"), ("compare", ".dg .cmp")):
+        assert f'g.kind === "{kind}"' in base and cls in css
+
+
+def test_the_second_batch_of_diagrams_is_wired_in():
+    from pipeline import graphic
+    from pipeline.schema import Word
+    words = [Word(text="w", start=i * 1.5, end=i * 1.5 + .4, confidence=1.0) for i in range(14)]
+    abc = ["a", "b", "c"]
+    wanted = [dict(word=0, kind="funnel", items=abc), dict(word=4, kind="stars", value="4"),
+              dict(word=6, kind="equation", items=abc), dict(word=8, kind="stamp", title="More tools help", bad=True),
+              dict(word=12, kind="stars", value="9")]
+    assert [g["kind"] for g in graphic.choose(wanted, words)] == ["funnel", "stars", "equation", "stamp"]
+    base = (sd.KIT / "base.html").read_text(encoding="utf-8")
+    assert all(f'g.kind === "{k}"' in base for k in ("funnel", "stars", "equation", "stamp"))

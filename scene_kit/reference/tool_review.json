@@ -29,10 +29,6 @@
    "seen_in": "A05",
    "when": "'This is you', 'the mistake you are making': the speaker as a white-edged sticker. Once."
   },
-  "halftone_speaker": {
-   "seen_in": "A05",
-   "when": "A line about the old way or what everyone does. Once."
-  },
   "strike_replace": {
    "seen_in": "A05",
    "when": "A myth and then the real answer: the words crossed out and replaced."
@@ -43,7 +39,7 @@
   },
   "doodle_boil": {
    "seen_in": "A06",
-   "when": "A playful aside: a hand-drawn yellow line or sparks round the speaker. Once."
+   "when": "ONLY in a talk that is itself fun, funny or playful (a joke, a party, a game, kids): hand-drawn sparks round the speaker. Never in a serious talk about business, money, work or advice. Once."
   },
   "selection_box": {
    "seen_in": "A14 A16",
@@ -56,14 +52,6 @@
   "phone_frame": {
    "seen_in": "A03 A11",
    "when": "Only when the talk is about the feed, a reel or scrolling: the speaker inside a phone."
-  },
-  "ui_world": {
-   "seen_in": "A07 A12",
-   "when": "2 to 4 websites, apps or profiles named in a row: windows flying past."
-  },
-  "stack_cards": {
-   "seen_in": "A03 A12 A13",
-   "when": "2 to 4 short items or findings in a row: numbered cards on the cream page."
   },
   "phone_steps": {
    "seen_in": "A16",
@@ -154,6 +142,9 @@
   "text_roll": "A rolling list of words: the numbered cards do this job in these reels.",
   "type_stack": "A stack of mixed letterings beside the face: the mark of the barsol reels.",
   "number_flip": "Rolling digit tiles: the creator reels.",
-  "taped_photo": "A taped framed photo on a squared page: the creator reels."
+  "taped_photo": "A taped framed photo on a squared page: the creator reels.",
+  "halftone_speaker": "It repainted the speaker in printed dots; only the background may be changed.",
+  "ui_world": "A mostly blank screen with a few windows looked empty and reused.",
+  "stack_cards": "Numbered cards with one word each looked basic; the list diagram does this better."
  }
 }

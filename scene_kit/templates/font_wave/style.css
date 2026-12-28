@@ -1,5 +1,5 @@
 @font-face{font-family:KitWave;font-weight:100 900;font-stretch:50% 150%;font-display:block;src:url("assets/fonts/Anybody.ttf") format("truetype")}
-.wground{position:absolute;inset:0;background:var(--ink)}
+.wground{position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 16%,#07080c)}
 .wrow{position:absolute;left:0;width:1080px;text-align:center;white-space:pre;font-family:KitWave;line-height:.86;text-transform:uppercase;color:#fff}
 .wrow.mid{color:var(--accent)}
 .scene.font_wave .type,.scene.font_wave .type span,.scene.font_letters .type,.scene.font_letters .type span,.scene.type_spread .type,.scene.type_spread .type span,.scene.scramble_swap .type,.scene.scramble_swap .type span,.scene.typewriter .type,.scene.typewriter .type span,.scene.text_roll .type,.scene.text_roll .type span{color:#fff}

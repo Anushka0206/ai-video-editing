@@ -36,7 +36,7 @@ A = the first zip (18 reels), B = the second zip (29 reels), numbered in file or
 
 - **Colours:** acid
 - **Captions:** small white lead-in, key phrase large in the accent colour
-- **Rhythm:** scenes of 2.5 to 5 seconds; about 6 designed scenes and 5 diagrams or icons in 30 seconds, 2 photo cards; the speaker is hidden for at most 35% of the talk
+- **Rhythm:** scenes of 1.8 to 3.8 seconds; about 9 designed scenes and 5 diagrams or icons in 30 seconds, 2 photo cards; the speaker is hidden for at most 35% of the talk
 - **Transitions:** pop, flash, liquid, morph, strips, whip (speaker to speaker); wipe, circle (into a full screen); slide_up, dissolve, shutter (back to the speaker)
 - **Zooms:** some; **sounds:** soft
 
@@ -53,15 +53,12 @@ No fixed number. Each one comes where the talk matches, at most once in a video.
 | `echo_stack` | A phrase stressed as the lesson ('all your 20 hooks'): stacked behind the head. |
 | `paper_cutout` | The hook or a turning line: the speaker cut out on the cream page with the yellow glow, words beside them. |
 | `sticker_speaker` | 'This is you', 'the mistake you are making': the speaker as a white-edged sticker. Once. |
-| `halftone_speaker` | A line about the old way or what everyone does. Once. |
 | `strike_replace` | A myth and then the real answer: the words crossed out and replaced. |
 | `scribble_circle` | One number or word the viewer must notice: circled by hand in yellow. |
-| `doodle_boil` | A playful aside: a hand-drawn yellow line or sparks round the speaker. Once. |
+| `doodle_boil` | ONLY in a talk that is itself fun, funny or playful (a joke, a party, a game, kids): hand-drawn sparks round the speaker. Never in a serious talk about business, money, work or advice. Once. |
 | `selection_box` | One exact term being defined ('service page'): the word inside corner brackets. |
 | `callout` | Naming one brand, tool or thing: a small chip with a thin line. |
 | `phone_frame` | Only when the talk is about the feed, a reel or scrolling: the speaker inside a phone. |
-| `ui_world` | 2 to 4 websites, apps or profiles named in a row: windows flying past. |
-| `stack_cards` | 2 to 4 short items or findings in a row: numbered cards on the cream page. |
 | `phone_steps` | The parts of a page or profile named one by one: the paper phone fills up. |
 | `framework` | A thing and its parts, two pages compared, a structure: the paper diagram. |
 | `chart_grow` | Something rises or falls, a share of a total: the chart draws itself on paper. |
@@ -74,11 +71,11 @@ No fixed number. Each one comes where the talk matches, at most once in a video.
 
 ### Motion graphics
 
-About 5 in 30 seconds, each on the word it explains: search, dots, flow, nodes, bars, chat, checklist, progress, cards, stat, source, steps, alerts, versus, timer, calendar, profile, post, logos, ring, tags, tiers, price, people, thumbs, frames, faces, photo_steps, and animated icons, and photo cards of the things that are named.
+About 5 in 30 seconds, each on the word it explains: search, dots, flow, nodes, bars, chat, checklist, progress, cards, stat, steps, alerts, versus, timer, calendar, profile, post, logos, ring, tags, tiers, price, people, thumbs, frames, faces, photo_steps, and animated icons, and photo cards of the things that are named.
 
 **Always available:** plain speaker scene with captions, a full-screen line, a blurred question, a picture scene, small cards.
 
-**Never:** any accent colour but yellow; script, serif or curved type; a frame, a border or REC marks over the video; the speaker shrunk into a card; magazine covers, chalkboards, neon, gold letters.
+**Never:** any accent colour but yellow; script, serif or curved type; a frame, a border or REC marks over the video; the speaker shrunk into a card; magazine covers, chalkboards, neon, gold letters; the speaker tinted or repainted; the speaker frozen into a snapshot; a blank screen with floating windows.
 
 **Direction to the AI:** Edit like the unwork reels. The speaker is on screen most of the time with a small diagram or icon tile above the head that builds on the words. Every count gets its giant number behind the head; the word of the verdict stands giant behind the head. A structure is shown on the cream paper page. A story gets its real pictures. Always yellow, black, cream and white; always clean sans type.
 
@@ -92,7 +89,7 @@ About 5 in 30 seconds, each on the word it explains: search, dots, flow, nodes, 
 
 - **Colours:** azure
 - **Captions:** small white words, the phrase that matters in slanted blue serif with a soft glow
-- **Rhythm:** scenes of 1.6 to 4.5 seconds; about 6 designed scenes and 6 diagrams or icons in 30 seconds, 2 photo cards; the speaker is hidden for at most 35% of the talk
+- **Rhythm:** scenes of 1.5 to 3.4 seconds; about 6 designed scenes and 6 diagrams or icons in 30 seconds, 2 photo cards; the speaker is hidden for at most 35% of the talk
 - **Transitions:** morph, liquid, strips, flash, pop (speaker to speaker); wipe, bars (into a full screen); dissolve, slide_up, shutter, iris (back to the speaker)
 - **Zooms:** few; **sounds:** soft
 
@@ -112,25 +109,22 @@ No fixed number. Each one comes where the talk matches, at most once in a video.
 | `tape_label` | A role, a year or a small label the first time it is said ('as a video editor', 'in 2026'): a glowing pill. |
 | `kinetic_words` | Short hard words fired one after another ('social media', 'followers', 'eyeballs'): tall words that replace each other. |
 | `speaker_card` | The speaker lists what they did or what they offer: they become a card and the points line up under it. |
-| `freeze_frame` | 'Back in the day', 'look at this moment', a before and after: the picture becomes a framed snapshot. Once. |
 | `spotlight_dim` | The quiet honest line or the sign-off: the room goes dark around the speaker. |
-| `duotone_wash` | The low point or a hard turn ('but it just wasn't working', 'I can't give it back'): the picture goes one colour. Once. |
 | `phone_steps` | A step of a tutorial that is built up part by part ('white background, grid, texture, shadow'): a screen fills in piece by piece. |
-| `stack_cards` | What was tried or what was done, 2 to 4 short lines on a dark page ('putting out content', 'spending on ads'). |
-| `ui_world` | Results or parts of a system shown as app windows ('targeting, messaging, retention'). |
 | `card_orbit` | 2 to 4 niches, offers or examples named together ('agency, SaaS, real estate'): cards turning in space. |
 | `chart_grow` | Results going up, or not moving ('it just wasn't working'): a line or bars that draw themselves. |
 | `photo_wall` | Many creators, videos or people named as a crowd ('everyone else', 'never be seen'): a wall of pictures. Needs 3 brolls. |
 | `story_scene` | A scene from another place or a film-like memory that should fill the frame, with the words over it. |
 | `typewriter` | A sentence that sums up the lesson, a search or a message typed out. |
+| `paper_cutout` | The turn of the talk or an announcement ('but', 'that is why'): the speaker cut out on a clean page. |
 
 ### Motion graphics
 
-About 6 in 30 seconds, each on the word it explains: stepper, slider, steps, alerts, profile, dashboard, swatches, logos, tags, source, frames, thumbs, chat, bars, ring, button, checklist, stat, timer, progress, faces, versus, flow, prompt, post, search, and animated icons, and photo cards of the things that are named.
+About 6 in 30 seconds, each on the word it explains: stepper, slider, steps, alerts, profile, dashboard, swatches, logos, tags, frames, thumbs, chat, bars, ring, button, checklist, stat, timer, progress, faces, versus, flow, prompt, post, search, and animated icons, and photo cards of the things that are named.
 
 **Always available:** plain speaker scene with captions, a full-screen line, a blurred question, a picture scene, small cards.
 
-**Never:** a frame or REC marks over the whole video; a second accent colour; loud poster colours or paper textures; shaking or repeated zooms on the face; plain captions for more than one scene in a row.
+**Never:** a frame or REC marks over the whole video; a second accent colour; loud poster colours or paper textures; shaking or repeated zooms on the face; plain captions for more than one scene in a row; the speaker tinted or repainted; the speaker frozen into a snapshot; a blank screen with floating windows.
 
 **Direction to the AI:** Teach in points and show each one as a clean interface object. When the points are announced and every time one starts, give the line a stepper diagram, so the dots fill up through the video. Explain a rule on the split panel with a diagram on it (slider, swatches, bars, ring, checklist). Proof and results come as alerts, a profile, a dashboard or frames. Keep the words small and calm: one slanted blue phrase per line, never a wall of type.
 
@@ -144,7 +138,7 @@ About 6 in 30 seconds, each on the word it explains: stepper, slider, steps, ale
 
 - **Colours:** tangerine
 - **Captions:** small white words on a soft dark pill, the key word big in the accent colour
-- **Rhythm:** scenes of 1.8 to 4 seconds; about 7 designed scenes and 4 diagrams or icons in 30 seconds, 3 photo cards; the speaker is hidden for at most 50% of the talk
+- **Rhythm:** scenes of 1.6 to 3.4 seconds; about 10 designed scenes and 4 diagrams or icons in 30 seconds, 3 photo cards; the speaker is hidden for at most 50% of the talk
 - **Transitions:** whip, flash, pop, morph, peel, liquid, strips (speaker to speaker); wipe, circle, bars (into a full screen); iris, dissolve, slide_up, shutter (back to the speaker)
 - **Zooms:** few; **sounds:** sharp
 
@@ -162,7 +156,6 @@ No fixed number. Each one comes where the talk matches, at most once in a video.
 | `callout` | Introducing who someone or something is ('the podcast guy', 'the founder'): a label with a line pointing. |
 | `sticker_speaker` | 'I', 'this is me', introducing themselves, or 'look at this': a white sticker outline round the speaker. Once. |
 | `phone_frame` | Talking about recording, a clip, a reel or the camera: the speaker inside a phone with REC and a timer. |
-| `freeze_frame` | 'Freeze', 'that moment', a before and after: the picture becomes a snapshot. Once. |
 | `card_orbit` | 2 to 4 results, styles or examples shown together as cards. |
 | `photo_wall` | Several real things named and then summed up: their photos land together. Needs 3 brolls. |
 | `chart_grow` | Followers, money or results going up or down: the chart draws itself. |
@@ -179,11 +172,11 @@ No fixed number. Each one comes where the talk matches, at most once in a video.
 
 ### Motion graphics
 
-About 4 in 30 seconds, each on the word it explains: ring, tags, hexes, people, book, prompt, tiers, profile, post, price, stat, timer, call, button, alerts, logos, frames, thumbs, calendar, steps, photo_steps, source, and animated icons, and photo cards of the things that are named.
+About 4 in 30 seconds, each on the word it explains: ring, tags, hexes, people, book, prompt, tiers, profile, post, price, stat, timer, call, button, alerts, logos, frames, thumbs, calendar, steps, photo_steps, and animated icons, and photo cards of the things that are named.
 
 **Always available:** plain speaker scene with captions, a full-screen line, a blurred question, a picture scene, small cards.
 
-**Never:** a frame or REC marks over the whole video; a second accent colour; walls of repeated type; shaking or repeated zooms on the face; plain captions for more than one scene in a row.
+**Never:** a frame or REC marks over the whole video; a second accent colour; walls of repeated type; shaking or repeated zooms on the face; plain captions for more than one scene in a row; the speaker tinted or repainted; the speaker frozen into a snapshot; a blank screen with floating windows.
 
 **Direction to the AI:** Show every idea as a thing on screen. A figure rolls up, a named thing gets its photo or card, a lesson goes on the chalkboard or clipboard, a journey goes on the timeline, a rule becomes pixel blocks. Change the picture every 2 to 3 seconds and never use the same object twice in a row.
 
@@ -197,7 +190,7 @@ About 4 in 30 seconds, each on the word it explains: ring, tags, hexes, people, 
 
 - **Colours:** crimson
 - **Captions:** ferocious
-- **Rhythm:** scenes of 1.5 to 3.5 seconds; about 8 designed scenes and 2 diagrams or icons in 30 seconds, 2 photo cards; the speaker is hidden for at most 50% of the talk
+- **Rhythm:** scenes of 1.3 to 2.8 seconds; about 11 designed scenes and 4 diagrams or icons in 30 seconds, 3 photo cards; the speaker is hidden for at most 50% of the talk
 - **Transitions:** whip, tear, liquid, tilt, flash, peel (speaker to speaker); circle, wipe, bars (into a full screen); iris, shutter, slide_up (back to the speaker)
 - **Zooms:** some; **sounds:** sharp
 
@@ -221,11 +214,8 @@ No fixed number. Each one comes where the talk matches, at most once in a video.
 | `tiny_speaker_big_word` | A time marker or a chapter opening ('month one', 'when to stop'): the speaker small on white under one giant word. |
 | `paper_cutout` | An announcement or the turn of the argument: the speaker cut out alone on white. |
 | `clone_trio` | Several roles or options the speaker plays ('the writer, the editor, the director'): copies of the speaker side by side. |
-| `face_collage` | A demand for attention or a strong reaction ('none are showing you', 'look'): eyes and mouth pasted large. Once. |
-| `halftone_speaker` | 'Already', the past, what everyone else does: the picture in printed dots. Once. |
 | `spotlight_dim` | A secret, a confession, 'here is the truth': the room goes dark, light on the face. |
 | `story_scene` | A scene of the story in another time or place ('an old city', 'a shop with 39% off', 'a museum'): the picture fills the frame. |
-| `cinema_screen` | An audience, a show, being watched. |
 | `playing_cards` | Roles, choices, chances, 'pick one'. |
 | `headline_wall` | News, 'everyone said', a public claim: newspaper strips with the key word as headline. |
 | `card_orbit` | 2 to 4 pieces of work, reels or examples shown as cards in 3D. |
@@ -237,13 +227,13 @@ No fixed number. Each one comes where the talk matches, at most once in a video.
 
 ### Motion graphics
 
-About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, timer, ring, fan, folders, post, price, tags, thumbs, frames, logos, stat, faces, photo_steps, and animated icons, and photo cards of the things that are named.
+About 4 in 30 seconds, each on the word it explains: call, calendar, alerts, timer, ring, fan, folders, post, price, tags, thumbs, frames, logos, stat, faces, photo_steps, versus, flow, checklist, nodes, bars, progress, cards, and animated icons, and photo cards of the things that are named.
 
 **Always available:** plain speaker scene with captions, a full-screen line, a blurred question, a picture scene, small cards.
 
-**Never:** yellow, blue or gold accents; glass diagrams and paper wireframes; long plain speaker scenes; a frame, a border or REC marks over the video; the same type treatment twice in a row.
+**Never:** yellow, blue or gold accents; long plain speaker scenes; a frame, a border or REC marks over the video; the same type treatment twice in a row; a line with only small captions; pink or pale red; a bright daylight room; the speaker tinted or repainted; the speaker frozen into a snapshot; a blank screen with floating windows.
 
-**Direction to the AI:** Edit like the barsol reels. Change the picture every 2 to 3 seconds, and each time let the words do something different: bend over the head, stand tall and red behind it, lie on the floor, wrap round the speaker, turn into script. Step into a story world wherever the talk paints one. Only red, white and black.
+**Direction to the AI:** Edit like the barsol reels: the room is dark red, only dark red, white and black exist. Every line gets its own treatment, never a plain caption line, and scenes are 1.3 to 2.8 seconds, so a 30 second talk has 12 to 15 treatments and a 60 second talk twice as many. Mix them: about 4 motion graphics in 30 seconds (a drawn comparison, steps lighting up, a number counting, a call, a calendar), 4 to 5 scenes where the SPEAKER or the ROOM changes (cut out on a white or red page, copies of the speaker, one spotlight), 3 to 4 drawn or photographed worlds that fill the frame (a cinema, a newspaper wall, playing cards, cards turning in space, 2 to 4 brolls of real places), and at most 4 to 5 scenes of moving type (one tall word behind the head, a phrase bent over the head, words round the speaker, one heavy 3D word). Never two type scenes in a row when another tool fits, never the same treatment twice in a row.
 
 ## Every tool, reviewed for `bold`
 
@@ -256,15 +246,12 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `echo_stack` | yes | A06 | A phrase stressed as the lesson ('all your 20 hooks'): stacked behind the head. |
 | `paper_cutout` | yes | A05 and the owner's approved edits | The hook or a turning line: the speaker cut out on the cream page with the yellow glow, words beside them. |
 | `sticker_speaker` | yes | A05 | 'This is you', 'the mistake you are making': the speaker as a white-edged sticker. Once. |
-| `halftone_speaker` | yes | A05 | A line about the old way or what everyone does. Once. |
 | `strike_replace` | yes | A05 | A myth and then the real answer: the words crossed out and replaced. |
 | `scribble_circle` | yes | A02 A06 | One number or word the viewer must notice: circled by hand in yellow. |
-| `doodle_boil` | yes | A06 | A playful aside: a hand-drawn yellow line or sparks round the speaker. Once. |
+| `doodle_boil` | yes | A06 | ONLY in a talk that is itself fun, funny or playful (a joke, a party, a game, kids): hand-drawn sparks round the speaker. Never in a serious talk about business, money, work or advice. Once. |
 | `selection_box` | yes | A14 A16 | One exact term being defined ('service page'): the word inside corner brackets. |
 | `callout` | yes | A09 A10 | Naming one brand, tool or thing: a small chip with a thin line. |
 | `phone_frame` | yes | A03 A11 | Only when the talk is about the feed, a reel or scrolling: the speaker inside a phone. |
-| `ui_world` | yes | A07 A12 | 2 to 4 websites, apps or profiles named in a row: windows flying past. |
-| `stack_cards` | yes | A03 A12 A13 | 2 to 4 short items or findings in a row: numbered cards on the cream page. |
 | `phone_steps` | yes | A16 | The parts of a page or profile named one by one: the paper phone fills up. |
 | `framework` | yes | A13 A14 | A thing and its parts, two pages compared, a structure: the paper diagram. |
 | `chart_grow` | yes | A06 A14 | Something rises or falls, a share of a total: the chart draws itself on paper. |
@@ -324,6 +311,9 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `type_stack` | no | | A stack of mixed letterings beside the face: the mark of the barsol reels. |
 | `number_flip` | no | | Rolling digit tiles: the creator reels. |
 | `taped_photo` | no | | A taped framed photo on a squared page: the creator reels. |
+| `halftone_speaker` | no | | It repainted the speaker in printed dots; only the background may be changed. |
+| `ui_world` | no | | A mostly blank screen with a few windows looked empty and reused. |
+| `stack_cards` | no | | Numbered cards with one word each looked basic; the list diagram does this better. |
 
 ## Every tool, reviewed for `cool`
 
@@ -339,17 +329,14 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `tape_label` | yes | B04 | A role, a year or a small label the first time it is said ('as a video editor', 'in 2026'): a glowing pill. |
 | `kinetic_words` | yes | B06 | Short hard words fired one after another ('social media', 'followers', 'eyeballs'): tall words that replace each other. |
 | `speaker_card` | yes | B06 | The speaker lists what they did or what they offer: they become a card and the points line up under it. |
-| `freeze_frame` | yes | B06 B03 | 'Back in the day', 'look at this moment', a before and after: the picture becomes a framed snapshot. Once. |
 | `spotlight_dim` | yes | B19 B06 | The quiet honest line or the sign-off: the room goes dark around the speaker. |
-| `duotone_wash` | yes | B03 B06 | The low point or a hard turn ('but it just wasn't working', 'I can't give it back'): the picture goes one colour. Once. |
 | `phone_steps` | yes | B02 | A step of a tutorial that is built up part by part ('white background, grid, texture, shadow'): a screen fills in piece by piece. |
-| `stack_cards` | yes | B28 | What was tried or what was done, 2 to 4 short lines on a dark page ('putting out content', 'spending on ads'). |
-| `ui_world` | yes | B28 | Results or parts of a system shown as app windows ('targeting, messaging, retention'). |
 | `card_orbit` | yes | B28 B04 | 2 to 4 niches, offers or examples named together ('agency, SaaS, real estate'): cards turning in space. |
 | `chart_grow` | yes | B28 | Results going up, or not moving ('it just wasn't working'): a line or bars that draw themselves. |
 | `photo_wall` | yes | B06 | Many creators, videos or people named as a crowd ('everyone else', 'never be seen'): a wall of pictures. Needs 3 brolls. |
 | `story_scene` | yes | B03 | A scene from another place or a film-like memory that should fill the frame, with the words over it. |
 | `typewriter` | yes | B19 | A sentence that sums up the lesson, a search or a message typed out. |
+| `paper_cutout` | yes | B19 B06 | The turn of the talk or an announcement ('but', 'that is why'): the speaker cut out on a clean page. |
 | `speaker_title` | always | all | The speaker with small white captions, the phrase that matters in slanted blue serif, and a diagram beside them. |
 | `fullscreen_text` | always | all | A sentence that sums up the lesson on a white or deep-blue page with a faint grid (B19 'Duller colors always look more high-end'). |
 | `visual_scene` | always | all | An icon or object alone on a page (B19 the play icon, the eye). |
@@ -363,7 +350,6 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | diagram `alerts` | yes | | B04 B28 B06 payments and messages dropping in |
 | diagram `profile` | yes | | B06 the profile card with followers |
 | diagram `dashboard` | yes | | B28 result cards |
-| diagram `source` | yes | | B02 the YouTube tutorial card |
 | diagram `frames` | yes | | B06 three videos with their views |
 | diagram `bars` | yes | | B28 the glass bar chart |
 | diagram `ring` | yes | | B28 64% |
@@ -411,7 +397,6 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `orbit` | no | | Not seen in these seven reels. |
 | `outline_echo` | no | | Not seen in these seven reels. |
 | `outline_fill` | no | | Not seen in these seven reels. |
-| `paper_cutout` | no | | Paper and torn edges belong to bold and creator; these reels are glass and light. |
 | `phone_comments` | no | | Not seen in these seven reels. |
 | `phone_frame` | no | | Not seen in these seven reels. |
 | `pixel_block_text` | no | | Pixel type is the creator style's. |
@@ -431,6 +416,10 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `tiny_speaker_big_word` | no | | Not seen in these seven reels. |
 | `type_spread` | no | | Not seen in these seven reels. |
 | `type_stack` | no | | Not seen in these seven reels. |
+| `freeze_frame` | no | | It froze the speaker in an odd pose. |
+| `duotone_wash` | no | | It painted the speaker in one colour; only the background may be tinted. |
+| `ui_world` | no | | A mostly blank screen with a few windows looked empty and reused. |
+| `stack_cards` | no | | Numbered cards with one word each looked basic; the list diagram does this better. |
 
 ## Every tool, reviewed for `creator`
 
@@ -444,7 +433,6 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `callout` | yes | B01 | Introducing who someone or something is ('the podcast guy', 'the founder'): a label with a line pointing. |
 | `sticker_speaker` | yes | B25 | 'I', 'this is me', introducing themselves, or 'look at this': a white sticker outline round the speaker. Once. |
 | `phone_frame` | yes | B25 | Talking about recording, a clip, a reel or the camera: the speaker inside a phone with REC and a timer. |
-| `freeze_frame` | yes | B25 | 'Freeze', 'that moment', a before and after: the picture becomes a snapshot. Once. |
 | `card_orbit` | yes | B25 | 2 to 4 results, styles or examples shown together as cards. |
 | `photo_wall` | yes | B25 B29 | Several real things named and then summed up: their photos land together. Needs 3 brolls. |
 | `chart_grow` | yes | B25 | Followers, money or results going up or down: the chart draws itself. |
@@ -511,6 +499,7 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `type_spread` | no | | Not seen in these four reels. |
 | `type_stack` | no | | Not seen in these four reels. |
 | `ui_world` | no | | Not seen in these four reels. |
+| `freeze_frame` | no | | It froze the speaker in an odd pose. |
 
 ## Every tool, reviewed for `ferocious`
 
@@ -530,11 +519,8 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `tiny_speaker_big_word` | yes | B12 B13 | A time marker or a chapter opening ('month one', 'when to stop'): the speaker small on white under one giant word. |
 | `paper_cutout` | yes | B09 B12 B13 | An announcement or the turn of the argument: the speaker cut out alone on white. |
 | `clone_trio` | yes | B13 | Several roles or options the speaker plays ('the writer, the editor, the director'): copies of the speaker side by side. |
-| `face_collage` | yes | B18 B24 | A demand for attention or a strong reaction ('none are showing you', 'look'): eyes and mouth pasted large. Once. |
-| `halftone_speaker` | yes | B09 | 'Already', the past, what everyone else does: the picture in printed dots. Once. |
 | `spotlight_dim` | yes | B10 B14 | A secret, a confession, 'here is the truth': the room goes dark, light on the face. |
 | `story_scene` | yes | B09 B10 B11 B12 B18 | A scene of the story in another time or place ('an old city', 'a shop with 39% off', 'a museum'): the picture fills the frame. |
-| `cinema_screen` | yes | B09 B12 | An audience, a show, being watched. |
 | `playing_cards` | yes | B11 B14 | Roles, choices, chances, 'pick one'. |
 | `headline_wall` | yes | B11 | News, 'everyone said', a public claim: newspaper strips with the key word as headline. |
 | `card_orbit` | yes | B13 | 2 to 4 pieces of work, reels or examples shown as cards in 3D. |
@@ -591,3 +577,6 @@ About 2 in 30 seconds, each on the word it explains: call, calendar, alerts, tim
 | `ui_world` | no | | App windows: the tutorial reels. |
 | `number_flip` | no | | Rolling digit tiles: the creator reels. |
 | `taped_photo` | no | | A taped framed photo on a squared page: the creator reels. |
+| `face_collage` | no | | The owner does not want pasted crops of the eyes and mouth. |
+| `cinema_screen` | no | | An empty screen with a line of text looked unfinished. |
+| `halftone_speaker` | no | | It repainted the speaker in printed dots; only the background may be changed. |

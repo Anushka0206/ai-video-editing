@@ -36,7 +36,7 @@
 #root.cap-tall .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line span{font-family:KitDisplay;font-style:normal;font-weight:900;letter-spacing:0;color:#fff;text-shadow:0 4px 16px rgba(0,0,0,.7)}
 #root.cap-tall .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small{font-size:84px!important}
 #root.cap-tall .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line:not(.small):not(.pill) span{color:var(--accent)}
-#root.cap-ferocious .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small{font-size:50px!important;font-weight:400;letter-spacing:.01em}
+#root.cap-ferocious .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small{font-size:64px!important;font-weight:600;letter-spacing:-.02em}
 #root.cap-ferocious .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small span{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 #root.cap-ferocious .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.big{transform:scaleX(.78);text-transform:uppercase}
 #root.cap-ferocious .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.big span{font-family:KitDisplay;font-weight:900;letter-spacing:0;color:var(--accent);text-shadow:0 5px 0 rgba(0,0,0,.55),0 10px 26px rgba(0,0,0,.6)}
@@ -117,3 +117,109 @@
 #root.cap-cool .dg:not(.onpanel) .note{background:rgba(20,24,44,.84);color:#fff;border:2px solid rgba(255,255,255,.14);box-shadow:0 0 40px -10px color-mix(in srgb,var(--accent) 70%,transparent),0 26px 60px -20px rgba(0,0,0,.7)}
 #root.script .saword{font-family:KitScript,KitSerif;font-style:normal;line-height:1.2;padding:0 .22em}
 #root.script .sawrap svg{visibility:hidden;height:0}
+/* ferocious: pages are flat colour, the big word is heavy and tall, letters have weight */
+#root.cap-ferocious .scene .blob{display:none}
+#root.cap-ferocious .scene.fullscreen_text .type .line:is(.big,.serif) span{color:var(--big)}
+#root.cap-ferocious .scene.fullscreen_text .type .line.pill,#root.cap-ferocious .scene.fullscreen_text .type .line.pill span{background:none;color:var(--big)}
+#root.cap-ferocious .scene.paper_cutout .type .line.small span{color:var(--ink);font-weight:600}
+#root.cap-ferocious .scene.paper_cutout .type .line.big{transform:scale(.8,1.25);transform-origin:0 50%;text-transform:uppercase}
+#root.cap-ferocious .scene.paper_cutout .type .line.big span{font-family:KitDisplay;font-weight:900;letter-spacing:0;color:var(--big)}
+#root.cap-ferocious .scene.paper_cutout .type .line.serif span{color:var(--big)}
+#root.cap-ferocious .scene .saword{color:#fff}
+#root.cap-ferocious .scene .giant .disp{color:var(--accent);text-shadow:0 -2px 0 rgba(255,150,140,.55),0 10px 40px rgba(0,0,0,.55)}
+#root.cap-ferocious .dg .panel{background:rgba(18,4,6,.86);border-color:rgba(255,255,255,.2)}
+#root.cap-ferocious .dg :is(.side.hi,.node.on,.stn){background:var(--accent);color:#fff5f1}
+#root.cap-ferocious .dg .big{color:#fff;white-space:nowrap}
+#root.cap-ferocious .scene.story_scene .stimg{filter:grayscale(.85) contrast(1.3) brightness(.3)}
+#root.cap-ferocious .scene.story_scene .stshade{background:linear-gradient(180deg,rgba(30,2,4,.5) 0,transparent 30%,rgba(10,1,2,.72) 70%,rgba(8,1,2,.9) 100%),rgba(138,13,22,.42)}
+/* diagrams as type: no circles, no cards */
+.dg .ed{width:920px;display:flex;flex-direction:column;gap:6px;align-items:stretch;--dfont:KitSans;--dw:800}
+.dg .edr{position:relative;display:flex;align-items:baseline;gap:26px;padding:8px 8px 18px}
+.dg .edn{font:italic 400 54px/1 KitSerif;color:var(--accent);flex:none;min-width:74px}
+.dg .edw{position:relative;font-family:var(--dfont);font-weight:var(--dw);font-size:70px;line-height:1.02;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75),0 0 44px rgba(0,0,0,.45);white-space:normal}
+.dg .edl{position:absolute;left:8px;right:8px;bottom:0;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,var(--accent),rgba(255,255,255,.5) 60%,transparent)}
+.dg .edr.strong .edw{font-size:92px;color:var(--accent);text-shadow:0 5px 0 rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.65)}
+.dg .edr.weak .edw{color:rgba(255,255,255,.62);font-size:58px}
+.dg .edx{position:absolute;left:-10px;right:-10px;top:52%;height:8px;border-radius:6px;background:var(--accent);transform-origin:0 50%}
+.dg .ed-versus .edr,.dg .ed-tags .edr,.dg .ed-hexes .edr,.dg .ed-nodes .edr,.dg .ed-cards .edr{justify-content:center;text-align:center}
+.dg .ed-nodes .edr.strong{font-family:var(--dfont);font-weight:var(--dw);font-size:96px;color:var(--accent);text-shadow:0 5px 0 rgba(0,0,0,.5),0 10px 30px rgba(0,0,0,.65)}
+#root.cap-ferocious .dg .ed{--dfont:KitDisplay;--dw:900}
+#root.cap-ferocious .dg .edw{text-transform:uppercase;letter-spacing:0;font-size:84px}
+#root.cap-ferocious .dg .edr.strong .edw{font-size:112px}
+#root.cap-ferocious .dg .edr.weak .edw{font-size:70px}
+#root.cap-ferocious .dg .edn{color:#fff}
+#root.cap-cool .dg .ed{--dfont:KitSerif;--dw:400}
+#root.cap-cool .dg .edw{font-style:italic;font-size:82px}
+#root.cap-cool .dg .edr.strong .edw{font-size:104px;color:color-mix(in srgb,var(--accent) 80%,#fff)}
+/* ferocious captions: a thin lead line and one heavy or hand-written key word, taking turns */
+#root.cap-ferocious .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small{font-size:64px!important;font-weight:500;letter-spacing:.005em}
+#root.cap-ferocious .scene:nth-child(odd):not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small span{font-family:KitSerif;font-style:italic;font-weight:400}
+#root.cap-ferocious .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.big{margin-top:-.06em}
+#root.cap-ferocious .scene:nth-child(odd):not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.big span{color:#fff;text-shadow:0 0 34px var(--accent),0 0 12px var(--accent),0 7px 0 rgba(70,0,6,.85)}
+#root.cap-ferocious .scene:nth-child(even):not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.big span{color:var(--accent);-webkit-text-stroke:2px rgba(255,255,255,.55);text-shadow:0 7px 0 rgba(0,0,0,.7),0 14px 34px rgba(0,0,0,.6)}
+#root.cap-ferocious .scene:not(.full) .type .line.serif span{font-family:KitScript,KitSerif;font-style:normal;color:#fff;text-shadow:0 0 26px var(--accent),0 4px 18px rgba(0,0,0,.75)}
+/* the same lockup in the other styles, each in its own letters: a light lead line and one key word that takes turns */
+#root.cap-twoweight .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small{font-size:56px!important;font-weight:500}
+#root.cap-twoweight .scene:nth-child(odd):not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small span{font-family:KitSerif;font-style:italic;font-weight:400}
+#root.cap-twoweight .scene:nth-child(odd):not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line:not(.small):not(.pill) span{color:#fff;text-shadow:0 0 32px var(--accent),0 0 10px var(--accent),0 6px 0 rgba(0,0,0,.6)}
+#root.cap-creator .scene:nth-child(odd):not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.big span{color:#fff;text-shadow:0 0 30px var(--accent),0 6px 0 color-mix(in srgb,var(--accent) 80%,#000),0 14px 30px rgba(0,0,0,.6)}
+#root.cap-creator .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.serif span{font-family:KitScript,KitSerif;font-style:normal;color:#fff;text-shadow:0 0 24px var(--accent),0 4px 18px rgba(0,0,0,.75)}
+#root.cap-cool .scene:nth-child(odd):not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line:is(.big,.serif) span{font-family:KitScript,KitSerif;font-style:normal;color:#fff;text-shadow:0 0 30px var(--accent),0 4px 18px rgba(0,0,0,.8)}
+#root.cap-cool .scene:not(.full):not(.paper_cutout):not(.tiny_speaker_big_word) .type .line.small{letter-spacing:.01em}
+/* on a coloured rule panel the diagram is set in the panel's ink (cool's panel is paper and inverts instead) */
+#root:not(.cap-cool) .dg.onpanel :is(.edw,.edn){color:var(--ink);text-shadow:none}
+#root:not(.cap-cool) .dg.onpanel .edr.weak .edw{opacity:.55}
+#root:not(.cap-cool) .dg.onpanel :is(.edl,.edx){background:var(--ink)}
+/* accent lockups, after the barsolmedia reels: heavy rounded words, a handwritten lead over a tall condensed word, a poster word */
+.type.fx{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.type.fx .fxr{display:flex;gap:.22em;justify-content:center;white-space:nowrap;line-height:1;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),10px 20px 26px rgba(0,0,0,.6)}
+.type.fx .fxr span{display:inline-block}
+.type.fx .t-accent{color:var(--accent);text-shadow:0 3px 0 rgba(255,255,255,.16),8px 18px 24px rgba(0,0,0,.65)}
+.type.fx .f-round{font-family:KitRound;letter-spacing:-.035em}
+.type.fx .f-mid{font-family:KitMid;letter-spacing:.06em}
+.type.fx .f-hand{font-family:KitHand;line-height:.9;position:relative;z-index:2}
+.type.fx .f-tall{font-family:KitTall;font-weight:900;font-stretch:55%;line-height:.92}
+.type.fx.fx-cascade{transform:rotate(-4deg)}
+.type.fx.fx-cascade .fxr{margin-top:-.06em}
+.type.fx.fx-duo{transform:rotate(-5deg)}
+.type.fx.fx-duo .fxr+.fxr{margin-top:-.16em}
+.type.fx.fx-script .f-tall+.f-hand,.type.fx.fx-script .f-hand+.f-tall{margin-top:-.14em}
+/* caption lockups adapted from the HyperFrames registry (Apache-2.0) */
+.type.fx .f-serif{font-family:KitSerif;font-style:italic;letter-spacing:-.02em}
+.type.fx .f-sans{font-family:KitSans;font-weight:400}
+.type.fx.fx-editorial .fxr{color:#f5f0d0}
+.type.fx.fx-editorial .fxr.t-accent{color:var(--accent)}
+.type.fx.fx-slam .fxr{margin-top:-.04em}
+.type.fx.fx-sweep .fxr span{position:relative;z-index:0;padding:0 .1em}
+.type.fx.fx-sweep .swb{position:absolute;left:0;right:0;top:4%;bottom:4%;z-index:-1;background:var(--accent);border-radius:14px;transform-origin:0 50%}
+.type.fx.fx-pill .fxr{background:#eeecee;border-radius:999px;padding:14px 40px;margin:5px 0;text-shadow:none;box-shadow:0 18px 40px -14px rgba(0,0,0,.65)}
+.type.fx.fx-pill .fxr span{text-shadow:none}
+.dg .lower{display:flex;flex-direction:column;align-items:center;gap:14px}
+.dg .lwn{font:800 96px/1 KitSans;letter-spacing:-.03em;text-transform:uppercase;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.dg .lwr{width:360px;height:10px;border-radius:8px;background:var(--accent);transform-origin:0 50%}
+.dg .lws{font:500 40px/1.2 KitMid;letter-spacing:.06em;color:#e7eaf0;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.dg .done { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.dg .dno { width: 210px; height: 210px; border-radius: 50%; background: var(--accent); box-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.dg .dno svg { width: 100%; height: 100%; fill: none; stroke: #fff; stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
+.dg .dnl { font: 800 66px/1.1 KitSans; color: #fff; text-align: center; text-shadow: 0 4px 22px rgba(0,0,0,.75); }
+.dg .mrk { width: 920px; display: flex; flex-direction: column; align-items: center; gap: 12px; font: 800 74px/1.15 KitSans; color: #fff; text-align: center; text-shadow: 0 4px 22px rgba(0,0,0,.75); }
+.dg .mkw { position: relative; padding: 4px 26px 10px; }
+.dg .mkw i { position: absolute; inset: 6px 0; border-radius: 10px; background: var(--accent); transform-origin: 0 50%; transform: skewX(-7deg); }
+.dg .mkw span { position: relative; }
+.dg .cmp { width: 920px; display: flex; gap: 40px; align-items: stretch; }
+.dg .cmc { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; min-height: 250px; padding: 30px; border-radius: 34px; background: rgba(14,16,22,.9); border: 5px solid rgba(255,255,255,.14); font: 800 54px/1.12 KitSans; color: #fff; text-align: center; }
+.dg .cmc.on { border-color: var(--accent); box-shadow: 0 0 50px -12px var(--accent); }
+.dg .cmc i { font: normal 700 34px/1 KitSans; color: var(--accent); text-transform: uppercase; }
+.dg .fnl { width: 820px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.dg .fnb { padding: 18px 20px; border-radius: 18px; background: rgba(14,16,22,.9); border: 3px solid rgba(255,255,255,.16); font: 800 44px/1.1 KitSans; color: #fff; text-align: center; }
+.dg .fnb.on { background: var(--accent); border-color: var(--accent); }
+.dg .str { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.dg .strr { display: flex; gap: 18px; }
+.dg .strr i { font: normal 130px/1 KitSans; color: rgba(255,255,255,.35); text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+.dg .strl { font: 800 56px/1.1 KitSans; color: #fff; text-align: center; text-shadow: 0 4px 22px rgba(0,0,0,.75); }
+.dg .eqn { width: 920px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 22px; }
+.dg .eqc { padding: 26px 34px; border-radius: 26px; background: rgba(14,16,22,.9); font: 800 46px/1.1 KitSans; color: #fff; }
+.dg .eqc.on { background: var(--accent); font-size: 60px; }
+.dg .eqs { font: 800 84px/1 KitSans; color: #fff; text-shadow: 0 4px 22px rgba(0,0,0,.75); }
+.dg .stm { position: relative; width: 820px; padding: 60px 50px 70px; border-radius: 34px; background: rgba(14,16,22,.92); font: 800 56px/1.2 KitSans; color: #fff; text-align: center; }
+.dg .stmk { position: absolute; right: 26px; bottom: -34px; padding: 8px 30px; border: 8px solid var(--accent); border-radius: 14px; background: rgba(14,16,22,.95); color: var(--accent); font: 800 64px/1 KitSans; letter-spacing: .08em; }

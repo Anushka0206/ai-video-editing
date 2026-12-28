@@ -47,6 +47,9 @@ pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding
 .item b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .item small{color:var(--soft)}
 .item .btn{padding:6px 12px}
+#photos{margin-top:16px}
+#photos p{margin:10px 0 6px}
+#photos input[type=password],#photos input[type=text]{flex:1;min-width:160px;padding:8px 10px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}
 </style>
 </head>
 <body>
@@ -65,7 +68,7 @@ pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding
         <input type="file" id="file" accept=".mp4,.mov,.m4v,.mkv,.webm,video/*" hidden>
         <div class="row">
           <label for="style">Editing style</label>
-          <select id="style"><option value="">Auto (chosen from what you say)</option><option value="bold">Bold</option><option value="cool">Cool</option><option value="creator">Creator</option><option value="ferocious">Ferocious</option></select>
+          <select id="style"><option value="">Auto (AI picks one of these three styles)</option><option value="gold_script" selected>Gold script</option><option value="big_behind">Big word behind</option><option value="pop_words">Pop words</option></select>
           <label for="language">Spoken language</label>
           <select id="language"><option value="">Auto detect</option><option value="en">English</option><option value="hi">Hindi / Hinglish</option></select>
           <button class="btn main push" id="go" type="button" disabled>Edit video</button>
@@ -89,6 +92,25 @@ pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding
           <small id="qc" class="push"></small>
         </div>
       </div>
+
+      <div class="panel" id="photos">
+        <h2>Photos and video clips</h2>
+        <p><small>Video clips come from Coverr (coverr.co/developers) or Pixabay, with a free key. Photo keys: pixabay.com/api/docs or pexels.com/api. With a Sarvam key (dashboard.sarvam.ai), Hindi speech is sent to Sarvam to be written down. <a href="https://coverr.co" target="_blank" rel="noopener">Videos by Coverr</a></small></p>
+        <div class="row">
+          <select id="site" aria-label="Photo site"><option value="coverr">Coverr (videos)</option><option value="sarvam">Sarvam (Hindi speech)</option><option value="pexels">Pexels</option><option value="pixabay">Pixabay</option></select>
+          <input type="password" id="key" placeholder="Paste the free key" autocomplete="off" aria-label="Photo key">
+          <button class="btn push" id="saveKey" type="button">Save key</button>
+        </div>
+        <p><small id="keyState"></small></p>
+        <p><small>Your own photos and clips: name each one by what it shows (for example "office desk" or "Aiden"). The AI director uses it when the video talks about that.</small></p>
+        <div class="row">
+          <input type="text" id="photoName" placeholder="What the photo shows" aria-label="What the photo shows">
+          <input type="file" id="photoFile" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.webm" hidden>
+          <button class="btn push" id="addPhoto" type="button">Add photo</button>
+        </div>
+        <div id="mine"></div>
+      </div>
+
     </section>
 
     <aside class="panel">
@@ -200,6 +222,39 @@ async function list() {
   if (!items.length) $("list").textContent = "Nothing yet. Your edited videos will appear here.";
 }
 
+async function photos() {
+  const p = await api("/api/photos");
+  $("keyState").textContent = "Sarvam: " + (p.sarvam ? "key saved ✓" : "no key") + " · Coverr: " + (p.coverr ? "key saved ✓" : "no key") + " · Pexels: " + (p.pexels ? "key saved ✓" : "no key") + " · Pixabay: " + (p.pixabay ? "key saved ✓" : "no key");
+  $("mine").replaceChildren(...p.mine.map(file => {
+    const row = document.createElement("div"), name = document.createElement("b"), remove = document.createElement("button");
+    row.className = "item";
+    name.textContent = file;
+    remove.className = "btn"; remove.textContent = "Remove"; remove.type = "button";
+    remove.onclick = () => post("/api/photoremove?" + new URLSearchParams({ file }));
+    row.append(name, remove);
+    return row;
+  }));
+}
+
+async function post(path, body) {
+  const answer = await api(path, { method: "POST", headers: { "X-App": "1" }, body });
+  warn(answer.error || "");
+  await photos();
+  return !answer.error;
+}
+
+$("saveKey").onclick = async () => {
+  if (!$("key").value.trim()) return warn("Paste the key first.");
+  if (await post("/api/photokey?" + new URLSearchParams({ site: $("site").value }), $("key").value.trim())) $("key").value = "";
+};
+$("addPhoto").onclick = () => $("photoFile").click();
+$("photoFile").onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (await post("/api/photo?" + new URLSearchParams({ name: $("photoName").value.trim() || file.name.replace(/\.[^.]+$/, "") }), file)) $("photoName").value = "";
+  e.target.value = "";
+};
+
 $("cancel").onclick = () => api("/api/cancel", { method: "POST", headers: { "X-App": "1" } });
 $("again").onclick = reset;
 
@@ -207,6 +262,7 @@ $("again").onclick = reset;
   const h = await api("/api/health");
   warn(h.problems.join("\n"));
   list();
+  photos();
   if ((await api("/api/status")).state === "running") watch();
 })();
 </script>

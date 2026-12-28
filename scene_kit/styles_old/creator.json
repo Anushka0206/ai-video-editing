@@ -27,7 +27,7 @@
   "framing": "headroom",
   "watermark": "moving",
   "story": "card",
-  "hero_px": 128,
+  "hero_px": 152,
   "giant_mono": false,
   "pages": [
    [
@@ -46,16 +46,21 @@
     "#1c43bd",
     "#fff6e9"
    ]
-  ]
+  ],
+  "room": "#b3671d",
+  "backdrop": true,
+  "lockup": true,
+  "script": "GreatVibes-Regular.ttf",
+  "accents": true
  },
  "hero": "big",
  "pace": {
   "scene_seconds": [
-   1.8,
-   4
+   1.6,
+   3.4
   ],
   "hidden": 0.5,
-  "designed_per_30s": 7,
+  "designed_per_30s": 10,
   "graphics_per_30s": 4,
   "photos_per_30s": 3
  },
@@ -68,7 +73,6 @@
   "callout",
   "sticker_speaker",
   "phone_frame",
-  "freeze_frame",
   "card_orbit",
   "photo_wall",
   "chart_grow",
@@ -92,7 +96,6 @@
   "callout": "Introducing who someone or something is ('the podcast guy', 'the founder'): a label with a line pointing.",
   "sticker_speaker": "'I', 'this is me', introducing themselves, or 'look at this': a white sticker outline round the speaker. Once.",
   "phone_frame": "Talking about recording, a clip, a reel or the camera: the speaker inside a phone with REC and a timer.",
-  "freeze_frame": "'Freeze', 'that moment', a before and after: the picture becomes a snapshot. Once.",
   "card_orbit": "2 to 4 results, styles or examples shown together as cards.",
   "photo_wall": "Several real things named and then summed up: their photos land together. Needs 3 brolls.",
   "chart_grow": "Followers, money or results going up or down: the chart draws itself.",
@@ -117,7 +120,6 @@
    "callout",
    "sticker_speaker",
    "phone_frame",
-   "freeze_frame",
    "card_orbit",
    "photo_wall",
    "chart_grow",
@@ -154,24 +156,28 @@
    "calendar",
    "steps",
    "photo_steps",
-   "source"
-  ]
+   "lower", "done", "marker", "compare", "funnel", "stars", "equation", "stamp"]
  },
  "never": [
   "a frame or REC marks over the whole video",
   "a second accent colour",
   "walls of repeated type",
   "shaking or repeated zooms on the face",
-  "plain captions for more than one scene in a row"
+  "plain captions for more than one scene in a row",
+  "the speaker tinted or repainted",
+  "the speaker frozen into a snapshot",
+  "a blank screen with floating windows"
  ],
  "swap": [
   "whip",
+  "scribble",
+  "wordwall",
   "flash",
   "pop",
   "morph",
   "peel",
   "liquid",
-  "strips"
+  "strips", "blink", "clock", "blocks", "slash"
  ],
  "cover": [
   "wipe",
@@ -209,5 +215,31 @@
   "habit",
   "routine",
   "work"
- ]
+ ],
+ "fill": {
+  "avatar_timeline": 14,
+  "sticker_speaker": 16,
+  "phone_frame": 14,
+  "card_orbit": 16,
+  "chart_grow": 14,
+  "scribble_circle": 16,
+  "paper_cutout": 20,
+  "chalkboard": 14,
+  "clipboard_note": 14,
+  "sky_world": 12,
+  "number_flip": 10,
+  "giant_word": 16,
+  "pixel_block_text": 8,
+  "callout": 7,
+  "tape_label": 6,
+  "typewriter": 5,
+  "script_accent": 8
+ },
+ "again": {
+  "paper_cutout": 2,
+  "giant_word": 2,
+  "scribble_circle": 2
+ },
+ "hook": "giant_word",
+ "photo_scene": "taped_photo"
 }

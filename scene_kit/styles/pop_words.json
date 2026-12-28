@@ -1,0 +1,88 @@
+{
+ "name": "pop_words",
+ "title": "Pop words",
+ "use_for": "Energetic reels with numbers, value, growth, offers and calls to act.",
+ "look": "Bright footage. A big white word under a thin line, lower left. Numbers count up, light leaks between scenes.",
+ "calm": true,
+ "themes": [
+  "acid"
+ ],
+ "learned_from": {
+  "videos": [
+   "REF-3"
+  ],
+  "match": 1.0,
+  "cuts_per_10s": 4.3
+ },
+ "brand": {
+  "captions": "pop",
+  "accent": "#3dffa0",
+  "ink": "#101217",
+  "paper": "#f7f7f5",
+  "grade": "natural",
+  "caps": false,
+  "close_up": "chest",
+  "framing": "headroom",
+  "giant_mono": false,
+  "giant_colour": "#3dffa0",
+  "hero_px": 132,
+  "script": "GreatVibes-Regular.ttf"
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   1.4,
+   3.0
+  ],
+  "hidden": 0.45,
+  "designed_per_30s": 3,
+  "graphics_per_30s": 1,
+  "photos_per_30s": 4
+ },
+ "only": [
+  "story_scene",
+  "giant_word"
+ ],
+ "when": {
+  "story_scene": "A place, thing, amenity, building or activity is named: the real picture fills the frame, the caption over it.",
+  "giant_word": "A number, a year or the one hook word, huge behind the head. Once or twice."
+ },
+ "prefer": {
+  "templates": [
+   "story_scene",
+   "giant_word"
+  ],
+  "graphics": [
+   "stat",
+   "bars",
+   "progress",
+   "lower"
+  ]
+ },
+ "swap": [
+  "leak",
+  "editorial",
+  "whip",
+  "flash"
+ ],
+ "cover": [
+  "wipe"
+ ],
+ "reveal": [
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 2,
+ "sfx": "soft",
+ "words": [],
+ "hook": "story_scene",
+ "never": [
+  "a coloured background page or a cut-out speaker on paper",
+  "diagrams, lists or cards that decorate without explaining",
+  "a dark or tinted picture of the speaker",
+  "text on the speaker's face",
+  "the same text twice",
+  "a photo as a small card"
+ ],
+ "direction": "This is a real-footage reel. The speaker stays natural and full frame for most of it, with short captions low on the chest. Whenever a line names a place, a thing, an amenity, a building, work being done or a result, cut to a full-screen photo of it (story_scene plus a broll). Keep scenes short. No decoration: a graphic only for a real number or a real rise. Show every spoken number large, with a stat graphic."
+}

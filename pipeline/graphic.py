@@ -31,6 +31,14 @@ KINDS = dict(
     book="a book standing upright: title is the book's name, items[0] the author. Use when a book is named",
     post="a social post card, slightly tilted: title is who posted it, items[0] the short text of the post, value the likes or views as spoken ('900 views'). Use when a post, tweet or caption is quoted",
     dashboard="2 or 3 small result cards side by side, each a figure with a label (items like '67% reach', '22s watch time'). Use for results, a case study, before and after in numbers",
+    done="a round tick that draws itself, with a short label under it (title: 'Problem solved'). Use when something gets solved, finished, fixed or approved",
+    marker="a sentence in large letters where a marker stroke runs behind its key words (title is the sentence, items[0] the words of it to mark). Use for the one line the viewer must remember",
+    compare="two cards side by side, the old way fading back and the new way lit (items: the weak one, then the strong one; title optional names the strong side, e.g. 'Aiden'). Use for before and after, others and us",
+    funnel="3 or 4 bands narrowing from top to bottom, each with a short label (items, widest first). Use for a funnel, many becoming few, leads becoming customers",
+    stars="five stars that fill up to `value` (1 to 5), title a short label. Use for a rating, a review, how good something is",
+    equation="two things that add up to a third (items: first, second, result). Use when the speaker says that A and B together give C",
+    stamp="a statement card that gets stamped: title is the statement, bad true stamps it MYTH, else FACT. Use when a belief is called wrong or true",
+    lower="a name card: title is the person's or product's name ('Aiden'), items[0] a few words on what it is ('AI agent'). Use when someone or something is introduced by name",
     button="a call-to-action button that a cursor clicks (title is the button's text: 'Book a call', 'Comment EDIT'). Use when the speaker tells the viewer to click, comment, follow or sign up",
     folders="2 or 3 folders stacked at an angle, each with a label on its tab (items). Use for projects, files, clients' work, things kept in order",
     frames="three moments of this video shown as upright video cards, each with a small label under it (items: 3 labels, e.g. views or titles). Use when the speaker talks about their videos, posts, content or examples of their work",
@@ -59,18 +67,22 @@ def choose(wanted, words):
     for g in sorted(wanted, key=lambda g: g["word"]):
         kind, i = g.get("kind"), g["word"]
         items = [" ".join(str(x).split())[:34] for x in g.get("items") or [] if str(x).strip()][:6 if g.get("kind") in ("tags", "logos") else 4]
-        need = dict(flow=2, bars=2, checklist=2, versus=2, cards=1, alerts=2, tiers=2, tags=3, slider=2, chat=2, nodes=3, hexes=2, steps=2, swatches=2, fan=3, post=1, dashboard=2, folders=2, frames=3, logos=2, faces=3, thumbs=2, photo_steps=2).get(kind, 0)
+        need = dict(flow=2, bars=2, checklist=2, versus=2, compare=2, funnel=3, equation=3, cards=1, alerts=2, tiers=2, tags=3, slider=2, chat=2, nodes=3, hexes=2, steps=2, swatches=2, fan=3, post=1, dashboard=2, folders=2, frames=3, logos=2, faces=3, thumbs=2, photo_steps=2).get(kind, 0)
         if kind not in KINDS or not 0 <= i < len(words) or words[i].start - last_t < GAP or (kind == last_kind and kind not in MANY) or used.get(kind, 0) >= MANY.get(kind, 2):
             continue
         if kind == "price" and not number(g.get("value")) and "0" not in str(g.get("value")):
             continue
         if kind in ("timer", "calendar", "people") and not 1 <= number(g.get("value")) <= dict(timer=999, calendar=31, people=10)[kind] or kind == "call" and not str(g.get("title") or "").strip():
             continue
-        if kind in ("nodes", "steps", "prompt", "source", "book", "post", "button") and not str(g.get("title") or "").strip() or kind == "steps" and not 1 <= number(g.get("value")) <= 20:
+        if kind in ("nodes", "steps", "prompt", "source", "book", "post", "button", "lower", "done", "marker", "stamp") and not str(g.get("title") or "").strip() or kind == "steps" and not 1 <= number(g.get("value")) <= 20:
             continue
         if kind == "stepper" and not (2 <= (number((g.get("items") or ["3"])[0]) or 3) <= 6 and 0 <= number(g.get("value")) <= (number((g.get("items") or ["3"])[0]) or 3)):
             continue
         if kind == "ring" and not 1 <= number(g.get("value")) <= 100 or kind == "profile" and not (number(g.get("value")) > 0 and str(g.get("title") or "").strip()):
+            continue
+        if kind == "stars" and not 1 <= number(g.get("value")) <= 5:
+            continue
+        if kind == "marker" and not (items and items[0].lower() in " ".join(str(g.get("title") or "").split())[:44].lower()):
             continue
         if len(items) < need or (kind in ("stat", "dots", "progress") and not str(g.get("value") or "").strip()) or (kind == "search" and not str(g.get("title") or "").strip()) or (kind == "stat" and str(g.get("value")).strip() in ("0", "1")):
             continue

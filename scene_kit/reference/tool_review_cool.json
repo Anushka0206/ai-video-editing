@@ -41,29 +41,13 @@
    "seen_in": "B06",
    "when": "The speaker lists what they did or what they offer: they become a card and the points line up under it."
   },
-  "freeze_frame": {
-   "seen_in": "B06 B03",
-   "when": "'Back in the day', 'look at this moment', a before and after: the picture becomes a framed snapshot. Once."
-  },
   "spotlight_dim": {
    "seen_in": "B19 B06",
    "when": "The quiet honest line or the sign-off: the room goes dark around the speaker."
   },
-  "duotone_wash": {
-   "seen_in": "B03 B06",
-   "when": "The low point or a hard turn ('but it just wasn't working', 'I can't give it back'): the picture goes one colour. Once."
-  },
   "phone_steps": {
    "seen_in": "B02",
    "when": "A step of a tutorial that is built up part by part ('white background, grid, texture, shadow'): a screen fills in piece by piece."
-  },
-  "stack_cards": {
-   "seen_in": "B28",
-   "when": "What was tried or what was done, 2 to 4 short lines on a dark page ('putting out content', 'spending on ads')."
-  },
-  "ui_world": {
-   "seen_in": "B28",
-   "when": "Results or parts of a system shown as app windows ('targeting, messaging, retention')."
   },
   "card_orbit": {
    "seen_in": "B28 B04",
@@ -84,6 +68,10 @@
   "typewriter": {
    "seen_in": "B19",
    "when": "A sentence that sums up the lesson, a search or a message typed out."
+  },
+  "paper_cutout": {
+   "seen_in": "B19 B06",
+   "when": "The turn of the talk or an announcement ('but', 'that is why'): the speaker cut out on a clean page."
   }
  },
  "always": {
@@ -102,7 +90,6 @@
   "alerts": "B04 B28 B06 payments and messages dropping in",
   "profile": "B06 the profile card with followers",
   "dashboard": "B28 result cards",
-  "source": "B02 the YouTube tutorial card",
   "frames": "B06 three videos with their views",
   "bars": "B28 the glass bar chart",
   "ring": "B28 64%",
@@ -119,7 +106,8 @@
   "flow": "B02 step to step",
   "prompt": "tools and commands",
   "post": "B06 a post with its views",
-  "search": "a search typed out"
+  "search": "a search typed out",
+  "lower": "A name card when someone or something is introduced (from the HyperFrames registry)."
  },
  "left_out": {
   "arc_text": "Not seen in these seven reels.",
@@ -152,7 +140,6 @@
   "orbit": "Not seen in these seven reels.",
   "outline_echo": "Not seen in these seven reels.",
   "outline_fill": "Not seen in these seven reels.",
-  "paper_cutout": "Paper and torn edges belong to bold and creator; these reels are glass and light.",
   "phone_comments": "Not seen in these seven reels.",
   "phone_frame": "Not seen in these seven reels.",
   "pixel_block_text": "Pixel type is the creator style's.",
@@ -171,6 +158,10 @@
   "text_window": "Not seen in these seven reels.",
   "tiny_speaker_big_word": "Not seen in these seven reels.",
   "type_spread": "Not seen in these seven reels.",
-  "type_stack": "Not seen in these seven reels."
+  "type_stack": "Not seen in these seven reels.",
+  "freeze_frame": "It froze the speaker in an odd pose.",
+  "duotone_wash": "It painted the speaker in one colour; only the background may be tinted.",
+  "ui_world": "A mostly blank screen with a few windows looked empty and reused.",
+  "stack_cards": "Numbered cards with one word each looked basic; the list diagram does this better."
  }
 }

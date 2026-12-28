@@ -128,7 +128,7 @@ def test_missing_key_falls_back(ai, rules, keywords, monkeypatch):
 
 
 @pytest.mark.parametrize("provider, url, off", [
-    ("openrouter", "https://openrouter.ai/api/v1/chat/completions", {"reasoning": {"effort": "none"}}),
+    ("openrouter", "https://openrouter.ai/api/v1/chat/completions", {"reasoning": {"effort": "low"}}),
     ("deepseek", "https://api.deepseek.com/chat/completions", {"thinking": {"type": "disabled"}})])
 def test_request_format(monkeypatch, provider, url, off):
     """Check the exact request against a fake server answer; no network."""

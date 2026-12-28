@@ -5,7 +5,7 @@ from pathlib import Path
 from .schema import ROOT
 
 FOLDER = ROOT / "assets" / "sound"
-WHOOSH, HIT = ("whip", "through", "liquid", "strips", "wipe", "bars", "circle", "slide_up", "shutter", "tear", "morph", "peel"), ("punch", "pop", "glitch", "flash", "pixel", "zoom_through", "tilt")
+WHOOSH, HIT = ("whip", "through", "liquid", "strips", "wipe", "bars", "circle", "slide_up", "shutter", "tear", "morph", "peel", "clock", "slash", "spin"), ("punch", "pop", "glitch", "flash", "pixel", "zoom_through", "tilt", "blocks")
 GAP, MOST, LEVEL = .4, 28, dict(whoosh=.3, hit=.34, pop=.26, riser=.22)
 
 

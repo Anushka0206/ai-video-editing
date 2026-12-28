@@ -38,16 +38,20 @@
   "framing": "headroom",
   "hero_px": 118,
   "giant_mono": false,
-  "watermark": "moving"
+  "watermark": "moving",
+  "room": "#7f8690",
+  "backdrop": true,
+  "lockup": true,
+  "accents": true
  },
  "hero": "big",
  "pace": {
   "scene_seconds": [
-   2.5,
-   5
+   1.8,
+   3.8
   ],
   "hidden": 0.35,
-  "designed_per_30s": 6,
+  "designed_per_30s": 9,
   "graphics_per_30s": 5,
   "photos_per_30s": 2
  },
@@ -59,15 +63,12 @@
   "echo_stack",
   "paper_cutout",
   "sticker_speaker",
-  "halftone_speaker",
   "strike_replace",
   "scribble_circle",
   "doodle_boil",
   "selection_box",
   "callout",
   "phone_frame",
-  "ui_world",
-  "stack_cards",
   "phone_steps",
   "framework",
   "chart_grow",
@@ -86,15 +87,12 @@
   "echo_stack": "A phrase stressed as the lesson ('all your 20 hooks'): stacked behind the head.",
   "paper_cutout": "The hook or a turning line: the speaker cut out on the cream page with the yellow glow, words beside them.",
   "sticker_speaker": "'This is you', 'the mistake you are making': the speaker as a white-edged sticker. Once.",
-  "halftone_speaker": "A line about the old way or what everyone does. Once.",
   "strike_replace": "A myth and then the real answer: the words crossed out and replaced.",
   "scribble_circle": "One number or word the viewer must notice: circled by hand in yellow.",
-  "doodle_boil": "A playful aside: a hand-drawn yellow line or sparks round the speaker. Once.",
+  "doodle_boil": "ONLY in a talk that is itself fun, funny or playful (a joke, a party, a game, kids): hand-drawn sparks round the speaker. Never in a serious talk about business, money, work or advice. Once.",
   "selection_box": "One exact term being defined ('service page'): the word inside corner brackets.",
   "callout": "Naming one brand, tool or thing: a small chip with a thin line.",
   "phone_frame": "Only when the talk is about the feed, a reel or scrolling: the speaker inside a phone.",
-  "ui_world": "2 to 4 websites, apps or profiles named in a row: windows flying past.",
-  "stack_cards": "2 to 4 short items or findings in a row: numbered cards on the cream page.",
   "phone_steps": "The parts of a page or profile named one by one: the paper phone fills up.",
   "framework": "A thing and its parts, two pages compared, a structure: the paper diagram.",
   "chart_grow": "Something rises or falls, a share of a total: the chart draws itself on paper.",
@@ -114,15 +112,12 @@
    "echo_stack",
    "paper_cutout",
    "sticker_speaker",
-   "halftone_speaker",
    "strike_replace",
    "scribble_circle",
    "doodle_boil",
    "selection_box",
    "callout",
    "phone_frame",
-   "ui_world",
-   "stack_cards",
    "phone_steps",
    "framework",
    "chart_grow",
@@ -144,7 +139,6 @@
    "progress",
    "cards",
    "stat",
-   "source",
    "steps",
    "alerts",
    "versus",
@@ -161,23 +155,28 @@
    "thumbs",
    "frames",
    "faces",
-   "photo_steps"
-  ]
+   "photo_steps",
+   "lower", "done", "marker", "compare", "funnel", "stars", "equation", "stamp"]
  },
  "never": [
   "any accent colour but yellow",
   "script, serif or curved type",
   "a frame, a border or REC marks over the video",
   "the speaker shrunk into a card",
-  "magazine covers, chalkboards, neon, gold letters"
+  "magazine covers, chalkboards, neon, gold letters",
+  "the speaker tinted or repainted",
+  "the speaker frozen into a snapshot",
+  "a blank screen with floating windows"
  ],
  "swap": [
   "pop",
+  "scribble",
+  "leak",
   "flash",
   "liquid",
   "morph",
   "strips",
-  "whip"
+  "whip", "blink", "clock", "blocks", "slash"
  ],
  "cover": [
   "wipe",
@@ -195,5 +194,32 @@
  "words": [],
  "loose": true,
  "house": true,
- "icon_scenes": false
+ "icon_scenes": false,
+ "fill": {
+  "paper_cutout": 20,
+  "sticker_speaker": 16,
+  "doodle_boil": 16,
+  "scribble_circle": 16,
+  "phone_frame": 12,
+  "phone_steps": 14,
+  "framework": 14,
+  "chart_grow": 14,
+  "split_screen": 16,
+  "giant_word": 18,
+  "echo_stack": 8,
+  "selection_box": 8,
+  "callout": 7,
+  "strike_replace": 6,
+  "kinetic_words": 6,
+  "tape_label": 5,
+  "typewriter": 4,
+  "font_wave": 4
+ },
+ "again": {
+  "paper_cutout": 2,
+  "giant_word": 2,
+  "scribble_circle": 2,
+  "split_screen": 2
+ },
+ "hook": "giant_word"
 }

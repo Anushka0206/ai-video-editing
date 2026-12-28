@@ -33,10 +33,6 @@
    "seen_in": "B25",
    "when": "Talking about recording, a clip, a reel or the camera: the speaker inside a phone with REC and a timer."
   },
-  "freeze_frame": {
-   "seen_in": "B25",
-   "when": "'Freeze', 'that moment', a before and after: the picture becomes a snapshot. Once."
-  },
   "card_orbit": {
    "seen_in": "B25",
    "when": "2 to 4 results, styles or examples shown together as cards."
@@ -145,6 +141,7 @@
   "tiny_speaker_big_word": "Not seen in these four reels.",
   "type_spread": "Not seen in these four reels.",
   "type_stack": "Not seen in these four reels.",
-  "ui_world": "Not seen in these four reels."
+  "ui_world": "Not seen in these four reels.",
+  "freeze_frame": "It froze the speaker in an odd pose."
  }
 }

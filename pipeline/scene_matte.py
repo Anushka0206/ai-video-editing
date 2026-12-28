@@ -51,10 +51,22 @@ class Matte:
             outside = solid.copy()
             cv2.floodFill(outside, None, (0, 0), 2)
             a = np.maximum(a, (outside[1:-1, 1:-1] == 0).astype(np.float32))
+        else:
+            a = a * near_speaker(a)
         if self.old is not None and self.old.shape == a.shape:  # hold on to the last matte where little changed
             a += self.cfg["temporal"] * np.exp(-np.abs(a - self.old) / self.cfg["alpha_delta"]) * (self.old - a)
         self.old = a
         return cv2.GaussianBlur(cv2.resize(a, (w, h), interpolation=cv2.INTER_LINEAR), (0, 0), 1.2)
+
+
+def near_speaker(a, least=.15, margin=9):
+    """1 around the speaker's shape and around any other large one (a raised hand cut off by the frame), 0 on loose patches of the room."""
+    n, ids, stats, _ = cv2.connectedComponentsWithStats((a > .5).astype(np.uint8))
+    if n < 2:
+        return np.ones_like(a)
+    areas = stats[1:, cv2.CC_STAT_AREA]
+    keep = np.isin(ids, 1 + np.flatnonzero(areas >= areas.max() * least)).astype(np.uint8)
+    return cv2.dilate(keep, np.ones((margin, margin), np.uint8)).astype(np.float32)  # the soft edge stays
 
 
 def under(img, back, alpha):
@@ -109,7 +121,7 @@ def collage(img, box, amount, border=12, zoom=1.6, floor=None, colour=False):
     out = (img.astype(np.float32) * (1 - .4 * min(1.0, amount * 2))).astype(np.uint8) if colour else grey(img, min(1.0, amount * 2))  # colour: the picture only dims, as in the barsol reels
     floor = floor or H - 24
     # (height on the face, part of the face width, part of its height, where the piece goes, widest it may be, lean)
-    for at_, part_w, part_h, (px, py), most, lean in ((.38, .86, .22, ((x0 + x1) / 2 - wide * .28, y0 - tall_ * .28), .7, -4), (.78, .56, .2, ((x0 + x1) / 2 + wide * .34, y1 + tall_ * .2), .46, 5)):
+    for at_, part_w, part_h, (px, py), most, lean in ((.32, .9, .24, ((x0 + x1) / 2 - wide * .28, y0 - tall_ * .28), .7, -4), (.78, .56, .2, ((x0 + x1) / 2 + wide * .34, y1 + tall_ * .2), .46, 5)):
         cx, cy = (x0 + x1) / 2, y0 + at_ * tall_
         cw, ch = max(8, round(wide * part_w)), max(8, round(tall_ * part_h))
         crop = cv2.getRectSubPix(img, (cw, ch), (float(cx), float(cy)))
@@ -136,3 +148,63 @@ def grey(img, amount):
     g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
     g = np.clip((g - 128) * 1.12 + 128, 0, 255).astype(np.uint8)
     return cv2.addWeighted(img, 1 - amount, cv2.merge([g, g, g]), amount, 0)
+
+
+class Room:
+    """The light of a style (brand.room): walls and furniture go dark and take one colour, the speaker keeps their own colours.
+    This is what makes the reels of one maker look alike whatever room the video was shot in."""
+
+    def __init__(self, colour, W, H, x=.5, y=.33):
+        w, h = W // 2, H // 2
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        fall = .16 + .84 * np.exp(-(((xx - w * x) / (w * .62)) ** 2 + ((yy - h * y) / (h * .36)) ** 2))
+        g = np.arange(256, dtype=np.float32) / 255
+        self.walls = np.clip((.07 + .93 * g ** 1.3) * 255, 0, 255).astype(np.uint8)
+        self.who = np.clip(255 * g ** 1.16, 0, 255).astype(np.uint8)
+        self.tint = cv2.merge([np.clip(fall * int(colour[k:k + 2], 16), 0, 255).astype(np.uint8) for k in (5, 3, 1)])
+        low = np.clip((np.arange(H, dtype=np.float32) / H - .62) / .38, 0, 1) * .6
+        self.floor = cv2.merge([np.repeat((255 * (1 - low)).astype(np.uint8)[:, None], W, 1)] * 3)
+
+    def __call__(self, img, alpha, world=None):
+        h, w = img.shape[:2]
+        small = cv2.LUT(cv2.cvtColor(cv2.resize(img, (w // 2, h // 2), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY), self.walls)
+        back = cv2.resize(cv2.multiply(cv2.cvtColor(small, cv2.COLOR_GRAY2BGR), self.tint, scale=1 / 255), (w, h), interpolation=cv2.INTER_LINEAR)
+        if world is not None:  # a photograph stands where the wall was
+            back = world
+        a = cv2.resize(alpha, (w // 2, h // 2), interpolation=cv2.INTER_AREA)
+        a = cv2.GaussianBlur(np.clip((cv2.erode(a, np.ones((3, 3), np.uint8)) - .12) / .8, 0, 1), (0, 0), .8)  # a little inside the edge: no bright line of the old wall
+        near = np.clip((cv2.GaussianBlur(a, (0, 0), 4.5) - .5) * 2.4, 0, 1)  # near the edge the speaker catches the light of the room
+        a, near = (cv2.resize(x, (w, h), interpolation=cv2.INTER_LINEAR) for x in (a, near))
+        deep = cv2.LUT(img, self.who)
+        who = cv2.blendLinear(deep, cv2.multiply(deep, back, scale=1 / 120), near, 1 - near)
+        return cv2.multiply(cv2.blendLinear(who, back, a, 1 - a), self.floor, scale=1 / 255)
+
+
+class Backdrop:
+    """A photograph behind the speaker, filling the frame, as the reference reels place them into a cinema or a street:
+    black and white with the colour of the style's light, dark enough that the speaker stays first, slowly pushing in."""
+
+    def __init__(self, path, colour, W, H):
+        img = cv2.imdecode(np.fromfile(str(path), np.uint8), cv2.IMREAD_COLOR)
+        h, w = img.shape[:2]
+        k = max(W / w, H * .8 / h)  # fills the width; a wide photo stands behind head and shoulders, its foot fades into the dark
+        img = cv2.resize(img, (max(W, round(w * k)), round(h * k)), interpolation=cv2.INTER_CUBIC)
+        x = (img.shape[1] - W) // 2
+        img = img[:H, x:x + W]
+        g = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
+        g = np.clip((g - .5) * 1.18 + .5, 0, 1) * .72
+        tint = np.float32([int(colour[k:k + 2], 16) for k in (5, 3, 1)])
+        tint = tint / max(1.0, tint.max()) * 255
+        col = .45 * tint + .55 * 255
+        pic = g[..., None] * col
+        fade = np.clip((pic.shape[0] - np.arange(pic.shape[0], dtype=np.float32)) / (pic.shape[0] * .3), 0, 1)[:, None, None]
+        self.img = np.zeros((H, W, 3), np.uint8)
+        under = tint * .1
+        self.img[:] = under
+        self.img[:pic.shape[0]] = np.clip(pic * fade + under * (1 - fade), 0, 255).astype(np.uint8)
+        self.W, self.H = W, H
+
+    def __call__(self, progress):
+        k = 1.04 + .07 * min(1.0, max(0.0, progress))
+        m = np.float32([[k, 0, (1 - k) * self.W / 2], [0, k, (1 - k) * self.H * .32]])
+        return cv2.warpAffine(self.img, m, (self.W, self.H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)

@@ -1,4 +1,4 @@
-.card_orbit{background:radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--accent) 26%,var(--ink)),var(--ink) 72%)}
+.card_orbit{background:radial-gradient(ellipse at 50% 34%,color-mix(in srgb,var(--accent) 26%,#0c0809),#0c0809 72%)}
 .costage{position:absolute;left:0;top:240px;width:1080px;height:760px;perspective:1900px}
 .coring{position:absolute;left:250px;top:30px;width:580px;height:720px;transform-style:preserve-3d}
 .cocard{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:30px;border-radius:44px;background:var(--paper);color:var(--ink);box-shadow:0 40px 90px -30px #000;border-bottom:16px solid var(--accent);backface-visibility:hidden}

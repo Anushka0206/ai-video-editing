@@ -4,6 +4,7 @@ import os
 import numpy as np
 
 from . import hinglish, proofread
+from . import sarvam
 from .media import probe, run
 from .schema import ROOT, Timing, read_json, write_json
 
@@ -107,12 +108,23 @@ def transcribe(video, language=None):
         return WhisperModel(str(folder), device="cpu", compute_type="int8", cpu_threads=8)
 
     hinglish_here = (HINGLISH / "model.bin").exists()
-    model = None if language == "hi" and hinglish_here else open_model(MODEL)
+    api_key = sarvam.key()
+    model = None if language == "hi" and (hinglish_here or api_key) else open_model(MODEL)
     audio = sound(video)
     names = ", ".join(proofread.my_words()) or None  # the speaker's own names and terms (config/my_words.txt)
     language = language or model.detect_language(audio)[0]
     language = "hi" if language == "ur" else language  # spoken Hindi is often taken for Urdu, which would come in another script
     prompt = PUNCTUATED.get(language)
+    if language == "hi" and api_key:  # Sarvam reads Hindi and Hinglish; any problem leaves the job to the models on this computer
+        try:
+            found = sarvam_words(video, audio, api_key)
+            if found:
+                print("        Sarvam speech model", flush=True)
+                return dict(video=video.name, language="hi", words=found)
+            print("        Sarvam found no words, so the local model is used", flush=True)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            print(f"        Sarvam did not answer ({getattr(e, 'code', None) or type(e).__name__}), so the local model is used", flush=True)
+        model = model or (None if hinglish_here else open_model(MODEL))
     if language == "hi" and hinglish_here:
         model = None  # one model in memory at a time
         model, prompt = open_model(HINGLISH), None  # a Devanagari example would push it back to Devanagari
@@ -126,6 +138,22 @@ def transcribe(video, language=None):
     if not words:
         raise SystemExit(f"no speech was found in {video.name}")
     return dict(video=video.name, language=info.language, words=words)
+
+
+def sarvam_words(video, audio, api_key):
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    speech = [(s["start"] / 16000, s["end"] / 16000) for s in get_speech_timestamps(audio, VadOptions(min_silence_duration_ms=300))]
+    return tidy(sarvam.words(audio, speech, api_key, proofread.my_words()), probe(video)["duration"])
+
+
+def tidy(found, limit):
+    """In order, no overlap, inside the video."""
+    words = []
+    for w in found:
+        start = max(w["start"], words[-1]["end"] if words else 0)
+        if start < limit:
+            words.append(dict(w, start=round(start, 3), end=round(min(limit, max(w["end"], start + .05)), 3)))
+    return words
 
 
 def load(video, language=None, again=False):

@@ -32,21 +32,47 @@
   "ink": "#f7efe8",
   "framing": "headroom",
   "giant_lead": true,
-  "story": "card",
+  "story": "full",
   "collage": "colour",
   "ring": "body",
-  "watermark": "moving"
+  "watermark": "moving",
+  "accent": "#c4111c",
+  "room": "#8a0d16",
+  "hero_px": 172,
+  "cutout_pages": true,
+  "pages": [
+   [
+    "#f1ece8",
+    "#150405",
+    "#a50d17"
+   ],
+   [
+    "#6d0a12",
+    "#fff5f1",
+    "#ffffff"
+   ],
+   [
+    "#14090a",
+    "#fff5f1",
+    "#c4111c"
+   ]
+  ],
+  "on_accent": "#fff5f1",
+  "backdrop": true,
+  "lockup": true,
+  "script": "GreatVibes-Regular.ttf",
+  "accents": true
  },
- "hero": null,
+ "hero": "big",
  "pace": {
   "scene_seconds": [
-   1.5,
-   3.5
+   1.3,
+   2.8
   ],
   "hidden": 0.5,
-  "designed_per_30s": 8,
-  "graphics_per_30s": 2,
-  "photos_per_30s": 2
+  "designed_per_30s": 11,
+  "graphics_per_30s": 4,
+  "photos_per_30s": 3
  },
  "only": [
   "arc_text",
@@ -63,11 +89,8 @@
   "tiny_speaker_big_word",
   "paper_cutout",
   "clone_trio",
-  "face_collage",
-  "halftone_speaker",
   "spotlight_dim",
   "story_scene",
-  "cinema_screen",
   "playing_cards",
   "headline_wall",
   "card_orbit",
@@ -92,11 +115,8 @@
   "tiny_speaker_big_word": "A time marker or a chapter opening ('month one', 'when to stop'): the speaker small on white under one giant word.",
   "paper_cutout": "An announcement or the turn of the argument: the speaker cut out alone on white.",
   "clone_trio": "Several roles or options the speaker plays ('the writer, the editor, the director'): copies of the speaker side by side.",
-  "face_collage": "A demand for attention or a strong reaction ('none are showing you', 'look'): eyes and mouth pasted large. Once.",
-  "halftone_speaker": "'Already', the past, what everyone else does: the picture in printed dots. Once.",
   "spotlight_dim": "A secret, a confession, 'here is the truth': the room goes dark, light on the face.",
   "story_scene": "A scene of the story in another time or place ('an old city', 'a shop with 39% off', 'a museum'): the picture fills the frame.",
-  "cinema_screen": "An audience, a show, being watched.",
   "playing_cards": "Roles, choices, chances, 'pick one'.",
   "headline_wall": "News, 'everyone said', a public claim: newspaper strips with the key word as headline.",
   "card_orbit": "2 to 4 pieces of work, reels or examples shown as cards in 3D.",
@@ -122,8 +142,6 @@
    "tiny_speaker_big_word",
    "paper_cutout",
    "clone_trio",
-   "face_collage",
-   "halftone_speaker",
    "spotlight_dim",
    "story_scene",
    "cinema_screen",
@@ -152,23 +170,37 @@
    "logos",
    "stat",
    "faces",
-   "photo_steps"
-  ]
+   "photo_steps",
+   "versus",
+   "flow",
+   "checklist",
+   "nodes",
+   "bars",
+   "progress",
+   "cards",
+   "lower", "done", "marker", "compare", "funnel", "stars", "equation", "stamp"]
  },
  "never": [
   "yellow, blue or gold accents",
-  "glass diagrams and paper wireframes",
   "long plain speaker scenes",
   "a frame, a border or REC marks over the video",
-  "the same type treatment twice in a row"
+  "the same type treatment twice in a row",
+  "a line with only small captions",
+  "pink or pale red",
+  "a bright daylight room",
+  "the speaker tinted or repainted",
+  "the speaker frozen into a snapshot",
+  "a blank screen with floating windows"
  ],
  "swap": [
   "whip",
+  "editorial",
+  "wordwall",
   "tear",
   "liquid",
   "tilt",
   "flash",
-  "peel"
+  "peel", "blink", "clock", "blocks", "slash"
  ],
  "cover": [
   "circle",
@@ -184,6 +216,39 @@
  "showpieces": 8,
  "sfx": "sharp",
  "icon_scenes": false,
- "direction": "Edit like the barsol reels. Change the picture every 2 to 3 seconds, and each time let the words do something different: bend over the head, stand tall and red behind it, lie on the floor, wrap round the speaker, turn into script. Step into a story world wherever the talk paints one. Only red, white and black.",
- "words": []
+ "direction": "Edit like the barsol reels: the room is dark red, only dark red, white and black exist. Every line gets its own treatment, never a plain caption line, and scenes are 1.3 to 2.8 seconds, so a 30 second talk has 12 to 15 treatments and a 60 second talk twice as many. Mix them: about 4 motion graphics in 30 seconds (a drawn comparison, steps lighting up, a number counting, a call, a calendar), 4 to 5 scenes where the SPEAKER or the ROOM changes (cut out on a white or red page, copies of the speaker, one spotlight), 3 to 4 drawn or photographed worlds that fill the frame (a cinema, a newspaper wall, playing cards, cards turning in space, 2 to 4 brolls of real places), and at most 4 to 5 scenes of moving type (one tall word behind the head, a phrase bent over the head, words round the speaker, one heavy 3D word). Never two type scenes in a row when another tool fits, never the same treatment twice in a row.",
+ "words": [],
+ "fill": {
+  "paper_cutout": 26,
+  "clone_trio": 20,
+  "spotlight_dim": 16,
+  "headline_wall": 18,
+  "playing_cards": 18,
+  "card_orbit": 18,
+  "orbit": 18,
+  "giant_word": 22,
+  "ring_text": 14,
+  "arc_text": 14,
+  "script_accent": 10,
+  "floor_text": 10,
+  "extruded_word": 12,
+  "type_stack": 9,
+  "kinetic_words": 7,
+  "tiny_speaker_big_word": 10,
+  "tape_label": 5,
+  "side_text": 4,
+  "ribbon_text": 4
+ },
+ "again": {
+  "giant_word": 2,
+  "arc_text": 2,
+  "ring_text": 2,
+  "paper_cutout": 2,
+  "spotlight_dim": 2,
+  "clone_trio": 1
+ },
+ "photos": "world",
+ "icons": false,
+ "hook": "giant_word",
+ "hero_full": "big"
 }
