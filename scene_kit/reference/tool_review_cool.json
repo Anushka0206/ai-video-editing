@@ -162,6 +162,13 @@
   "freeze_frame": "It froze the speaker in an odd pose.",
   "duotone_wash": "It painted the speaker in one colour; only the background may be tinted.",
   "ui_world": "A mostly blank screen with a few windows looked empty and reused.",
-  "stack_cards": "Numbered cards with one word each looked basic; the list diagram does this better."
+  "stack_cards": "Numbered cards with one word each looked basic; the list diagram does this better.",
+  "word_lockup": "belongs to the clean word-pop and cinematic promo styles",
+  "photo_cards": "belongs to the cinematic promo style",
+  "top_photo": "belongs to the gold headline style",
+  "icon_orbit": "belongs to the gold headline style",
+  "label_box": "belongs to the earthy style",
+  "question_marks": "belongs to the earthy style",
+  "money_rain": "belongs to the earthy style", "line_art": "belongs to the earthy style"
  }
 }

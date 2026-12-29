@@ -16,7 +16,7 @@ T.giant_word = (box, s) => {
   el("scrim", box);
   if (b) {
     if (back) el("shade", back);
-    const g = giant(b, h, s, B.giant_colour || "#f6fff4");
+    const g = giant(b, h, s, { emerald: "#5ff2bd", royal: "#8fc4ff", coral: "#ff9a93", violet: "#d3b3ff" }[s.caption_colour] || B.giant_colour || "#f6fff4");
     const first = s.groups[0] && s.groups[0].lines[0];
     const lead = first ? first.words.filter(w => w.start < h.at).slice(0, 3) : [];  // only what is said before the word
     if (B.giant_lead && lead.length) {  // a small slanted lead-in lies on the top edge of the word

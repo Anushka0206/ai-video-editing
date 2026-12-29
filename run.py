@@ -23,7 +23,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from pipeline import ai_director, analyse, compose, edit_mode, fill_templates, make_plan, qc, render, rulebook, scene_theme, scene_video, schema, segment, transcribe
+from pipeline import ai_director, analyse, archway, compose, edit_mode, fill_templates, make_plan, qc, render, rulebook, scene_theme, scene_video, schema, segment, transcribe
 from pipeline.schema import ROOT, read_json, write_json
 
 
@@ -78,7 +78,7 @@ def enhance_picture(video):
     if not (better.exists() and better.stat().st_mtime > video.stat().st_mtime):
         try:  # its own process: its errors end only itself
             step("0 enhance picture", subprocess.run, [sys.executable, str(ROOT / "tools" / "enhance" / "enhance.py"), "--video", str(video), "--out", str(better),
-                 "--tools", "denoise", *(["stabilize"] if read_json(ROOT / "scene_kit" / "brand.json").get("stabilize") else [])], check=True)  # stabilising is off unless brand.json asks for it: on the owner's footage it added shake
+                 "--tools", "denoise", "bars", *(["stabilize"] if read_json(ROOT / "scene_kit" / "brand.json").get("stabilize") else [])], check=True)  # stabilising is off unless brand.json asks for it: on the owner's footage it added shake
         except (subprocess.CalledProcessError, OSError) as e:
             print(f"        picture could not be enhanced, the original is used ({e})")
             better.unlink(missing_ok=True)
@@ -141,6 +141,8 @@ def main():
         print("       ", " ".join(w.text for w in timing.words))
 
     rules = schema.load_rules()
+    if a.mode == "scenes" and a.look == "archway":  # a style with its own engine; the scene styles are untouched
+        return archway.run(a, rules, step, analyse_cached, schema.load_ai, schema.load_env, schema.Timing)
     if a.mode == "scenes":
         return scene_video.run(a, rules, step, analyse_cached, schema.load_ai, schema.load_env, schema.Timing)
     if a.encode:

@@ -136,7 +136,7 @@ def apply(cut, plan, bad, words, kit):
         a, b = plan["scenes"][k]["first"], plan["scenes"][k]["last"]
         for scene in cut.scenes:
             if scene.first <= b and scene.last >= a:
-                cut.avoid += [[scene.first, scene.template], *([[scene.first, "diagram"], [scene.first, "photo"]] if fix.get("drop") else [])]
+                cut.avoid += [[scene.first, plan["scenes"][k].get("type", scene.template)], [scene.first, scene.template], *([[scene.first, "diagram"], [scene.first, "photo"]] if fix.get("drop") else [])]
                 scene.template = use if use in kit else scene_director.SPEAKER
         if fix.get("drop"):
             cut.graphics = [g for g in cut.graphics if not a <= g.word <= b]

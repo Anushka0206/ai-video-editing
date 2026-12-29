@@ -1,4 +1,7 @@
 """Scene mode, picture: scene cut -> typeset words, camera and transitions -> graphics (HyperFrames) + speaker (OpenCV) -> final.mp4 + QC."""
+import base64
+import colorsys
+import hashlib
 import json
 import math
 import re
@@ -16,7 +19,7 @@ import cv2
 import numpy as np
 from PIL import ImageFont
 
-from . import ai_director, beats, broll, custom, graphic, learned, light, looks, compose, media, music, qc, render, scene_director, scene_library, scene_matte, scene_rules, scene_sfx, scene_theme, scene_visuals, sound_clean
+from . import accents, features, ai_director, beats, caption_colours, broll, custom, graphic, learned, light, looks, compose, media, music, qc, render, scene_director, scene_library, scene_matte, scene_rules, scene_sfx, scene_theme, scene_visuals, sound_clean
 from .fill_templates import DEVANAGARI
 from .rulebook import CLAUSE_END, SENTENCE_END, norm
 from .schema import ROOT, QCReport, read_json, write_json
@@ -505,7 +508,20 @@ def place_chips(beats, head, W):
     return [dict(t=t, x=round(sides[k % 2]), y=round(max(200, head["top"] - .3 * hh) + (k // 2) * 186 + (k % 2) * 60), size=150) for k, t in enumerate(beats)]
 
 
-def lay_out(name, item, hero, head, band, brand, W, matte):
+def own_brand():
+    """The handle and the end logo from config/brand.json; nothing is drawn for what is left empty."""
+    f = ROOT / "config" / "brand.json"
+    got = read_json(f) if f.exists() else {}
+    out = dict(handle=str(got.get("handle") or "").strip())
+    logo = Path(str(got.get("logo") or "").strip())
+    logo = logo if logo.is_absolute() else ROOT / logo
+    if got.get("logo") and logo.is_file():
+        kind = "svg+xml" if logo.suffix.lower() == ".svg" else logo.suffix.lower().lstrip(".")
+        out["logo"] = f"data:image/{kind};base64," + base64.b64encode(logo.read_bytes()).decode()
+    return out
+
+
+def lay_out(name, item, hero, head, band, brand, W, matte, nth=0):
     """Sizes and places of a template's own elements. Measured here, because the browser may not have the fonts yet when it builds the page."""
     hh, end = head["chin"] - head["top"], item["end"]
 
@@ -520,7 +536,26 @@ def lay_out(name, item, hero, head, band, brand, W, matte):
             return top, [low, SAFE_BOTTOM] if SAFE_BOTTOM - low >= 120 else [round(top + tall), max(band[1], round(top + tall) + 130)]
         return top, band
 
-    if name in ("giant_word", "chapter_number"):
+    if name == "word_lockup":
+        text = hero[0]["text"].strip(".,!?")
+        parts = text.split()
+        if len(text) > 10 and len(parts) > 1:  # a long phrase stands on two lines, so its letters stay huge
+            cut_ = min(range(1, len(parts)), key=lambda k: max(len(" ".join(parts[:k])), len(" ".join(parts[k:]))))
+            parts = [" ".join(parts[:cut_]), " ".join(parts[cut_:])]
+        else:
+            parts = [text]
+        px = round(min(320, 960 / max(1, max(map(len, parts))) / .58))
+        tall, room = px * len(parts), 120 if hero[0].get("lead", True) else 0
+        hair = head["top"] - .3 * (head["chin"] - head["top"])  # the face box starts at the forehead: the hair is higher
+        top = max(SAFE_TOP + room, hair - tall + .22 * px)  # only the foot of the word goes behind the hair
+        low = head["found"] and hair - top < .6 * px  # too little room above: the word stands on the chest, in front
+        low = low or (brand.get("lockup") == "gold" and nth % 2 == 1)  # every second headline lies on the chest
+        if low:
+            px = min(px, 190)
+            top = min(head["chin"] + 190, SAFE_BOTTOM - px * len(parts) - 230)
+        hero[0].update(text="\n".join(parts), px=px, top=round(top))
+        item.update(matte=not low, front=low, **(dict(band=safe([round(top + px * len(parts)) + 20, round(top + px * len(parts)) + 220])) if low else {}))
+    elif name in ("giant_word", "chapter_number"):
         number, h = name == "chapter_number", hero[0]
         texts = [h["text"]] if number else [w["text"] for w in h["words"]][:3]
         lines = [dict(text=t, px=fit(t.upper(), "display", brand, 860 if number else 930, 900)) for t in texts]
@@ -531,7 +566,7 @@ def lay_out(name, item, hero, head, band, brand, W, matte):
             total = 1100
         centre = head["top"] - hh * .3 if number else head["top"] + hh * .3  # a number rises from behind the head, a word stands behind the face
         h.update(lines=lines, top=round(max(60, centre - total / 2)), x=round(head["x"]), y=round(head["y"]), r=round(hh * .9))
-        item.update(matte=True, outline=True, mono=not number and brand.get("giant_mono", True))  # a style may keep the picture in colour behind its giant word
+        item.update(matte=True, outline=brand.get("giant_outline", True), mono=not number and brand.get("giant_mono", True))  # a style may keep the picture in colour behind its giant word
         if not number:  # most of the word must stand clear of the head
             room = head["top"] - .15 * hh - 90
             if room >= 210:
@@ -735,15 +770,60 @@ def lay_out(name, item, hero, head, band, brand, W, matte):
             h.update(y=round(top + k * 196), px=fit(h["text"], "big", brand, 600, 76))
 
 
+GOLD = "#f2c318"  # the headline colour of the owner's reference reel
+
+
+def video_accent(seen):
+    """The reference's gold comes first: its letters have a dark edge, so only a picture that is nearly all gold hides it. Else the colour that suits this picture best."""
+    if scene_theme.closeness(dict(accent=GOLD), seen) <= .9:
+        return GOLD
+    hues, centres = np.array(seen["hues"]), np.arange(36) * 10 + 5
+    crowd = lambda h: float(hues[np.abs((centres - h + 180) % 360 - 180) <= 40].sum() / max(hues.sum(), 1e-6))
+    free = min(range(0, 360, 10), key=lambda h: crowd(h) + (.15 if 260 <= h <= 350 else 0) + min(abs(h - 45), 360 - abs(h - 45)) / 3600)  # empty in the picture, not a party pink, nearer gold if equal
+    return "#" + "".join(f"{round(c * 255):02x}" for c in colorsys.hsv_to_rgb(free / 360, .72, .95))
+
+
+def archive_photo(path):
+    """A picture from the open archives: often a leaflet or an old print, never an advertisement's own shot."""
+    note = Path(path).with_suffix(".json")
+    return note.is_file() and str(read_json(note).get("licence", "")).lower() not in ("pexels", "pixabay", "coverr", "pixabay content license", "pexels license")
+
+
+def readable_accent(wanted, fallback):
+    """The director's colour, kept bright and clear enough to read as lettering. Anything that is not #rrggbb gives the style's own."""
+    text = str(wanted or "").strip()
+    if len(text) != 7 or text[0] != "#" or any(c not in "0123456789abcdefABCDEF" for c in text[1:]):
+        return fallback
+    h, s, v = colorsys.rgb_to_hsv(*(int(text[i:i + 2], 16) / 255 for i in (1, 3, 5)))
+    s = min(s, .9) if s < .15 else min(max(s, .4), .9)  # a near-white or grey stays neutral, a colour stays a colour
+    return "#" + "".join(f"{round(c * 255):02x}" for c in colorsys.hsv_to_rgb(h, s, max(v, .78)))
+
+
 def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, beats=()):
     """matte: a cutout of the speaker will be made, so graphics may stand behind them. beats: moments of the music, for scene changes to land on."""
     kit, sets = scene_director.templates(), scene_theme.themes()
     look = looks.get(cut.look)
     strict = bool(look.get("only"))  # a style learned from the reference reels: its look is kept exactly, the director does not redesign it
+    if look.get("accents"):
+        cut = accents.add(cut, words, [n for n in kit if n in look["only"] and (matte or "matte" not in kit[n].get("needs", ()))])
+        if look.get("features"):  # a named feature is shown, not only said
+            cut = features.apply(cut, words, kit)
+        if matte and look.get("lockups"):
+            cut = accents.lockups(cut, words)
     if look.get("calm"):  # only the speaker and the few tools of a clean reel: no white pages, no decorations
-        cut = cut.model_copy(update=dict(visuals=[], scenes=[x if x.template in ("speaker_title", *look["only"]) else x.model_copy(update=dict(template="speaker_title")) for x in cut.scenes]))
+        kept = [x if x.template in ("speaker_title", *look["only"]) else x.model_copy(update=dict(template="speaker_title")) for x in cut.scenes]
+        if "story_scene" in look["only"]:
+            for k, x in enumerate(kept):
+                named = any(x.first <= b.word <= x.last for b in cut.brolls or [])
+                beside = any(0 <= j < len(kept) and kept[j].template == "story_scene" for j in (k - 1, k + 1))
+                if k and named and x.template == "speaker_title" and not beside and [x.first, "story_scene"] not in (cut.avoid or []):
+                    kept[k] = x.model_copy(update=dict(template="story_scene"))
+        cut = cut.model_copy(update=dict(visuals=[], scenes=kept))
     own = {} if strict else custom.design(cut.design, sets)  # in the older styles what the director chose wins over the editing style
     brand = {**read_json(KIT / "brand.json"), **sets.get(cut.theme, sets[scene_theme.DEFAULT]), **look.get("brand", {}), **{k: v for k, v in own.items() if k != "theme"}}
+    if brand.get("accent_by_director"):  # one accent for the whole video, chosen by the director to suit the picture
+        picked = video_accent(scene_theme.look(faces, shots))  # the director gave none: the reference's gold, or a colour made from this picture
+        brand["accent"] = readable_accent((cut.design or {}).get("accent"), picked)
     turn = lambda own, every: tuple(own) if strict and own else tuple(dict.fromkeys([*(own or ()), *every]))  # the style's own take turns; the older styles add every other one after them
     swaps_of = tuple(x for x in turn(look.get("swap"), SWAP) if x not in SHAKY)
     covers_of, reveals_of = turn(look.get("cover"), COVER), turn(look.get("reveal"), REVEAL)
@@ -784,7 +864,7 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
         lift, card_spot, roomy, picture = 0, None, False, next((b for b in cut.brolls if s.first <= b.word <= s.last), None)
         if m.get("alone"):  # the template owns the whole picture: no photo card, diagram or icon on top
             picture = None
-        if picture and not m["fullscreen"] and not s.quote:
+        if picture and not m["fullscreen"] and not s.quote and name not in ("photo_cards", "top_photo"):
             path, credit, note = broll.find(picture.subject, fetch, picture.query, picture.kind)
             if path and matte and brand.get("backdrop"):  # the owner does not want small photo cards: the speaker is put into the photo
                 behind_, path = (str(path), credit), None
@@ -802,9 +882,28 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
             warnings += [note] if note else []
         if name in ("story_scene", "taped_photo") and not clip:  # the picture given for this scene becomes the frame's picture
             photo = broll.find(picture.subject, fetch, picture.query, picture.kind)[0] if picture else None
+            if photo and brand.get("lockup") == "earthy":  # a still stock picture as the whole frame looked cheap: her own footage or the speaker
+                photo = None
             if not photo:
-                warnings.append(f"{begin:.1f} s: no picture for {name}, so the words are shown on a plain ground")
-                name = "fullscreen_text"
+                calm = bool(look.get("calm"))  # the reference reels have no plain page: the speaker stays
+                warnings.append(f"{begin:.1f} s: no picture for {name}, so " + ("the speaker stays" if calm else "the words are shown on a plain ground"))
+                name = "speaker_title" if calm else "fullscreen_text"
+                m = kit[name]
+        shots_ = []
+        if name in ("photo_cards", "top_photo"):
+            for b in [b for b in cut.brolls if s.first <= b.word <= s.last][:3]:
+                found = broll.find(b.subject, fetch, b.query, b.kind)[0]
+                if found and not (brand.get("lockup") == "earthy" and archive_photo(found)):
+                    shots_.append((str(found), b.subject, words[b.word].start))
+            moving = None
+            if not shots_ and brand.get("lockup") == "earthy" and picture:  # no photo arrived: show a video of it instead
+                moving = broll.find_clip(picture.subject, fetch, picture.query, picture.kind)[0]
+            if moving:
+                name, clip = "story_scene", moving
+                m = kit[name]
+            elif not shots_:
+                warnings.append(f"{begin:.1f} s: no picture for {name}, so the speaker stays")
+                name = "speaker_title"
                 m = kit[name]
         wall = []
         if name == "photo_wall":  # the pictures already found for this video, the nearest ones first
@@ -868,10 +967,10 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
             band, max_w = [max(170, round(head["y"] - 380)), round(head["y"] + 380)], column["width"] - 40
         band = safe(band)
         last = s.quote.first - 1 if s.quote else s.last
-        look = None if m.get("visual") is False or m.get("alone") or card_spot or spot_g or behind_ else next((v for v in cut.visuals or [] if s.first <= v.word <= s.last and (v.icon == scene_visuals.NUMBER or "number" not in v.icon)), None)
-        digits = scene_visuals.number(words[look.word].text) if look and look.icon == scene_visuals.NUMBER else None
+        icon = None if m.get("visual") is False or m.get("alone") or card_spot or spot_g or behind_ else next((v for v in cut.visuals or [] if s.first <= v.word <= s.last and (v.icon == scene_visuals.NUMBER or "number" not in v.icon)), None)
+        digits = scene_visuals.number(words[icon.word].text) if icon and icon.icon == scene_visuals.NUMBER else None
         echo = bool(m.get("echo")) and not strict  # the reference styles never show the same words twice, large and again as captions
-        skip = (set() if echo else {w["i"] for h in hero for w in h["words"]}) | ({look.word} if digits else set())
+        skip = (set() if echo else {w["i"] for h in hero for w in h["words"]}) | ({icon.word} if digits else set())
         says = said_by(drawing, s, words) if spot_g and drawing else set()  # the owner's rule: the same text is never shown twice
         skip |= says
         if spot_g and drawing and not echo:  # nor is a phrase the diagram shows set large again in the captions
@@ -917,19 +1016,32 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
             item["groups"].append(dict(first=g[0]["idx"][0], lines=[dict(style=l["style"], accent=l["accent"], px=l["px"],
                                   words=[dict(i=k, text=show(words[k].text), start=words[k].start) for k in l["idx"]]) for l in g]))
         if hero:
-            lay_out(name, item, hero, head, band, brand, W, matte)
+            lay_out(name, item, hero, head, band, brand, W, matte, sum(x.get("type") == "word_lockup" for x in scenes))
             item["hero"] = hero
             if item.get("front"):
                 item["groups"] = []
                 for g in make_groups(s.first, last, SimpleNamespace(emphasis=[]) if echo else s, words, item["band"], brand, skip, max_w) if last >= s.first else []:
                     item["groups"].append(dict(first=g[0]["idx"][0], lines=[dict(style=l["style"], accent=l["accent"], px=l["px"],
                                           words=[dict(i=k, text=show(words[k].text), start=words[k].start) for k in l["idx"]]) for l in g]))
-        if name == "green_screen":
-            item["matte"] = True  # it has no large words, so lay_out() is not called for it
+        if name in ("green_screen", "line_art", "money_rain"):
+            if name == "money_rain" and brand.get("lockup") == "earthy" and matte:  # real notes fall behind the speaker
+                rain = broll.find_clip("Rupee notes", fetch, "indian rupee notes falling", "photo")[0]
+                if rain:
+                    item["rain"] = str(rain)
+            item["matte"] = bool(matte)  # it has no large words, so lay_out() is not called for it
         if m.get("world"):
             item["world"] = True
         if photo:
             item["photo"] = str(photo)
+        if name == "top_photo":
+            item.update(matte=True, front=False, shots=dict(pics=[shots_[0][0]], items=[dict(h=round(max(640, min(900, head["chin"] + 60))))]))
+        if name == "photo_cards":  # beside and above the head, behind the cut-out speaker
+            hair = head["top"] - .3 * (head["chin"] - head["top"])
+            y = round(max(SAFE_TOP + 20, hair - 300))
+            spots = {1: [(250, max(SAFE_TOP + 20, round(hair - 400)), 580, 420, -2)], 2: [(30, y, 430, 380, -5), (620, y + 70, 430, 380, 5)],
+                     3: [(30, y + 120, 390, 340, -6), (660, y + 150, 390, 340, 6), (340, SAFE_TOP + 10, 400, 300, 0)]}[len(shots_)]
+            item.update(matte=True, front=False, shots=dict(pics=[p for p, _, _ in shots_], items=[dict(x=x, y=top, w=w, h=h, tilt=tilt, label=label, at=round(max(begin + .05, at - .1), 3))
+                                                                                                    for (x, top, w, h, tilt), (_, label, at) in zip(spots, shots_)]))
         if clip:
             item["clip"] = str(clip)
             item.pop("world", None)  # the page stays clear: the clip is under it
@@ -973,15 +1085,15 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
         if name == "doodle_boil":
             wide = head["r"] - head["l"]
             item["doodle"] = dict(left=round(head["l"] - .2 * wide), right=round(head["r"] + .2 * wide), top=round(max(230, head["top"] - .25 * (head["chin"] - head["top"]))), eye=round(head["y"]))
-        if look:
-            item["visual"] = dict(word=look.word, icon=look.icon, at=round(max(begin + .1, words[look.word].start - .08), 3), out=end)
+        if icon:
+            item["visual"] = dict(word=icon.word, icon=icon.icon, at=round(max(begin + .1, words[icon.word].start - .08), 3), out=end)
             if digits:
                 item["visual"].update(digits=digits, px=round(min(430, 860 / (width(digits, "big", brand) + .05 * len(digits)))))
-            elif look.icon.startswith("emoji:"):
+            elif icon.icon.startswith("emoji:"):
                 item["visual"].update(emoji=True)
             else:
-                curated = scene_visuals.index().get(look.icon)
-                item["visual"].update(paths=scene_visuals.paths(look.icon) if curated else scene_library.paths(look.icon), motion=curated["motion"] if curated else "pop")
+                curated = scene_visuals.index().get(icon.icon)
+                item["visual"].update(paths=scene_visuals.paths(icon.icon) if curated else scene_library.paths(icon.icon), motion=curated["motion"] if curated else "pop")
         pics = None
         if spot_g and drawing.kind in graphic.PICTURES:  # a diagram made of pictures: only the items whose picture exists are shown
             how, need = graphic.PICTURES[drawing.kind]
@@ -1003,11 +1115,14 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
             item.update(shrink=ROOM, cardbox=list(ROOM["box"]), max_zoom=1.0, roomy=True)
         if lift:
             item["lift"] = lift
-        if card_spot:
+        if card_spot and not look.get("calm"):
             at = max(begin + .1, words[picture.word].start - .08)
             at = max(begin + .1, min(at, end - 1.7))  # long enough to be seen
             item["broll"] = dict(src=str(path), whole=picture.kind == "name", label=picture.subject.title(), credit=credit, at=round(at, 3), out=round(min(end, at + 3.6), 3),
                                  **{k: card_spot[k] for k in ("x", "y", "w", "h")})
+        for k in ("caption_colour", "caption_letters", "caption_look"):  # what the director chose for this scene's captions
+            if getattr(s, k):
+                item[k] = getattr(s, k).strip().lower()
         if s.quote:
             card = [dict(i=k, text=words[k].text, start=words[k].start) for k in range(s.quote.first, s.quote.last + 1)]
             letters = sum(len(w["text"]) + 1 for w in card)
@@ -1027,7 +1142,20 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
     covers = reveals = swaps = 0  # the transitions take turns, the style's own first
     if brand.get("captions"):  # the captions of the reference reels: a few words at a time, two lines, low on the chest
         for s in scenes:
-            caption_chunks(s, face_at(heads, s["start"] + .01))
+            if s["type"] == "word_lockup" and s.get("hero"):
+                pick = next((x.lettering for x in cut.scenes if x.first == s.get("first")), "")
+                s["lettering"] = pick if pick in ("italic", "script") else ""
+                lockup_lead(s, under=brand.get("lockup") == "gold")
+            if brand["captions"] == "word":
+                one_word_captions(s, face_at(heads, s["start"] + .01), stacked=brand.get("motion") == "reveal")
+            else:
+                caption_chunks(s, face_at(heads, s["start"] + .01), low=brand["captions"] == "gold")
+        if brand["captions"] == "gold":  # hand-written, heavy gold, gold label: the second line changes its lettering in turn
+            looks_ = dict(script=0, highlight=1, chip=2, underline=3, lockup=4, stack=5)
+            for k, (s, g) in enumerate((s, g) for s in scenes for g in s["groups"] if g.get("duo")):
+                g["v"] = looks_.get(s.get("caption_look"), (4, 1, 0, 3, 4, 2, 5)[k % 7])
+                if g["v"] == 5 and sum(len(line["words"]) for line in g["lines"]) > 3:
+                    g["v"] = 4  # a stack of more than three words would run out of its band
     seen_exits = []
     for i, s in enumerate(scenes):
         nxt = scenes[i + 1] if i + 1 < len(scenes) else None
@@ -1113,7 +1241,78 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
                 matte=cutout, zooms=[z.model_dump() | dict(t=words[z.word].start, text=words[z.word].text) for z in cut.zooms], warnings=warnings, beat_cuts=on_beat)
 
 
-def caption_chunks(s, head):
+def lockup_lead(s, under=False):
+    """The words said just before the huge word lie over it, so they leave the running captions: nothing is shown twice."""
+    first = min(w["i"] for w in s["hero"][0]["words"])
+    flat = [w for g in s["groups"] for line in g["lines"] for w in line["words"]]
+    lead = [w for w in flat if w["i"] < first][-3:]
+    while lead and sum(len(w["text"]) + 1 for w in lead) > 20:
+        lead = lead[1:]
+    s["lead"] = lead
+    taken = {w["i"] for w in lead}
+    if under:  # this style also writes a short line under the huge word
+        last = max(w["i"] for w in s["hero"][0]["words"])
+        tail = [w for w in flat if w["i"] > last][:2]
+        if tail and sum(len(w["text"]) + 1 for w in tail) <= 18:
+            h = s["hero"][0]
+            s["tail"], s["tail_top"] = tail, round(h["top"] + h["px"] * (h["text"].count("\n") + 1) * 1.02)
+            taken |= {w["i"] for w in tail}
+    for g in s["groups"]:
+        for line in g["lines"]:
+            line["words"] = [w for w in line["words"] if w["i"] not in taken]
+        g["lines"] = [line for line in g["lines"] if line["words"]]
+    s["groups"] = [g for g in s["groups"] if g["lines"]]
+
+
+NEVER_BIG = set("they them their we us our you your don't dont while even just will with this that then there here before after into from have has can let at is are the and or but so to of for how what when who why".split())
+
+
+def one_word_captions(s, head, stacked=False):
+    """One large word at a time at the chest; a very short word goes with the next."""
+    flat = [(w, line["style"] != "small") for g in s["groups"] for line in g["lines"] for w in line["words"]]
+    chunks, cur = [], []
+    for pair in flat:
+        cur.append(pair)
+        if len(str(pair[0]["text"]).strip(".,!?")) > 3 or len(cur) == 2:
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    if stacked:  # the reference reels: up to three words, the one that matters large, the others small above and below it
+        chunks, cur = [], []
+        for pair in flat:
+            cur.append(pair)
+            if len(cur) == 3 or str(pair[0]["text"]).rstrip().endswith((".", "?", "!", ",")):
+                chunks.append(cur)
+                cur = []
+        if cur:
+            chunks.append(cur)
+    s["groups"] = [dict(first=c[0][0]["i"], word=True, lines=[dict(style="small", accent=any(k for _, k in c), px=100, words=[w for w, _ in c])]) for c in chunks]
+    if stacked:  # as in the reference: most words small and plain; now and then one strong word, large, with the others around it, above the head
+        high = round(head["top"] - .45 * (head["chin"] - head["top"]))  # the hair starts above the face box
+        big, variant, lines = False, 0, int(s["start"] * 10)
+        for g, c in zip(s["groups"], chunks):
+            size = [(len(str(w["text"]).strip(".,!?")) + (4 if k else 0)) * (0 if norm(w["text"]) in scene_director.WEAK | scene_director.DULL | NEVER_BIG else 1) for w, k in c]
+            big = not big and max(size) >= 5 and s["type"] in ("speaker_title", "story_scene") and not s.get("graphic")  # never on top of a headline or a graphic
+            g.update(stack=size.index(max(size)) if big else -1)
+            if not big:  # a small line is designed too: its strong word takes the video's colour, on a strip or with a line under it
+                g.update(hot=size.index(max(size)) if max(size) >= 3 else len(size) - 1, mark=("colour", "strip", "line")[lines % 3])
+                lines += 1
+            if big:
+                g.update(variant="ab"[variant % 2])
+                variant += 1
+                if not s["fullscreen"] and high - 340 >= SAFE_TOP:
+                    g.update(top=high - 340, height=340)
+    if s["fullscreen"]:
+        s["band"] = [1160, 1350]
+    elif head["chin"] + 70 <= SAFE_BOTTOM - (330 if stacked else 190):
+        top = max(round(head["chin"]) + 70, 1040)
+        s["band"] = [top, top + (330 if stacked else 190)]
+    else:  # a close-up with the face low: where the two-line captions would stand, clear of the face
+        s["band"] = low_band(head, False)
+
+
+def caption_chunks(s, head, low=False):
     """Re-cuts a scene's captions into pieces of at most four words: a first line, and a second line that starts at the word that matters."""
     flat = [(w, line["style"]) for g in s["groups"] for line in g["lines"] for w in line["words"]]
     if not flat:
@@ -1121,21 +1320,35 @@ def caption_chunks(s, head):
     chunks, cur = [], []
     for word, style in flat:
         cur.append((word, style))
-        if len(cur) == 4 or str(word["text"]).rstrip().endswith((".", "?", "!", ",")):
+        if len(cur) == 5 or sum(len(str(w["text"])) + 1 for w, _ in cur) >= 20 or (len(cur) >= 3 and str(word["text"]).rstrip().endswith((".", "?", "!", ","))):
             chunks.append(cur)
             cur = []
-    if len(cur) == 1 and chunks and len(chunks[-1]) < 4:
+    if len(cur) == 1 and chunks and len(chunks[-1]) < 5:
         chunks[-1] += cur
     elif cur:
         chunks.append(cur)
     groups = []
     for c in chunks:
-        key = next((k for k, (_, style) in enumerate(c) if k and style != "small"), 0) or (0 if len(c) == 1 else len(c) - (1 if len(c) < 4 else 2))
+        key = next((k for k, (_, style) in enumerate(c) if k > 1 and style != "small"), 0) or (0 if len(c) == 1 else len(c) - (1 if len(c) < 4 else 2))
         lines = [dict(style="small", accent=False, px=60, words=[x for x, _ in c[:key]]), dict(style="serif", accent=True, px=110, words=[x for x, _ in c[key:]])]
         groups.append(dict(first=c[0][0]["i"], duo=True, lines=[line for line in lines if line["words"]]))
     s["groups"] = groups
     top = 1180 if s["fullscreen"] else min(max(round(head["chin"]) + 40, 1150), SAFE_BOTTOM - 260)
     s["band"] = [top, SAFE_BOTTOM]
+    if low:
+        s["band"] = low_band(head, s["fullscreen"])
+
+
+def low_band(head, fullscreen):
+    """Where the two caption lines stand in the reference styles: as low as Instagram's own caption area allows (above y=1440),
+    under the chin; above the head when the face itself is that low."""
+    chin = 0 if fullscreen else round(head["chin"]) + 40
+    if chin <= SAFE_BOTTOM - 270:
+        return [SAFE_BOTTOM - 270, SAFE_BOTTOM]
+    above = round(head.get("top", 0)) - 20
+    if above - 270 >= SAFE_TOP:
+        return [above - 270, above]
+    return [min(chin, SAFE_BOTTOM - 200), SAFE_BOTTOM]
 
 
 def beat_near(beats, end, earliest, latest, reach=.15):
@@ -1307,7 +1520,8 @@ def write_project(plan, folder, layer="front", preview=False):
         shutil.rmtree(project)
     (project / "assets" / "fonts").mkdir(parents=True)
     shutil.copytree(ROOT / "assets" / "vendor", project / "assets" / "vendor")
-    brand = {**plan["brand"], "display": plan["brand"].get("display") or plan["brand"]["sans"]}
+    brand = {**plan["brand"], "display": plan["brand"].get("display") or plan["brand"]["sans"], **own_brand()}
+    said_end = max((w["start"] for s in plan["scenes"] for g in s.get("groups", []) for line in g["lines"] for w in line["words"]), default=0) + .6
     for extra in ("Anybody.ttf", "PressStart2P.ttf", brand.get("script") or brand["serif"], *FACES_OF.values()):
         shutil.copy(ROOT / "assets" / "fonts" / extra, project / "assets" / "fonts")
     for key in ("sans", "serif", "hindi", "display"):
@@ -1324,15 +1538,15 @@ def write_project(plan, folder, layer="front", preview=False):
                 done = subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{plan['duration'] * (n + .5) / 3:.2f}", "-i", plan["video"], "-frames:v", "1", "-vf", "scale=-2:640", str(out_)], capture_output=True)
                 shots_ += [f"assets/broll/{out_.name}"] if not done.returncode and out_.exists() else []
             s = {**s, "graphic": {**s["graphic"], "shots": shots_}}
-        for key in ("graphic", "photo"):  # pictures of a picture diagram, or of a full-screen photo scene
-            got = s.get(key, {}).get("pics") if key == "graphic" else ([s["photo"]] if s.get("photo") else None)
+        for key in ("graphic", "photo", "shots"):  # pictures of a picture diagram, or of a full-screen photo scene
+            got = s.get(key, {}).get("pics") if key in ("graphic", "shots") else ([s["photo"]] if s.get("photo") else None)
             if got:
                 (project / "assets" / "broll").mkdir(exist_ok=True)
                 names = []
                 for n, p in enumerate(got):
                     shutil.copy(p, project / "assets" / "broll" / f"{k}_{key}{n}{Path(p).suffix}")
                     names.append(f"assets/broll/{k}_{key}{n}{Path(p).suffix}")
-                s = {**s, "graphic": {**s["graphic"], "pics": names}} if key == "graphic" else {**s, "photo": names[0]}
+                s = {**s, key: {**s[key], "pics": names}} if key in ("graphic", "shots") else {**s, "photo": names[0]}
         if s.get("wall"):
             (project / "assets" / "broll").mkdir(exist_ok=True)
             names = []
@@ -1347,7 +1561,7 @@ def write_project(plan, folder, layer="front", preview=False):
             cut_ = lifted_subject(src, project / "assets" / "broll" / f"{k}_cut.png")
             s = {**s, "broll": {**s["broll"], "src": f"assets/broll/{k}{src.suffix}", **({"cut": f"assets/broll/{k}_cut.png"} if cut_ else {})}}
         pages.append(s)
-    data = dict(brand=brand, scenes=pages, duration=plan["duration"], intro=plan.get("intro", False), end=plan.get("end"))
+    data = dict(brand=brand, said_end=said_end, scenes=pages, duration=plan["duration"], intro=plan.get("intro", False), end=plan.get("end"))
     if preview:
         data.update(camera=plan["camera"], faces=plan["faces"], fps=plan["fps"])
     data["scenes"] = [{**s, "visual": {**s["visual"], "lottie": scene_library.lottie(s["visual"]["icon"])}} if s.get("visual", {}).get("emoji") else s for s in data["scenes"]]
@@ -1503,6 +1717,7 @@ def speaker_frames(video, plan, back=None, model=None, matte=None, only=None):
     pasted = [s for s in plan["scenes"] if s.get("collage")]
 
     clips = [(s["start"], s["end"], k) for k, s in enumerate(plan["scenes"]) if s.get("clip")]
+    rains, falling = [(s["start"], s["end"], k) for k, s in enumerate(plan["scenes"]) if s.get("rain")], {}
     clip_at = lambda i: next((k for a, b, k in clips if a <= i / fps < b), None)
 
     def draw(job):
@@ -1601,6 +1816,16 @@ def speaker_frames(video, plan, back=None, model=None, matte=None, only=None):
             img = scene_matte.grey(img, grey)
         if alpha is not None:
             plain = img
+            k = next((k for a, b, k in rains if a <= t < b), None)
+            if k is not None:  # the notes of the footage, its black taken out, lie behind the speaker
+                if k not in falling:
+                    falling[k] = [clip_frames(plan["scenes"][k]["rain"], fps, W, H), None]
+                falling[k][1] = next(falling[k][0], falling[k][1])
+                notes = falling[k][1]
+                if notes is not None:
+                    notes = (notes if isinstance(notes, np.ndarray) else np.frombuffer(notes, np.uint8)).reshape(H, W, 3)
+                    solid = np.clip((notes.max(axis=2).astype(np.float32) - 22) * 6, 0, 255).astype(np.uint8)
+                    img = scene_matte.under(img, np.dstack([notes, solid]), alpha)
             if layer is not None and layer[..., 3].any():
                 img = scene_matte.under(img, layer, alpha)
             crowd = value(cam.get("clones", []), t)
@@ -1707,9 +1932,12 @@ def check(final, video, layer, plan, words, rules, sheet):
     shown += [s["visual"]["word"] for s in plan["scenes"] if s.get("visual", {}).get("digits")]
     shown += [w["i"] for s in plan["scenes"] for h in s.get("hero", []) for w in h["words"] if w["i"] not in shown]
     shown += [i for s in plan["scenes"] for i in [*s.get("graphic", {}).get("says", []), *s.get("said", [])] if i not in shown]  # a figure the diagram shows is not written again under it
+    shown += [w["i"] for s in plan["scenes"] for w in [*s.get("lead", []), *s.get("tail", [])]]  # the words lying over a huge word
     if sorted(shown) != list(range(len(words))):
         fails.append(f"{len(set(range(len(words))) - set(shown))} spoken words are missing on screen or some appear twice")
-    hidden, see_through, wide, empty = covered(plan), 0, {}, {i: not s.get("matte") for i, s in enumerate(plan["scenes"])}
+    # a video clip fills its scene through a see-through page on purpose: the clip's frames stand where the speaker would
+    hidden = [h for h, s in zip(covered(plan), [s for s in plan["scenes"] if s["fullscreen"]]) if not s.get("clip")]
+    see_through, wide, empty = 0, {}, {i: not s.get("matte") for i, s in enumerate(plan["scenes"])}
     count, edges = 0, []
     for n, alpha in enumerate(media.frames(layer, fps, 270, 480, "gray", filters="alphaextract,")):
         t, count = n / fps, n + 1
@@ -1857,7 +2085,14 @@ def run(a, rules, step, analyse_cached, load_ai, load_env, Timing):
         look, look_note = looks.choose(words, a.video.name, cfg, ai_director.call_api, getattr(a, "look", None))
         from . import scene_look
         sheets = scene_look.frames_sheets(a.video, words, faces.duration, out / "frames.jpg") if cfg and cfg.get("see_frames") else []
-        cut = step("3 scene director", scene_director.decide, words, shots, cfg, a.ai_mock, picture={**scene_theme.for_ai(seen, a.video.name), **({"voice": scene_look.voice(a.video, words)} if cfg else {})}, recent=scene_library.recent(a.video.name), matte=bool(model), look=look, frames=sheets)
+        kept = ROOT / "output" / "_director" / (hashlib.sha1((look + " ".join(w.text for w in words)).encode()).hexdigest()[:16] + ".json")
+        saved = scene_director.SceneCut.model_validate(read_json(kept)) if cfg and kept.exists() else None
+        if saved:
+            print("        scene director: the answer of the last, unfinished run is used again (no AI cost)")
+        cut = saved or step("3 scene director", scene_director.decide, words, shots, cfg, a.ai_mock, picture={**scene_theme.for_ai(seen, a.video.name), **({"voice": scene_look.voice(a.video, words)} if cfg else {})}, recent=scene_library.recent(a.video.name), matte=bool(model), look=look, frames=sheets)
+        if cfg and cut.source == "ai":
+            kept.parent.mkdir(parents=True, exist_ok=True)
+            write_json(kept, cut.model_dump())
         cut.warnings += [look_note] if look_note else []
         colours = looks.get(look).get("themes") or []
         clear = [n for n in colours if scene_theme.closeness(scene_theme.themes()[n], seen) <= scene_theme.CLOSE]
@@ -1873,7 +2108,7 @@ def run(a, rules, step, analyse_cached, load_ai, load_env, Timing):
         if not a.no_ai and not a.ai_mock:
             load_env()
             key = load_ai()
-        mood = music.mood_of([w.text for w in words], key if key and key["enabled"] else None)
+        mood = looks.get(cut.look).get("music") or music.mood_of([w.text for w in words], key if key and key["enabled"] else None)
         track = music.pick(mood)
     moments = []
     if track and read_json(KIT / "brand.json").get("beat_cuts"):
@@ -1908,6 +2143,8 @@ def run(a, rules, step, analyse_cached, load_ai, load_env, Timing):
         print("scenes:", out / "scenes.json", "\nEdit it if you like, then render it with --scenes-file")
         return 0
     plan["video"] = str(a.video)  # the page may show moments of this same video
+    caption_colours.paint(plan, a.video)  # each caption takes the colours that stand out on what is behind it
+    write_json(out / "scene_plan.json", plan)
     layers = step("5 graphics (HyperFrames)", graphics, plan, out, rules)
     layer = layers["front"]
     final = out / "final.mp4"
@@ -1923,6 +2160,9 @@ def run(a, rules, step, analyse_cached, load_ai, load_env, Timing):
         scene_theme.remember(a.video.name, plan["theme"])
         if cut.look:
             looks.remember(a.video.name, cut.look)
+        if not a.plan_only and not a.scenes_file:
+            for done in (ROOT / "output" / "_director").glob("*.json"):
+                done.unlink()  # this video is made: the next one is planned afresh
         scene_library.remember(a.video.name, [s["visual"]["icon"] for s in plan["scenes"] if "visual" in s and s["visual"]["icon"] != "number"])
     print("\nQC:", "PASSED, now watch the video once yourself" if report.passed else "FAILED")
     for f in report.failures:

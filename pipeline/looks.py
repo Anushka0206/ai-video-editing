@@ -87,6 +87,9 @@ def choose(words, video, cfg=None, call=None, wanted=None):
     looks = every()
     if wanted in looks:
         return wanted, None
+    mine = next((n for n, k in looks.items() if k.get("auto")), None)  # the owner's choice for Auto: one editing quality for every video
+    if mine:
+        return mine, None
     keep = 0 if len(looks) < 4 else max(len(looks) - FRESH, min(len(looks) - 1, 2))  # this many of the latest styles are blocked; with only a few styles what is said decides alone
     used = recent()[-keep:] if keep > 0 else []
     open_ = {n: k for n, k in looks.items() if n not in used} or looks

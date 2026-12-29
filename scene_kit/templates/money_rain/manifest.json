@@ -1,0 +1,10 @@
+{
+ "name": "money_rain",
+ "use_for": "Bank notes drift down behind the speaker. Use for one line about money, rent, EMI or investment.",
+ "fullscreen": false,
+ "seconds": [0.8, 5],
+ "band": [985, 1425],
+ "styles": ["big"],
+ "under_face": true,
+ "visual": false, "needs": ["matte"]
+}

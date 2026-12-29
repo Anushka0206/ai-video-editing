@@ -5,6 +5,7 @@ def test_own_clip_wins_and_a_name_never_gets_a_stock_clip(tmp_path, monkeypatch)
     monkeypatch.setattr(broll, "FOLDER", tmp_path)
     monkeypatch.setattr(broll, "CACHE", tmp_path / "cache")
     monkeypatch.setenv("COVERR_API_KEY", "")
+    monkeypatch.setenv("PEXELS_API_KEY", "")
     monkeypatch.setenv("PIXABAY_API_KEY", "")
     (tmp_path / "swimming-pool.mp4").write_bytes(b"x")
     assert broll.find_clip("The swimming pool", False, "pool", "photo")[0].name == "swimming-pool.mp4"

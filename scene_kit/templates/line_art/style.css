@@ -1,0 +1,3 @@
+.lineart{position:absolute;left:110px;top:200px;width:860px;height:699px;transform-perspective:1200px;filter:drop-shadow(0 0 14px var(--brand,#1fa58a))}
+.lineart svg{display:block}
+.lineart i{position:absolute;left:40px;right:40px;height:5px;background:#fff;box-shadow:0 0 18px #fff}

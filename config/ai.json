@@ -4,11 +4,11 @@
   "providers": {
     "openrouter": {
       "url": "https://openrouter.ai/api/v1/chat/completions",
-      "model": "anthropic/claude-sonnet-5.6",
+      "model": "deepseek/deepseek-v4.1-flash-1214",
       "api_key_env": "OPENROUTER_API_KEY",
       "extra_body": {
         "reasoning": {
-          "effort": "low"
+          "effort": "medium"
         }
       }
     },
@@ -30,6 +30,13 @@
   "review": true,
   "review_rounds": 2,
   "check_photos": true,
+  "motion": {
+    "enabled": true,
+    "model": "anthropic/claude-sonnet-5.6",
+    "max_tokens": 6000,
+    "attempts": 2,
+    "extra_body": {"reasoning": {"effort": "low"}}
+  },
   "icons": true,
   "check_icons": true,
   "timeout_s": null,

@@ -1,3 +1,5 @@
 .giant{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center}
 .giant .row{display:flex;justify-content:center;align-items:center;white-space:nowrap}
 .giant_word .shade{position:absolute;inset:0;background:rgba(6,8,6,.3)}
+
+.giant_word .glead{position:absolute;left:70px;top:-62px;z-index:2;font-family:KitScript;font-size:104px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 0 4px rgba(0,0,0,.9),0 3px 18px rgba(0,0,0,.85)}

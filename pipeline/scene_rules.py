@@ -248,7 +248,7 @@ def photos_wanted(total):
 
 
 def photos_in(plan_scene):
-    return any(plan_scene.get(k) for k in ("backdrop", "broll", "photo"))
+    return any(plan_scene.get(k) for k in ("backdrop", "broll", "photo", "shots"))
 
 
 def fits_talk(name, a, b, words):

@@ -321,11 +321,35 @@ COVERR = "https://api.coverr.co/videos?"
 MOST_CLIP = 80 * 1024 ** 2
 
 
+def from_pexels_video(query, taken=()):
+    """(video bytes, credit) or None. Upright footage whose page address speaks of what was asked. Needs PEXELS_API_KEY."""
+    key = os.environ.get("PEXELS_API_KEY", "").strip()
+    if not key:
+        return None
+    found = json.loads(get("https://api.pexels.com/videos/search?" + urllib.parse.urlencode(dict(query=query, per_page=20, orientation="portrait")), {"Authorization": key}))["videos"]
+    words = set(re.findall(r"[a-z]{3,}", query.lower()))
+    for v in found:
+        if f"pe{v.get('id')}" in taken or float(v.get("duration") or 0) < 3 or not any(w[:5] in str(v.get("url", "")).lower() for w in words):
+            continue
+        sizes = sorted((f for f in v.get("video_files", []) if f.get("link") and 1280 <= (f.get("height") or 0) <= 2000), key=lambda f: f["height"])
+        if not sizes:
+            continue
+        with urllib.request.urlopen(urllib.request.Request(sizes[0]["link"], headers=AGENT), timeout=60) as r:
+            data = r.read(MOST_CLIP + 1)
+        if 1000 < len(data) <= MOST_CLIP:
+            return data, dict(subject=query, author=str((v.get("user") or {}).get("name", "Pexels"))[:40], licence="Pexels", page=v.get("url", ""), id=f"pe{v.get('id')}")
+    return None
+
+
 def own_clips():
     """{'swimming pool': path} for the video clips the user put in assets/broll."""
     if not FOLDER.is_dir():
         return {}
     return {p.stem.lower().replace("-", " ").replace("_", " "): p for p in sorted(FOLDER.iterdir()) if p.suffix.lower() in CLIPS}
+
+
+# footage that never belongs in a property advertisement
+OFF = re.compile(r"cartoon|animation|animated|character|toy|christmas|xmas|halloween|underwater|drawing|illustration|green screen|waterfall|welding|torch|aquarium|fish")
 
 
 def from_coverr(query, taken=()):
@@ -336,9 +360,9 @@ def from_coverr(query, taken=()):
     q = dict(query=query, page_size=20, urls="true", filter="is_premium:false")
     found = json.loads(get(COVERR + urllib.parse.urlencode(q), {"x-api-key": key}))["hits"]
     words = set(re.findall(r"[a-z]{3,}", query.lower()))
-    about = lambda v: " ".join([str(v.get("title", "")), str(v.get("description", "")), *map(str, v.get("tags") or [])]).lower()
+    about = lambda v: " ".join([str(v.get("title", "")), *map(str, v.get("tags") or [])]).lower()
     good = [v for v in found if v.get("id") not in taken and not v.get("is_premium") and float(v.get("duration") or 0) >= 2
-            and (v.get("urls") or {}).get("mp4") and any(x in about(v) for x in words)]
+            and (v.get("urls") or {}).get("mp4") and not OFF.search(about(v)) and sum(x in about(v) for x in words) >= min(2, len(words))]
     if not good:
         return None
     v = sorted(good, key=lambda v: not v.get("is_vertical"))[0]
@@ -354,11 +378,11 @@ def from_pixabay_video(query, taken=()):
     key = os.environ.get("PIXABAY_API_KEY", "").strip()
     if not key:
         return None
-    q = dict(key=key, q=query[:100], safesearch="true", per_page=20)
+    q = dict(key=key, q=query[:100], safesearch="true", per_page=30, video_type="film")  # filmed, not drawn
     found = json.loads(get("https://pixabay.com/api/videos/?" + urllib.parse.urlencode(q)))["hits"]
     words = set(re.findall(r"[a-z]{3,}", query.lower()))
     good = [v for v in found if f"px{v.get('id')}" not in taken and float(v.get("duration") or 0) >= 2
-            and (v.get("videos") or {}).get("medium", {}).get("url") and any(x in str(v.get("tags", "")).lower() for x in words)]
+            and (v.get("videos") or {}).get("medium", {}).get("url") and not OFF.search(str(v.get("tags", "")).lower()) and sum(x in str(v.get("tags", "")).lower() for x in words) >= min(2, len(words))]
     if not good:
         return None
     upright = lambda v: v["videos"]["medium"].get("height", 0) > v["videos"]["medium"].get("width", 0)
@@ -386,8 +410,10 @@ def find_clip(subject, fetch=None, query="", kind="name"):
     if not (config()["fetch"] if fetch is None else fetch):
         return None, None
     taken = {read_json(p).get("id") for p in CACHE.glob("*.clip.json")} if CACHE.is_dir() else set()
+    refused = CACHE.parent / "refused-clips.txt"  # one clip id a line: seen in a video and judged wrong
+    taken |= {x.strip() for x in refused.read_text(encoding="utf-8").split()} if refused.is_file() else set()
     found, note = None, None
-    for site, source in (("Coverr", from_coverr), ("Pixabay", from_pixabay_video)):
+    for site, source in (("Pexels", from_pexels_video), ("Coverr", from_coverr), ("Pixabay", from_pixabay_video)):
         if site in CLOSED:
             continue
         try:

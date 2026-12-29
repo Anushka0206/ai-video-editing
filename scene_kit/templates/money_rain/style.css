@@ -1,0 +1,4 @@
+.note{position:absolute;top:0;width:340px;height:154px;border-radius:6px;overflow:hidden;transform-perspective:900px;font-family:KitRound;box-shadow:0 22px 34px -14px rgba(0,0,0,.55)}
+.note svg{display:block}
+.note i{position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 50%,rgba(0,0,0,.16) 66%,transparent 80%)}
+.note.d0{filter:blur(2.5px) brightness(.9)}

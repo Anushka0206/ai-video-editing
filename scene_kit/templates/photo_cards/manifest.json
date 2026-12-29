@@ -1,0 +1,11 @@
+{
+ "name": "photo_cards",
+ "use_for": "Real photos of the features being named float in around and behind the speaker, each with a small white label. Use when one line names two or three real estate features, places or deliverables ('3D images, videos and walkthroughs', 'gym, pool and clubhouse'). Give one broll for each of those words, inside this scene.",
+ "fullscreen": false,
+ "seconds": [1.0, 7],
+ "band": [985, 1425],
+ "styles": ["big"],
+ "under_face": true,
+ "visual": false,
+ "needs": ["matte"]
+}

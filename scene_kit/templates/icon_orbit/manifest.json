@@ -1,0 +1,12 @@
+{
+ "name": "icon_orbit",
+ "use_for": "A cream squared card: app icons circle one big headline. Use for a line about digital marketing, social media, being online. 1 emphasis of 1 to 2 words.",
+ "fullscreen": true,
+ "world": true,
+ "seconds": [1.2, 5],
+ "band": [1320, 1440],
+ "styles": ["big"],
+ "under_face": false,
+ "visual": false,
+ "hero": "one"
+}

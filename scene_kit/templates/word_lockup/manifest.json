@@ -1,0 +1,23 @@
+{
+  "name": "word_lockup",
+  "fullscreen": false,
+  "seconds": [
+    1.0,
+    3.5
+  ],
+  "band": [
+    985,
+    1425
+  ],
+  "styles": [
+    "big",
+    "serif"
+  ],
+  "needs": [
+    "matte"
+  ],
+  "hero": "one",
+  "under_face": true,
+  "visual": false,
+  "use_for": "The key word of a line stands huge BEHIND the speaker's head, in colour, with the words said just before it lying over it: the locality, a number with its unit, the flat size, the adjective that sells, the amenity. Use it on every second or third scene. The first emphasis is the huge word: one word, two at most."
+}

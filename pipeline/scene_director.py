@@ -1,6 +1,7 @@
 """Scene mode, decisions: the AI cuts the whole transcript into scenes, picks the words to emphasise and the words to zoom on.
 It answers with word numbers only. The answer is checked, sent back once with a list of problems, and what is still wrong is repaired here."""
 import json
+import time
 import re
 from pathlib import Path
 from typing import Literal, Optional
@@ -32,6 +33,10 @@ class Scene(BaseModel):
     quote: Optional[WordSpan] = None
     text_size: str = ""  # "small" or "large": the director's choice for this line's words; "" keeps the style's size
     text_color: str = ""  # "accent" or "white"; "" keeps the style's colouring
+    caption_colour: str = ""  # the director's accent for this scene's captions: emerald, royal, coral or violet
+    caption_letters: str = ""  # "dark" or "light" lettering, from what the director sees behind the captions
+    caption_look: str = ""  # script, highlight, chip or underline
+    lettering: str = ""  # a headline's letters: tall, italic or script
     transition: str = ""  # how this scene hands over to the next one, chosen by the director
     reason: str = ""
 
@@ -146,9 +151,74 @@ def seconds(scene, words):
     return end - words[scene.first].start
 
 
+def load_answer(text):
+    """The JSON object of an answer. Text around it is ignored; lists that follow an object closed too early are added to it;
+    of two whole answers the later one, the model's correction, wins."""
+    text, decoder, out, at = text.strip(), json.JSONDecoder(), {}, 0
+    start = text.find("{")
+    if start < 0:
+        return json.loads(text)
+    value, at = decoder.raw_decode(text, start)
+    out.update(value)
+    while True:
+        rest = text[at:].lstrip(" \t\r\n,}]`")
+        if not rest:
+            return out
+        try:
+            if rest.startswith("{"):
+                value, used = decoder.raw_decode(rest)
+            elif rest.startswith('"'):
+                key, used = decoder.raw_decode(rest)
+                after = rest[used:].lstrip()
+                if not after.startswith(":"):
+                    return out
+                after = after[1:].lstrip()
+                item, more = decoder.raw_decode(after)
+                value, used = {key: item}, len(rest) - len(after) + more
+            else:
+                return out
+        except ValueError:
+            return out
+        if isinstance(value, dict):
+            out.update(value)
+        at = len(text) - len(rest) + used
+
+
+def keep_answer(reply, why):
+    """An answer that could not be read is saved, so the reason can be seen afterwards."""
+    try:
+        folder = KIT.parent / "output" / "director_bad_answers"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{time.time_ns()}.txt").write_text(f"{why}\n\n{reply}", encoding="utf-8")
+    except OSError:
+        pass
+
+
+def tidy(raw):
+    """Other names a model uses for the same things: from/to, an emphasis as two word numbers, a b-roll written inside its scene."""
+    if not isinstance(raw, dict) or not isinstance(raw.get("scenes"), list):
+        return raw
+    scenes, brolls = [], list(raw.get("brolls") or [])
+    for s in raw["scenes"]:
+        if isinstance(s, dict):
+            s = dict(s)
+            for other, name in (("from", "first"), ("to", "last")):
+                if name not in s and other in s:
+                    s[name] = s.pop(other)
+            e = s.get("emphasis")
+            if isinstance(e, list) and e and all(isinstance(x, int) for x in e):
+                s["emphasis"] = [dict(first=e[0], last=e[-1], style=s.get("style") or "big")]
+            b = s.pop("broll", None)
+            if isinstance(b, dict) and "word" in b:
+                query = str(b.get("query") or b.get("search") or "")
+                brolls.append(dict(word=b["word"], subject=b.get("subject") or " ".join(query.split()[:3]), query=query, kind=b.get("kind") or "photo"))
+        scenes.append(s)
+    return {**raw, "scenes": scenes, "brolls": brolls}
+
+
 def parse(text):
     """Bad entries inside the lists are skipped one by one, so one slip does not lose the whole answer."""
-    raw = json.loads(re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip()))
+    raw = tidy(load_answer(text))
     notes, out = [], dict(scenes=[], zooms=[], visuals=[], brolls=[], graphics=[])
     for name, model in (("scenes", Scene), ("zooms", Zoom), ("visuals", Visual), ("brolls", Broll), ("graphics", Graphic)):
         entries = raw.get(name) if isinstance(raw, dict) else None
@@ -942,6 +1012,8 @@ def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recen
     icons = cfg.get("icons", True)
     calm = bool(looks.get(look).get("calm"))  # a style of clean presenter reels: none of the rules that put an effect on every line
     guide, user = (KIT / ("guide_calm.md" if calm else "guide.md")).read_text(encoding="utf-8"), request(words, shots, kit, picture, analysis, looks.get(look))
+    if looks.get(look).get("guide"):  # what the reference reels of this style do, line by line
+        guide += "\n\n" + (KIT / looks.get(look)["guide"]).read_text(encoding="utf-8")
     best, issues, seen = None, [], list(frames)
     if seen:
         guide += "\n\nThe attached pictures show THIS video, one frame for every two seconds, in order. Each frame is marked with its time and w<number>, the word being said then. For every line, look at its frames (the face, the hands, the light, the free room) before you choose the tool and the place."
@@ -953,11 +1025,20 @@ def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recen
             except RuntimeError:
                 seen.clear()  # a model that takes no pictures still plans from the words
         return call(text, cfg, system=guide)
+    def answer(text):
+        for again in range(3):
+            reply = ask(text)
+            try:
+                return parse(reply)
+            except (ValueError, TypeError, AttributeError) as e:
+                keep_answer(reply, e)
+                if again == 2 or not calm:
+                    raise
     try:
         for attempt in range(2):
             extra = "" if best is None else ("\n\nYour previous answer:\n" + json.dumps(best.model_dump(include={"theme", "design", "effects", "scenes", "zooms", "visuals", "brolls", "graphics"}), ensure_ascii=False)
                                               + "\n\nCorrect these problems and return the complete JSON again:\n- " + "\n- ".join(issues[:25]))
-            cut, notes = parse(ask(user + extra))
+            cut, notes = answer(user + extra)
             found = problems(cut, words, kit, icons) + notes
             if cfg.get("read_first") and not calm and words[-1].end - words[0].start > 20:
                 found += [f"there is no {t} scene: the house style needs it for its transitions" for t in ("fullscreen_text", "paper_cutout") if t in kit and not looks.get(look).get("only") and not any(s.template == t for s in cut.scenes)]
@@ -972,6 +1053,8 @@ def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recen
                 break
     except (RuntimeError, ValueError, OSError, KeyError, IndexError, TypeError, AttributeError) as e:
         if best is None:
+            if calm:  # the backup rules were learned from older videos and do not look like the reference reels
+                raise RuntimeError(f"The AI director could not plan this video ({e}). Nothing was made; please start it again.") from e
             cut = by_rules(words, kit, look)
             cut.look = look
             cut.warnings.insert(0, f"AI not used ({e}); simple rules made the scenes")

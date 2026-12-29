@@ -1,0 +1,10 @@
+{
+ "name": "label_box",
+ "use_for": "The key warning or document word lands in a solid label (red for a mistake or loss, yellow for a paper or approval) with a ring drawing itself behind it. 1 emphasis of 1 to 3 words.",
+ "fullscreen": false,
+ "seconds": [0.8, 5],
+ "band": [985, 1425],
+ "styles": ["big"],
+ "under_face": true,
+ "visual": false, "hero": "one"
+}

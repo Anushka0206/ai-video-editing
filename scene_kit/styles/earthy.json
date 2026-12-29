@@ -1,0 +1,111 @@
+{
+ "name": "earthy",
+ "title": "Earthy",
+ "use_for": "The owner's five reference reels of 28 December: warm earthy headlines, warning labels, photos and footage for every place and feature.",
+ "look": "One property advertisement look: one accent colour chosen to suit this video, with white, tall capital headlines that rise letter by letter, clean captions, real footage every few seconds.",
+ "calm": true,
+ "themes": [
+  "acid"
+ ],
+ "learned_from": {
+  "videos": [
+   "Cinematic promo"
+  ],
+  "match": 1.0,
+  "cuts_per_10s": 3.3
+ },
+ "brand": {
+  "captions": "word",
+  "accent": "#e0781f",
+  "accent_by_director": true,
+  "ink": "#101217",
+  "paper": "#f7f7f5",
+  "grade": "natural",
+  "caps": false,
+  "close_up": "chest",
+  "framing": "headroom",
+  "giant_mono": false,
+  "giant_colour": "#ffd76a",
+  "hero_px": 132,
+  "script": "GreatVibes-Regular.ttf",
+  "giant_lead": true,
+  "giant_outline": false,
+  "lockup": "earthy",
+  "motion": "reveal"
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   1.2,
+   2.8
+  ],
+  "hidden": 0.65,
+  "designed_per_30s": 9,
+  "graphics_per_30s": 3,
+  "photos_per_30s": 12
+ },
+ "only": [
+  "story_scene",
+  "word_lockup",
+  "top_photo",
+  "photo_cards",
+  "label_box",
+  "money_rain",
+  "line_art",
+  "question_marks",
+  "number_flip",
+  "chart_grow",
+  "photo_wall",
+  "icon_orbit"
+ ],
+ "when": {
+  "word_lockup": "The line's key word: locality, number with unit, flat size, price, selling adjective, amenity. Huge, behind the speaker's head.",
+  "story_scene": "A real place, amenity, building or activity is named: the real clip fills the frame for about a second.",
+  "photo_cards": "A line names two or three features, places or deliverables: give one broll per word.",
+  "top_photo": "A named feature or room, shown above the speaker.",
+  "money_rain": "A line about money, price, rent, EMI or investment. At most once.",
+  "label_box": "A warning, a mistake or a document name. At most twice.",
+  "line_art": "The line names a house, tower, key or possession, location, plot or money: a see-through line graphic of it builds behind the speaker. The graphic this video should be remembered for: 1 to 3 times.",
+  "question_marks": "A real question to the viewer.",
+  "number_flip": "A figure the speaker states that deserves to be seen big.",
+  "chart_grow": "Growth, returns or rising value.",
+  "photo_wall": "Many works, projects or deliveries are spoken of.",
+  "icon_orbit": "Apps, social media, digital or online presence are named. At most once."
+ },
+ "prefer": {
+  "templates": [
+   "story_scene",
+   "word_lockup"
+  ],
+  "graphics": []
+ },
+ "swap": [
+  "whip"
+ ],
+ "cover": [
+  "wipe"
+ ],
+ "reveal": [
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 4,
+ "sfx": "soft",
+ "words": [],
+ "hook": "word_lockup",
+ "never": [
+  "a coloured background page or a cut-out speaker on paper",
+  "a dark or tinted picture of the speaker",
+  "text on the speaker's face",
+  "the same text twice",
+  "a photo as a small card",
+  "a second accent colour",
+  "a graphic that does not match the words being said"
+ ],
+ "direction": "A builder's property advertisement in one consistent look. Footage (story_scene) for every place, feature, activity or promise, one every 3 to 4 seconds. word_lockup only for the few strongest words: project or locality, a figure, the brand name. Plain captions for the rest. You choose the graphics, numbers and lettering that fit each line: one hero at a time, never for decoration.",
+ "music": "motivational",
+ "accents": true,
+ "lockups": true,
+ "guide": "guide_earthy.md",
+ "features": true
+}

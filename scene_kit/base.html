@@ -38,11 +38,28 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
 .pill{font:italic 400 166px/1 KitSerif;letter-spacing:-.03em;margin-top:26px;padding:4px 58px 30px;border-radius:140px;background:var(--accent);color:var(--ink)}
 /* the captions of the three reference reels */
 .cap-behind .scrim,.cap-pop .scrim,.cap-gold .scrim{display:none}
-.goldshade{position:absolute;left:0;bottom:0;width:1080px;height:860px;background:linear-gradient(transparent,rgba(6,8,12,.72))}
-.duo .dl{display:flex;justify-content:center;gap:.26em;white-space:nowrap;line-height:1.12;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.7)}
+.goldshade{position:absolute;left:0;bottom:0;width:1080px;height:1060px;background:linear-gradient(transparent,rgba(6,8,12,.55) 42%,rgba(6,8,12,.76))}
+.duo .dl{display:flex;justify-content:center;gap:.26em;white-space:nowrap;line-height:1.12;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85),0 4px 30px rgba(0,0,0,.8)}
 .duo .dl span{display:inline-block}
 .duo-gold .dl{font-family:KitRound;text-transform:uppercase}
-.duo-gold .dl.key{font-family:KitScript;text-transform:none;color:var(--accent);margin-top:4px}
+.duo-gold .dl.key{font-family:KitScript;text-transform:none;color:var(--accent);margin-top:14px;text-shadow:0 0 3px rgba(0,0,0,.95),0 2px 10px rgba(0,0,0,.95),0 0 26px rgba(0,0,0,.9)}
+.duo-gold .dl{paint-order:stroke fill;-webkit-text-stroke:8px var(--edge,rgba(0,0,0,.45));text-shadow:0 4px 18px var(--edge,rgba(0,0,0,.6))}
+.duo-gold .dl span{position:relative}
+.duo-gold .dl span i{position:absolute;left:-12px;right:-12px;top:-2px;bottom:-2px;border-radius:14px;background:var(--chip);z-index:-1;opacity:0;transform-origin:left center}
+.duo-gold.v3 .dl.key i{top:auto;bottom:-16px;height:12px;left:0;right:0;border-radius:6px;opacity:1}
+.duo-gold.v1 .dl.key,.duo-gold.v2 .dl.key,.duo-gold.v3 .dl.key{font-family:KitRound;text-transform:uppercase;margin-top:6px}
+.duo-gold.v2 .dl.key{color:#14110a;background:var(--accent);padding:2px 30px 6px;border-radius:18px;align-self:center;text-shadow:none;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.duo-gold.v4 .dl.top{font-family:KitScript;text-transform:none;margin-bottom:-34px;position:relative;z-index:2}
+.duo-gold.v4 .dl.key{font-family:KitTall;font-weight:900;font-stretch:125%;text-transform:uppercase;margin-top:0;-webkit-text-stroke:0;text-shadow:none;filter:drop-shadow(0 0 3px var(--edge)) drop-shadow(0 6px 14px var(--edge))}
+.duo-gold.v4 .dl.key span{background:linear-gradient(180deg,var(--g1) 18%,var(--g2) 82%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.type.duo-gold.v5{left:70px;width:940px;align-items:flex-start;text-align:left;justify-content:flex-end}
+.duo-gold.v5 .dl,.duo-gold.v5 .dl.key{flex-direction:column;align-items:flex-start;gap:0;line-height:1.02;font-family:KitRound;text-transform:uppercase;margin:0}
+.cap-gold .endcard div{background:#fff;color:#101b33}
+.cap-word .scrim{display:none}
+.cap-word .endcard div{background:#fff;color:#101b33}
+.word .wd{display:flex;justify-content:center;gap:.26em;white-space:nowrap;font-family:KitRound;font-size:128px;line-height:1.1;color:#fff;paint-order:stroke fill;-webkit-text-stroke:8px var(--edge,rgba(0,0,0,.5));text-shadow:0 4px 20px var(--edge,rgba(0,0,0,.6))}
+.word .wd.key{font-size:176px}
+.word .wd span{display:inline-block}
 .duo-behind .dl{font-family:KitMid}
 .duo-behind .dl.key{font-family:KitSerif;font-style:italic;color:var(--accent)}
 .type.duo-pop{left:70px;width:940px;align-items:flex-start;text-align:left}
@@ -66,6 +83,8 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
 .dg{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font-family:KitSans;color:#fff}
 .dg,.dg *{white-space:normal}
 .dg .bar{white-space:nowrap!important}
+.cap-word .dg .h{font-size:58px}
+.cap-word .dg .bar{font-size:50px}
 .dg .segs{display:flex;gap:10px;width:860px}
 .dg .segs b{flex:1;height:54px;border-radius:10px;background:rgba(255,255,255,.28)}
 .dg .rule{width:340px;height:12px;border-radius:9px;background:var(--accent)}
@@ -252,6 +271,30 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
 .broll .soft{filter:blur(26px) brightness(.55);transform:scale(1.2)}
 .broll .tag{position:absolute;left:22px;bottom:22px;padding:10px 26px;border-radius:14px;background:var(--accent);color:var(--ink);font-family:KitSans;font-size:40px;font-weight:800;white-space:nowrap}
 .broll .by{position:absolute;right:14px;top:10px;font-family:KitSans;font-size:17px;color:#fff;text-shadow:0 1px 4px #000}
+.owntag{position:absolute;right:36px;top:150px;z-index:96;visibility:hidden;display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:#fff;font-size:26px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.7))}
+.owntag svg{width:48px;height:48px;fill:none;stroke:#fff;stroke-width:1.8}
+.ownend{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:97;visibility:hidden;background:#f6f2ee;display:flex;align-items:center;justify-content:center}
+.ownend img{max-width:760px;max-height:760px}
+.earthy .word .wd{color:#fff!important;font-size:112px;-webkit-text-stroke:8px rgba(14,12,14,.85)!important}
+.earthy .word .wd.key{color:var(--brand)!important;font-size:136px}
+.earthy .dg{--accent:var(--brand)!important}
+.earthy .io-title{color:var(--brand)!important;filter:drop-shadow(0 4px 0 #141216)}
+.word .wd span{position:relative}
+.type.stack{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stack .wk{display:flex;justify-content:center;gap:.24em;white-space:nowrap;color:#fff;line-height:1;font-family:KitSans;letter-spacing:-.025em;text-shadow:0 0 2px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.75),0 4px 22px rgba(0,0,0,.6)}
+.stack .wk span{display:inline-block}
+.stack .wk-plain{font-size:100px;font-weight:900;font-style:italic;align-items:center}
+.stack .wk-plain span{position:relative}
+.stack .wk-plain span.hot{font-size:1.22em;color:var(--brand,#e0781f);-webkit-text-stroke:7px rgba(14,12,14,.92);paint-order:stroke fill}
+.stack .wk-plain span.hot.strip{color:#fff;background:var(--brand,#e0781f);padding:2px 22px 8px;border-radius:14px;-webkit-text-stroke:0;transform-origin:50% 60%;box-shadow:0 10px 26px rgba(0,0,0,.45);rotate:-2.5deg}
+.stack .wk-plain .ubar{position:absolute;left:2px;right:2px;bottom:-14px;height:11px;border-radius:7px;background:#fff;transform-origin:left;box-shadow:0 2px 10px rgba(0,0,0,.8)}
+.stack .wk-top{font-size:72px;font-weight:800;font-style:italic;margin-bottom:-6px;position:relative;z-index:2;transform:translateX(150px)}
+.stack .wk-low{font-size:66px;font-weight:600;margin-top:-2px}
+.stack .wk-key{font-size:188px;font-weight:900;letter-spacing:-.05em;color:var(--brand,#e0781f);text-shadow:0 0 2px rgba(0,0,0,.55),0 5px 22px rgba(0,0,0,.6)}
+.stack.vb .wk-key{color:#fff;font-style:italic}
+.stack.vb .wk-top{transform:translateX(-120px)}
+.stack.vb .wk-top span{background:var(--brand,#e0781f);padding:0 14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.word .kbar{position:absolute;left:0;right:0;bottom:-10px;height:9px;border-radius:5px;background:#fff8ee;transform-origin:left;box-shadow:0 2px 10px rgba(40,18,4,.8)}
 </style>
 </head>
 <body>
@@ -271,7 +314,6 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
     return e;
   }
   const BACK = el("layer back", root), MID = el("layer mid", root), FRONT = el("layer front", root), NS = "http://www.w3.org/2000/svg";
-  if (B.captions === "gold") el("goldshade", FRONT);
   if (B.captions) root.classList.add("cap-" + B.captions);
   // A box under the cut-out speaker for this scene. null when the video has no cutout: the template then draws beside the head.
   function behind(s) {
@@ -321,13 +363,70 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
     box.style.top = band[0] + "px"; box.style.height = band[1] - band[0] + "px";
     if (o.width) box.style.cssText += `left:${o.left}px;width:${o.width}px;align-items:flex-start;text-align:left`;
     tl.set(box, { opacity: 1 }, g.in);
-    if (g.duo) {  // two short lines: the words as they are said, the second one in the style's own lettering
-      box.className += " duo duo-" + B.captions;
+    if (g.word) {  // one word at a time, large, at the chest: the reels of the clean and cinematic styles
+      box.className += " word";
+      if (g.stack !== undefined) {  // the reference's lettering: a tight heavy face; small plain words, and now and then one large word with the others around it
+        const words = g.lines[0].words, plain = g.stack < 0;
+        box.className += plain ? " stack plain" : " stack v" + g.variant;
+        if (g.top !== undefined) { box.style.top = g.top + "px"; box.style.height = g.height + "px"; }
+        const rows = plain ? [["wk-plain", words]] : [["wk-top", words.slice(0, g.stack)], ["wk-key", words.slice(g.stack, g.stack + 1)], ["wk-low", words.slice(g.stack + 1)]];
+        rows.filter(([, w]) => w.length).forEach(([name, said]) => {
+          const row = el("wk " + name, box);
+          document.fonts.ready.then(() => { if (row.scrollWidth > 940) row.style.fontSize = Math.floor(parseFloat(getComputedStyle(row).fontSize) * 940 / row.scrollWidth) + "px"; });
+          said.forEach((w, i) => {
+            const e = el("", row, w.text, "span"), at = Math.max(g.in, w.start - .05);
+            if (plain) {  // each word pops as it is said; the strong one is coloured and marked
+              const hot = i === g.hot;
+              if (hot) e.className = "hot " + g.mark;
+              tl.fromTo(e, { opacity: 0, scale: .5, y: 26 }, { opacity: 1, scale: 1, y: 0, duration: .22, ease: "back.out(2.6)" }, at);
+              if (hot && g.mark === "line") tl.fromTo(el("ubar", e, "", "i"), { scaleX: 0 }, { scaleX: 1, duration: .24, ease: "power3.out" }, at + .12);
+              return;
+            }
+            if (name === "wk-key") tl.fromTo(e, { opacity: 0, yPercent: 60, clipPath: "inset(-30% -10% 100% -10%)" }, { opacity: 1, yPercent: 0, clipPath: "inset(-30% -10% -30% -10%)", duration: .26, ease: "expo.out" }, at);
+            else tl.fromTo(e, { opacity: 0, y: 14, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .14, ease: "power2.out" }, at);
+          });
+        });
+      } else {
+      const P = g.pal, l = g.lines[0], line = el("wd" + (l.accent ? " key" : ""), box);
+      if (P) line.style.cssText = `color:${l.accent ? P.accent : "#ffffff"};--edge:${l.accent && P.light ? "rgba(255,255,255,.97)" : "rgba(5,8,16,.72)"}`;  // plain words stay white with a dark edge: they lie on her clothes
+      document.fonts.ready.then(() => { if (line.scrollWidth > 940) line.style.fontSize = Math.floor(parseFloat(getComputedStyle(line).fontSize) * 940 / line.scrollWidth) + "px"; });
+      l.words.forEach(w => {
+        const e = el("", line, w.text, "span"), at = Math.max(g.in, w.start - .05);
+        if (B.motion !== "reveal") return tl.fromTo(e, { opacity: 0, x: -36, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: .13, ease: "power3.out" }, at);
+        tl.fromTo(e, { opacity: 0, yPercent: 60, clipPath: "inset(-30% -10% 100% -10%)" }, { opacity: 1, yPercent: 0, clipPath: "inset(-30% -10% -30% -10%)", duration: .24, ease: "expo.out" }, at);
+        if (l.accent && w.text.length > 4) tl.fromTo(el("kbar", e, "", "i"), { scaleX: 0 }, { scaleX: 1, duration: .26, ease: "power3.out" }, at + .1);  // the key word is underlined as it is said
+      });
+      }
+    } else if (g.duo) {  // two short lines: the words as they are said, the second one in the style's own lettering
+      box.className += " duo duo-" + B.captions + " v" + (g.v || 0);
+      const P = g.pal;
+      if (P) box.style.cssText += `--g1:${P.light ? P.accent : "#ffffff"};--g2:${P.light ? P.ink : P.accent};--chip:${P.chip};--edge:${P.light ? "rgba(255,255,255,.96)" : "rgba(5,8,16,.62)"}`;
       g.lines.forEach((l, n) => {
         const key = n === g.lines.length - 1, line = el("dl " + (key ? "key" : "top"), box);
-        const chars = l.words.map(w => w.text).join(" ").length, base = { gold: [74, 138], behind: [54, 112], pop: [62, 112] }[B.captions][key ? 1 : 0];
-        line.style.fontSize = Math.min(base, Math.floor(900 / (chars * (B.captions === "gold" && key ? .46 : .68)))) + "px";
-        l.words.forEach(w => { const e = el("", line, w.text, "span"); tl.fromTo(e, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .18, ease: "power3.out" }, Math.max(g.in, w.start - .05)); });
+        if (P) line.style.color = key ? P.accent : P.ink;
+        if (P && key && g.v === 2) { line.style.background = P.chip; line.style.color = P.on_chip; line.style.webkitTextStroke = "0"; line.style.textShadow = "none"; }
+        const chars = l.words.map(w => w.text).join(" ").length, gold = B.captions === "gold", plain = gold && key && g.v;
+        const base = plain ? (g.v === 1 ? 138 : 108) : { gold: [108, 170], behind: [54, 112], pop: [62, 112] }[B.captions][key ? 1 : 0];
+        line.style.fontSize = Math.min(base, Math.floor(920 / (chars * (gold && key && !g.v ? .38 : .64)))) + "px";
+        if (g.v === 4) line.style.fontSize = Math.min(key ? 160 : 124, Math.floor(920 / (chars * (key ? .76 : .36)))) + "px";  // a hand-written line lying on wide capitals
+        if (g.v === 5) line.style.fontSize = (key ? 100 : 72) + "px";
+        l.words.forEach(w => { const said = B.captions === "gold" && (key ? !g.v : g.v === 4) && /^[A-Z]{4,}[.,?!]*$/.test(w.text) ? w.text[0] + w.text.slice(1).toLowerCase() : w.text;  // capitals in hand-writing are tall and unreadable
+        const e = el("", line, said, "span"), at = Math.max(g.in, w.start - .05);
+        if (B.captions !== "gold") return tl.fromTo(e, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: .18, ease: "power3.out" }, at);
+        if (P && g.v === 1 && !key) {  // the word being said sits on a colour block
+          const bar = el("", e, "", "i"), next = l.words[l.words.indexOf(w) + 1], off = next ? Math.max(at + .16, next.start - .05) : g.out - .1;
+          e.style.zIndex = 0;
+          tl.fromTo(bar, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: .14, ease: "power3.out" }, at);
+          tl.to(e, { color: P.on_chip, webkitTextStrokeWidth: 0, duration: .08 }, at);
+          tl.to(e, { color: P.ink, webkitTextStrokeWidth: 8, duration: .08 }, off); tl.to(bar, { opacity: 0, duration: .08 }, off);
+        }
+        if (P && g.v === 3 && key) { const bar = el("", e, "", "i"); tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: .3, ease: "power3.out" }, at + .1); return tl.fromTo(e, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .22, ease: "power3.out" }, at); }  // slides in, a line drawn under it
+        if (g.v === 4) return key ? tl.fromTo(e, { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: .22, ease: "expo.out" }, at)  // the big word lands
+          : tl.fromTo(e, { opacity: 0, clipPath: "inset(-40% 100% -40% -8%)" }, { opacity: 1, clipPath: "inset(-40% -8% -40% -8%)", duration: .3, ease: "power2.out" }, at);
+        if (g.v === 5) return tl.fromTo(e, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: .22, ease: "power3.out" }, at);  // words stack up on one side
+        if (key) return tl.fromTo(e, { opacity: 0, clipPath: "inset(-40% 100% -40% -8%)" }, { opacity: 1, clipPath: "inset(-40% -8% -40% -8%)", duration: .34, ease: "power2.out" }, at);  // the hand-written line is written from left to right
+        tl.fromTo(e, { opacity: 0, scale: .72, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: .24, ease: "back.out(2)" }, at); });  // each spoken word pops into place
+        if (P && g.v === 2 && key) tl.fromTo(line, { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: .18, ease: "back.out(2)" }, Math.max(g.in, l.words[0].start - .05));  // the label arrives with its first word, never empty
       });
     } else if (g.rows) {  // an accent lockup: rows of different letters, each arriving its own way
       box.className += " fx fx-" + g.fx;
@@ -1126,7 +1225,29 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
   }
   window.lottie = undefined; // GSAP drives Lottie here, so hide it from HyperFrames' own Lottie adapter
   tl.set({}, {}, P.duration);
+  document.fonts.ready.then(() => document.querySelectorAll(".duo .dl").forEach(line => {  // a line wider than the safe width is set smaller, measured with the real fonts
+    if (line.parentNode.classList.contains("v5")) return;
+    const words = [...line.children], size = parseFloat(line.style.fontSize), wide = words.reduce((n, e) => n + e.offsetWidth, 0) + .26 * size * (words.length - 1) + (line.style.background ? 60 : 0);
+    if (wide > 900) line.style.fontSize = Math.floor(size * 900 / wide) + "px";
+  }));
   if (root.dataset.layer !== "back") { keepFaceClear(); document.fonts.ready.then(keepFaceClear); }  // again once the real fonts are in
+  if (B.lockup === "earthy") { root.classList.add("earthy"); root.style.setProperty("--brand", B.accent); root.style.setProperty("--accent", B.accent); }
+  if (B.handle) {  // the company's handle, top right for the whole video
+    const h = el("owntag", root);
+    h.innerHTML = '<svg viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.3" cy="6.7" r="1"/></svg>';
+    el("", h, "@" + B.handle.replace(/^@/, ""), "span");
+    tl.set(h, { visibility: "visible" }, 0);
+  }
+  if (B.logo) {  // the end card: only in the quiet after the last word
+    const from = Math.max(P.said_end || 0, P.duration - 1.8);
+    if (P.duration - from >= .7) {
+      const c = el("ownend", root), img = el("", c, "", "img");
+      img.src = B.logo;
+      tl.set(c, { visibility: "visible" }, from);
+      tl.fromTo(c, { opacity: 0 }, { opacity: 1, duration: .3, ease: "sine.out" }, from);
+      tl.fromTo(img, { scale: .8 }, { scale: 1, duration: P.duration - from, ease: "power2.out" }, from);
+    }
+  }
   window.__timelines = window.__timelines || {};
   window.__timelines.main = tl;
   tl.seek(0);

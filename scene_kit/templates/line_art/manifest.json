@@ -1,0 +1,10 @@
+{
+ "name": "line_art",
+ "use_for": "A see-through line graphic of what is being said (house, tower, key, location pin, plot, rupee) builds itself behind the speaker, in the video's accent colour. The words of the line pick the shape.",
+ "fullscreen": false,
+ "seconds": [1.2, 4],
+ "band": [985, 1425],
+ "styles": ["big"],
+ "under_face": true,
+ "visual": false, "needs": ["matte"]
+}

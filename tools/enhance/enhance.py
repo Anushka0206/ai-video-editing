@@ -16,7 +16,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TOOLS = dict(light="brighten a dark speaker without burning the bright background", colour="a little more colour",
              sharpen="crisper face and edges", denoise="less grain in dim footage", stabilize="much less camera shake (crops the edges)",
-             cuts="remove long pauses (jump cuts)")
+             cuts="remove long pauses (jump cuts)",
+             bars="remove black bars above and below the picture, only where the video has them")
 DEFAULT = ["light", "colour", "sharpen", "denoise"]
 
 
@@ -86,6 +87,40 @@ def keep_parts(video, duration, pause, margin):
     return parts or [(0.0, duration)]
 
 
+def bar_spans(video, rate=30):
+    """[(start, end, share)] where black bars of the same height lie above and below the picture; share is one bar's part of the height."""
+    w, h = 90, 320
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-an", "-vf", f"fps={rate},scale={w}:{h}:flags=neighbor,format=gray", "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
+    spans = []
+    for i in range(len(raw) // (w * h)):
+        frame = raw[i * w * h:(i + 1) * w * h]
+        dark = [max(frame[y * w:(y + 1) * w]) < 32 for y in range(h)]
+        top = next((y for y, d in enumerate(dark) if not d), 0)
+        bottom = next((y for y, d in enumerate(reversed(dark)) if not d), 0)
+        if not (h * .02 <= top <= h * .2 and h * .02 <= bottom <= h * .2 and abs(top - bottom) <= h * .015):
+            continue  # a dark ceiling or floor is not a pair of bars
+        share, t = (max(top, bottom) + 1) / h, i / rate
+        if spans and t - spans[-1][1] <= 1.5 / rate and abs(spans[-1][2] - share) < .01:
+            spans[-1][1] = (i + 1) / rate
+        else:
+            spans.append([t, (i + 1) / rate, share])
+    return [tuple(s) for s in spans if s[1] - s[0] >= .5]
+
+
+def without_bars(chain, spans):
+    """The filter chain, with the picture enlarged over its bars during those times."""
+    if not spans:
+        return chain
+    graph, last = [f"split={len(spans) + 1}[m0]" + "".join(f"[s{i}]" for i in range(len(spans)))], "m0"
+    for i, (a, z, share) in enumerate(spans):
+        keep = 1 - 2 * share
+        graph.append(f"[s{i}]crop=iw*{keep:.4f}:ih*{keep:.4f},scale=ceil(iw/{keep:.4f}/2)*2:ceil(ih/{keep:.4f}/2)*2[b{i}]")
+    for i, (a, z, share) in enumerate(spans):
+        graph.append(f"[{last}][b{i}]overlay=(W-w)/2:(H-h)/2:enable='gte(t,{a - .001:.3f})*lt(t,{z - .001:.3f})'[m{i + 1}]")
+        last = f"m{i + 1}"
+    return ";".join(graph) + f";[{last}]{chain}"
+
+
 def picture_filters(video, tools, height):
     chain = []
     chain.append(f"scale='if(gt(iw,ih),-2,min(iw,{height * 9 // 16}))':'if(gt(iw,ih),min(ih,{height * 9 // 16}),-2)'")
@@ -111,6 +146,10 @@ def enhance(video, out, tools, height=1920, pause=0.6, margin=0.15):
     work = out.parent / "_work"
     work.mkdir(exist_ok=True)
     chain = picture_filters(video, tools, height)
+    spans = bar_spans(video) if "bars" in tools and "stabilize" not in tools else []
+    if spans:
+        chain = without_bars(chain, spans)
+        print(f"bars: removed from {sum(z - a for a, z, _ in spans):.1f} s of the video")
     steady = video.resolve()  # where the picture comes from; the sound always comes from the original
     if "stabilize" in tools:
         try:

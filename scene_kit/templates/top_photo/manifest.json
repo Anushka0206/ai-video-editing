@@ -1,0 +1,11 @@
+{
+ "name": "top_photo",
+ "use_for": "A real photo fills the top of the picture, ending in a wavy edge, and the speaker stands in front of it. Use for one named place, building or feature. Give one broll on that word.",
+ "fullscreen": false,
+ "seconds": [0.9, 6],
+ "band": [985, 1425],
+ "styles": ["big"],
+ "under_face": true,
+ "visual": false,
+ "needs": ["matte"]
+}

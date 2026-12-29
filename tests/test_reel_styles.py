@@ -1,6 +1,6 @@
 from pipeline import looks, scene_director as sd, scene_video as sv
 
-NEW = ("big_behind", "gold_script", "pop_words")
+NEW = ("big_behind", "cine_promo", "clean_pop", "earthy", "gold_headline", "gold_script", "pop_words")
 
 
 def test_the_three_reel_styles_replace_the_four_old_ones():

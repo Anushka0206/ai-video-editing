@@ -142,6 +142,13 @@
   "type_spread": "Not seen in these four reels.",
   "type_stack": "Not seen in these four reels.",
   "ui_world": "Not seen in these four reels.",
-  "freeze_frame": "It froze the speaker in an odd pose."
+  "freeze_frame": "It froze the speaker in an odd pose.",
+  "word_lockup": "belongs to the clean word-pop and cinematic promo styles",
+  "photo_cards": "belongs to the cinematic promo style",
+  "top_photo": "belongs to the gold headline style",
+  "icon_orbit": "belongs to the gold headline style",
+  "label_box": "belongs to the earthy style",
+  "question_marks": "belongs to the earthy style",
+  "money_rain": "belongs to the earthy style", "line_art": "belongs to the earthy style"
  }
 }

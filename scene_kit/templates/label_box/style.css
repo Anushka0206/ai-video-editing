@@ -1,0 +1,7 @@
+.lb{position:absolute;left:50%;top:1170px;translate:-50% -50%;white-space:nowrap;padding:6px 34px;border-radius:12px;font-family:KitRound;font-size:116px;line-height:1.15;text-transform:uppercase;color:#fff}
+.lb.red{background:#d7101c;box-shadow:0 0 46px rgba(215,16,28,.7)}
+.lb.gold{background:#f4d716;box-shadow:0 0 46px rgba(244,215,22,.65);text-shadow:0 3px 8px rgba(0,0,0,.35)}
+.lb-ring{position:absolute;left:0;top:0;width:1080px;height:1920px;fill:none;stroke-width:10px}
+.lb-ring.red{stroke:#d7101c}.lb-ring.gold{stroke:#f4d716}
+.lb.rust{background:var(--brand,#e0781f);box-shadow:0 0 46px var(--brand,#e0781f);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.lb-ring.gold:has(~ .lb.rust){stroke:var(--brand,#e0781f)}

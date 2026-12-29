@@ -1,0 +1,22 @@
+.wl{position:absolute;left:0;width:1080px;display:flex;justify-content:center;white-space:nowrap}
+.wl-hero{display:inline-block;white-space:pre;text-align:center;line-height:.98;color:var(--accent)}
+.wl-lead{position:absolute;left:0;width:1080px;justify-content:center;z-index:2;display:flex;gap:.24em;color:#fff;text-shadow:0 0 4px rgba(0,0,0,.85),0 3px 18px rgba(0,0,0,.75)}
+.wl-clean .wl-hero{font-family:KitRound;text-shadow:0 6px 30px var(--edge)}
+.wl-clean .wl-lead{font-family:KitMid;font-size:92px}
+.wl-cine .wl-hero{font-family:KitTall;font-weight:900;font-stretch:125%;text-transform:uppercase;background:linear-gradient(180deg,var(--g1) 15%,var(--g2) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4px var(--edge)) drop-shadow(0 0 26px var(--edge))}
+.wl-cine .wl-lead{font-family:KitScript;font-size:132px;line-height:1}
+.wl-gold .wl-hero{font-family:KitRound;background:linear-gradient(180deg,#ffe36b 10%,#e0a800 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 3px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(255,200,40,.55))}
+.wl-gold.face0 .wl-hero{font-family:KitTall;font-weight:900;font-stretch:65%;text-transform:uppercase}
+.wl-gold.face2 .wl-hero{font-style:italic;background:linear-gradient(180deg,#fffdf0 15%,#f0c850 90%);-webkit-background-clip:text;background-clip:text}
+.wl-gold .wl-lead{justify-content:flex-end;left:-110px;font-family:KitRound;font-style:italic;font-size:78px;color:#fff!important;text-shadow:0 0 6px rgba(0,0,0,.85),0 4px 20px rgba(0,0,0,.7)!important}
+.wl-tail{position:absolute;left:120px;display:flex;gap:.26em;white-space:nowrap;font-family:KitRound;font-style:italic;font-size:70px;line-height:1.2;color:#fff;text-shadow:0 0 6px rgba(0,0,0,.85),0 4px 20px rgba(0,0,0,.7)}
+.wl-tail.label{background:#e7b515;padding:0 24px;border-radius:8px;box-shadow:0 0 34px rgba(255,200,40,.6)}
+.wl-shade{position:absolute;left:0;bottom:0;width:1080px;height:900px;background:linear-gradient(180deg,transparent,rgba(12,8,4,.72) 70%)}
+.wl-earthy .wl-hero{font-family:KitTall;font-weight:800;font-stretch:58%;letter-spacing:.015em;text-transform:uppercase;color:var(--brand,#e0781f);filter:drop-shadow(0 0 2px rgba(0,0,0,.85)) drop-shadow(0 0 5px rgba(0,0,0,.5)) drop-shadow(0 6px 22px rgba(0,0,0,.4))}
+.wl-earthy .wl-ch{display:inline-block;white-space:pre}
+.wl-earthy .wl-lead,.wl-tail.earthy{font-family:KitRound;font-size:70px;color:#fff8ee!important;text-shadow:0 0 6px rgba(40,18,4,.95),0 4px 18px rgba(40,18,4,.85)!important}
+.wl-rule{position:absolute;left:430px;width:220px;height:7px;border-radius:4px;background:#fff8ee;box-shadow:0 2px 10px rgba(40,18,4,.7)}
+.wl-earthy.l-italic .wl-hero{font-family:KitRound;font-style:italic;text-transform:none;font-stretch:normal;color:#fff;filter:drop-shadow(0 3px 0 var(--brand,#e0781f)) drop-shadow(0 0 16px rgba(14,12,14,.55))}
+.wl-earthy.l-script .wl-hero{color:#141216;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 22px rgba(255,255,255,.95))}
+.wl-earthy.l-script .wl-lead{font-family:KitScript;font-size:118px;line-height:.9}
+.wl-earthy .wl-lead{font-family:KitSans;font-weight:800;font-style:italic;font-size:74px;letter-spacing:-.02em;text-shadow:0 0 2px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.75),0 4px 22px rgba(0,0,0,.6)!important}

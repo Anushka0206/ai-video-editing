@@ -1,0 +1,10 @@
+{
+ "name": "question_marks",
+ "use_for": "Large question marks pop in around the speaker. Use for a line that asks where, why or how. No emphasis needed.",
+ "fullscreen": false,
+ "seconds": [0.8, 5],
+ "band": [985, 1425],
+ "styles": ["big"],
+ "under_face": true,
+ "visual": false, "needs": ["matte"]
+}

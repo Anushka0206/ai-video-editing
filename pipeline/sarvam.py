@@ -52,14 +52,14 @@ def request(sound, api_key, terms=()):
     body += f'--{mark}\r\nContent-Disposition: form-data; name="file"; filename="a.wav"\r\nContent-Type: audio/wav\r\n\r\n'.encode()
     body += sound + f"\r\n--{mark}--\r\n".encode()
     ask = urllib.request.Request(URL, data=body, headers={"api-subscription-key": api_key, "Content-Type": f"multipart/form-data; boundary={mark}"})
-    for attempt in (1, 2, 3):
+    for attempt in range(1, 7):
         try:
             with urllib.request.urlopen(ask, timeout=90) as r:
                 return json.loads(r.read())
         except urllib.error.HTTPError:
             raise
         except OSError:  # a dead address or a dropped line: the name is looked up again
-            if attempt == 3:
+            if attempt == 6:
                 raise
             time.sleep(3 * attempt)
 

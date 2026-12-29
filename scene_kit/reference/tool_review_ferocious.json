@@ -151,6 +151,13 @@
   "taped_photo": "A taped framed photo on a squared page: the creator reels.",
   "face_collage": "The owner does not want pasted crops of the eyes and mouth.",
   "cinema_screen": "An empty screen with a line of text looked unfinished.",
-  "halftone_speaker": "It repainted the speaker in printed dots; only the background may be changed."
+  "halftone_speaker": "It repainted the speaker in printed dots; only the background may be changed.",
+  "word_lockup": "belongs to the clean word-pop and cinematic promo styles",
+  "photo_cards": "belongs to the cinematic promo style",
+  "top_photo": "belongs to the gold headline style",
+  "icon_orbit": "belongs to the gold headline style",
+  "label_box": "belongs to the earthy style",
+  "question_marks": "belongs to the earthy style",
+  "money_rain": "belongs to the earthy style", "line_art": "belongs to the earthy style"
  }
 }

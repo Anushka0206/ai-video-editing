@@ -161,6 +161,10 @@ def follow(j):
     final = j.get("final")
     if code == 0 and final and final.is_file():  # the first step also prints a "video:" line: an edit that stopped half way must never be shown as finished
         j.update(state="done", video=final.relative_to(OUTPUT).as_posix(), done=7)
+    elif j["state"] != "cancelled" and str(j.get("qc", "")).startswith("FAILED") and final and final.is_file():
+        # the video was made; only the quality check complained: show it, and say what the check found
+        found = "; ".join(l.strip().lstrip("- ") for l in j["log"] if l.startswith("  - "))
+        j.update(state="done", video=final.relative_to(OUTPUT).as_posix(), done=7, warning=f"The quality check found: {found or 'a problem'}. Watch the video before you post it.")
     elif j["state"] != "cancelled":
         error = next((l for l in reversed(j["log"]) if l.strip() and not l.startswith(("[", "video:", "sheet:"))), f"the editor stopped with code {code}")
         if "MemoryError" in error or "bad allocation" in error:
@@ -173,7 +177,7 @@ def start(video, language, look=""):
     command = [sys.executable, str(ROOT / "run.py"), "--mode", "scenes", "--video", str(video)]
     if language in ("en", "hi"):
         command += ["--language", language]
-    if look in {p.stem for p in (ROOT / "scene_kit" / "styles").glob("*.json")}:
+    if look == "archway" or look in {p.stem for p in (ROOT / "scene_kit" / "styles").glob("*.json")}:
         command += ["--look", look]
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
     process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

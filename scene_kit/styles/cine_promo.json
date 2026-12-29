@@ -1,0 +1,102 @@
+{
+ "name": "cine_promo",
+ "title": "Cinematic promo",
+ "use_for": "A builder or project advertisement: a named project, township, tower or plots, its location, landmarks, distances, amenities, price and phone number. Premium advert feel.",
+ "look": "Warm property advertisement: hand-written lead-ins over huge two-colour capitals behind the speaker, plenty of location and amenity clips.",
+ "calm": true,
+ "themes": [
+  "acid"
+ ],
+ "learned_from": {
+  "videos": [
+   "Cinematic promo"
+  ],
+  "match": 1.0,
+  "cuts_per_10s": 3.3
+ },
+ "brand": {
+  "captions": "word",
+  "accent": "#f2c14e",
+  "ink": "#101217",
+  "paper": "#f7f7f5",
+  "grade": "natural",
+  "caps": false,
+  "close_up": "chest",
+  "framing": "headroom",
+  "giant_mono": false,
+  "giant_colour": "#ffd76a",
+  "hero_px": 132,
+  "script": "GreatVibes-Regular.ttf",
+  "giant_lead": true,
+  "giant_outline": false,
+  "lockup": "cine"
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   1.2,
+   2.8
+  ],
+  "hidden": 0.45,
+  "designed_per_30s": 9,
+  "graphics_per_30s": 3,
+  "photos_per_30s": 6
+ },
+ "only": [
+  "story_scene",
+  "word_lockup",
+  "photo_cards"
+ ],
+ "when": {
+  "word_lockup": "The line's key word: locality, number with unit, flat size, price, selling adjective, amenity. Huge, behind the speaker's head.",
+  "story_scene": "A real place, amenity, building or activity is named: the real clip fills the frame for about a second.",
+  "photo_cards": "A line names two or three features, places or deliverables: give one broll per word."
+ },
+ "prefer": {
+  "templates": [
+   "word_lockup",
+   "story_scene"
+  ],
+  "graphics": [
+   "stat",
+   "price",
+   "tags",
+   "checklist",
+   "alerts",
+   "chat",
+   "call",
+   "search",
+   "profile"
+  ]
+ },
+ "swap": [
+  "whip",
+  "leak",
+  "flash"
+ ],
+ "cover": [
+  "wipe"
+ ],
+ "reveal": [
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 4,
+ "sfx": "soft",
+ "words": [],
+ "hook": "word_lockup",
+ "never": [
+  "a coloured background page or a cut-out speaker on paper",
+  "a dark or tinted picture of the speaker",
+  "text on the speaker's face",
+  "the same text twice",
+  "a photo as a small card"
+ ],
+ "direction": "A builder's property advertisement: the locality, superlative, size and amenities stand huge behind the speaker (word_lockup) with the words before them hand-written on top. Plenty of real clips (story_scene): one for every named place or amenity. A stat or price card for money and sizes. Keep one accent colour for most of the video.",
+ "music": "motivational",
+ "accents": true,
+ "lockups": true,
+ "guide": "guide_cine_promo.md",
+ "auto": true,
+ "features": true
+}
