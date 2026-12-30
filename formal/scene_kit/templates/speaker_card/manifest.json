@@ -1,0 +1,23 @@
+{
+ "name": "speaker_card",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "hero": "all",
+ "most": 3,
+ "seconds": [
+  2.2,
+  6.5
+ ],
+ "use_for": "The speaker shrinks into a rounded card at the top of a dark stage and the points appear under the card as numbered rows, one on each emphasised phrase. Use when the speaker lists 2 or 3 steps, mistakes, reasons or options in one sentence. Give 2 or 3 emphasis spans of 1 to 3 words. Once.",
+ "echo": true
+}

@@ -1,0 +1,23 @@
+{
+ "name": "text_window",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "latin": true,
+ "edge": true,
+ "hero": "one",
+ "seconds": [
+  1.4,
+  4.5
+ ],
+ "use_for": "The frame goes dark and the speaker is seen only through the letters of one huge word, like a window; at the end the camera flies through the letters. Use for the title word of the video or the one word everything is about. 1 emphasis of 1 short word. Once, best in the first seconds."
+}

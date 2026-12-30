@@ -1,0 +1,13 @@
+{
+ "name": "photo_wall",
+ "styles": ["big", "serif"],
+ "visual": false,
+ "fullscreen": true,
+ "band": [1190, 1440],
+ "under_face": false,
+ "world": true,
+ "showpiece": true,
+ "alone": true,
+ "seconds": [2.2, 6],
+ "use_for": "A full-screen wall of 3 to 6 real photos that land one after another, slightly tilted, while the sentence runs below. Use when the talk has named several real things, people, works or places and now sums them up or shows the range ('all these brands', 'everything we shot', 'so many options'). It shows the pictures already asked for in brolls, so the video needs at least 3 of them."
+}

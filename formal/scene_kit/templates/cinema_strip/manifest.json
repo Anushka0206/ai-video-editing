@@ -1,0 +1,20 @@
+{
+ "name": "cinema_strip",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "The speaker is shown in a wide cinema strip across the middle, with a soft blurred copy of the picture above and below. Use for a calm, serious or story-like line that should feel like a film. Once."
+}

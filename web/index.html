@@ -68,7 +68,7 @@ pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding
         <input type="file" id="file" accept=".mp4,.mov,.m4v,.mkv,.webm,video/*" hidden>
         <div class="row">
           <label for="style">Editing style</label>
-          <select id="style"><option value="" selected>Auto: Cinematic edit (recommended)</option><option value="earthy">Earthy (new, testing)</option><option value="archway">Archway (new, testing)</option><option value="gold_headline">Gold headline (new, testing)</option><option value="clean_pop">Clean word-pop (new)</option><option value="cine_promo">Cinematic promo (new)</option><option value="gold_script">Gold script</option><option value="big_behind">Big word behind</option><option value="pop_words">Pop words</option></select>
+          <select id="style"><option value="" selected>Auto: Cinematic edit (recommended)</option><option value="formal">Formal (new)</option><option value="earthy">Earthy (new, testing)</option><option value="archway">Archway (new, testing)</option><option value="depth">Depth (new, testing)</option></select>
           <label for="language">Spoken language</label>
           <select id="language"><option value="" selected>Auto detect</option><option value="en">English</option><option value="hi">Hindi / Hinglish</option></select>
           <button class="btn main push" id="go" type="button" disabled>Edit video</button>
@@ -81,6 +81,14 @@ pre{max-height:220px;overflow:auto;background:#0a0b0d;border-radius:10px;padding
         <ol id="steps"></ol>
         <div class="row"><span id="clock"></span><button class="btn push" id="cancel" type="button">Cancel</button></div>
         <details><summary>Show details</summary><pre id="log"></pre></details>
+      </div>
+
+      <div class="panel" id="facts" hidden>
+        <h2>Check every figure before the video is made</h2>
+        <p>Speech-to-text can mishear numbers. Play your video and correct any that are wrong.</p>
+        <div id="factList"></div>
+        <button class="btn main" id="factsOk" type="button">These are correct: make the video</button>
+        <button class="btn" id="factsStop" type="button">Cancel</button>
       </div>
 
       <div class="panel" id="result" hidden>
@@ -126,7 +134,7 @@ let chosen = null, busy = false, timer = 0, watching = false;
 
 STEPS.forEach(s => { const li = document.createElement("li"); li.className = "step"; li.append(document.createElement("i"), s); $("steps").append(li); });
 
-const show = name => ["pick", "work", "result"].forEach(id => $(id).hidden = id !== name);
+const show = name => ["pick", "work", "facts", "result"].forEach(id => $(id).hidden = id !== name);
 const warn = text => { $("health").textContent = text; $("health").hidden = !text; };
 const mb = bytes => (bytes / 1048576).toFixed(1) + " MB";
 const api = async (path, options) => (await fetch(path, options)).json();
@@ -181,6 +189,7 @@ function watch() {
     try { s = await api("/api/status"); } catch { warn("Lost the connection to the app. Is the window running app.py still open?"); timer = setTimeout(tick, 4000); return; }
     if (s.state === "running") { warn(""); draw(s); timer = setTimeout(tick, 1500); return; }
     watching = false; busy = false;
+    if (s.state === "confirm") return ask(s.confirm);
     if (s.state === "done") { open(s.video, s.name, s.qc); warn(s.warning || ""); list(); return; }
     reset();
     if (s.state === "failed") warn("The edit stopped: " + s.error + "\n\n" + s.log.slice(-8).join("\n"));
@@ -195,6 +204,22 @@ function open(id, name, qc) {
   $("resultTitle").textContent = name;
   $("qc").textContent = qc ? "Quality check: " + qc : "";
   show("result");
+}
+
+function ask(c) {
+  warn(""); show("facts");
+  $("factList").replaceChildren(...c.facts.map(f => {
+    const row = document.createElement("label"), tag = document.createElement("span"), box = document.createElement("input");
+    tag.textContent = f.kind + " at " + f.at + " s: "; box.value = f.text; box.dataset.was = f.text; box.dataset.first = f.first;
+    row.style.cssText = "display:block;margin:8px 0"; row.append(tag, box); return row;
+  }));
+  $("factsOk").onclick = async () => {
+    const changed = [...$("factList").querySelectorAll("input")].filter(b => b.value.trim() !== b.dataset.was).map(b => ({ first: +b.dataset.first, was: b.dataset.was, text: b.value.trim() }));
+    const answer = await api("/api/confirm", { method: "POST", headers: { "X-App": "1" }, body: JSON.stringify({ changed }) });
+    if (answer.error) return warn(answer.error);
+    watch();
+  };
+  $("factsStop").onclick = () => reset();
 }
 
 function reset() {

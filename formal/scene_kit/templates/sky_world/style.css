@@ -1,0 +1,5 @@
+.sky_world{background:linear-gradient(180deg,#2f7fd6 0%,#7cc0f2 55%,#d9efff 100%)}
+.cloud{position:absolute;border-radius:50%;background:#fff;filter:blur(26px);opacity:.92;box-shadow:120px -40px 0 -30px #fff,-110px -20px 0 -40px #fff}
+.sky_world .type,.sky_world .type .accent{color:#fff;text-shadow:0 6px 26px rgba(10,50,110,.55)}
+.sky_world .type .accent{color:#fff36b}
+#root .scene.sky_world .type .line span{text-shadow:0 4px 16px rgba(8,40,96,.85)}

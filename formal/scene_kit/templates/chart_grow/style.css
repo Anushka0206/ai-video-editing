@@ -1,0 +1,6 @@
+.chword{position:absolute;left:0;width:1080px;top:280px;display:flex;justify-content:center;color:var(--ink)}
+.chgrid{position:absolute;left:80px;width:920px;height:4px;background:rgba(0,0,0,.14)}
+.chbar{position:absolute;width:88px;border-radius:14px 14px 0 0;background:var(--ink);opacity:.18;transform-origin:50% 100%}
+.chline{position:absolute;inset:0;width:1080px;height:1920px;color:var(--ink);stroke-width:16}
+.chdot{position:absolute;width:60px;height:60px;border-radius:50%;background:var(--accent);border:10px solid var(--ink)}
+.chart_grow .type,.chart_grow .accent{color:var(--ink)}

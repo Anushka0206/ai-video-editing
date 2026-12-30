@@ -115,13 +115,13 @@ def test_a_building_is_shown_only_from_the_owners_own_files(monkeypatch):
     assert not asked and str(archway.find_picture("bright living room interior")) == "stock.mp4"
 
 
-@pytest.mark.parametrize("style", ["archway"])
+@pytest.mark.parametrize("style", ["archway", "depth"])
 def test_a_whole_run_reaches_the_quality_check(style, monkeypatch, tmp_path):
     """The steps that draw and encode are left out; everything else of run() is called as the app calls it."""
     import types
 
-    from pipeline import media
-    module = {"archway": archway}[style]
+    from pipeline import depth, media
+    module = {"archway": archway, "depth": depth}[style]
     words = tmp_path / "words.json"
     words.write_text("{}", encoding="utf-8")
     monkeypatch.setattr(module, "ROOT", tmp_path)

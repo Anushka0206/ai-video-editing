@@ -1,0 +1,4 @@
+.arcart{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.arcart path{stroke:none}
+.arcart text{font-family:KitSans;font-weight:800;letter-spacing:.03em;fill:var(--accent);stroke:rgba(0,0,0,.6);stroke-width:10px;paint-order:stroke fill}
+.arc_text .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

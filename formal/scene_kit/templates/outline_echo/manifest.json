@@ -1,0 +1,20 @@
+{
+ "name": "outline_echo",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "One loud word with three hollow copies trailing behind it, like an echo. Use for a shout, a word said louder than the rest, or something that repeats in the head. 1 emphasis of 1 word."
+}

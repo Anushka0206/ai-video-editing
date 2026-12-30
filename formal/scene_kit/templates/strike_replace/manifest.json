@@ -1,0 +1,21 @@
+{
+ "name": "strike_replace",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "all",
+ "most": 2,
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "A word is written, struck out with a red line, and the right word lands under it. Use for myth and truth, wrong and right, 'not X but Y'. Give exactly 2 emphasis spans in the order spoken: the wrong one, then the right one (1 or 2 words each)."
+}

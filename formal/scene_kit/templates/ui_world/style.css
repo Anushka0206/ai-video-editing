@@ -1,0 +1,10 @@
+.uiground{position:absolute;inset:0;background:#10120f;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);background-size:90px 90px}
+.uiworld{position:absolute;inset:0;perspective:1400px}
+.uiwin{position:absolute;width:580px;height:230px;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 40px 70px -24px rgba(0,0,0,.85)}
+.uibar{height:54px;background:var(--accent);display:flex;gap:12px;align-items:center;padding:0 22px}
+.uibar i{width:18px;height:18px;border-radius:50%;background:var(--ink)}
+.uibody{height:176px;display:flex;align-items:center;justify-content:center;font-family:KitSans;font-weight:800;color:#141512;white-space:nowrap}
+.uicursor{position:absolute;left:0;top:0;width:90px;height:90px;z-index:5}
+.uicursor svg{width:100%;height:100%}
+.uiclick{position:absolute;width:64px;height:64px;border-radius:50%;border:7px solid var(--accent)}
+.ui_world .type{color:#fff}

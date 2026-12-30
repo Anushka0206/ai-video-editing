@@ -1,0 +1,7 @@
+.pbground{position:absolute;inset:0;background:#141512}
+.pbwall{position:absolute;inset:0;transform-origin:540px 720px}
+.pbposter{position:absolute;width:600px;height:800px;border-radius:18px;background:var(--paper);display:flex;flex-direction:column;justify-content:flex-end;gap:26px;padding:50px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8)}
+.pbposter.dark{background:#2a2c26}
+.pbposter.mid{background:var(--accent);color:var(--ink);justify-content:center;align-items:center;padding:20px}
+.pbgrey{height:34px;border-radius:8px;background:rgba(128,128,120,.42)}
+.pull_back_reveal .type{color:#fff;text-shadow:0 4px 24px #000,0 0 8px #000}

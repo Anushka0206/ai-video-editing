@@ -1,0 +1,12 @@
+@font-face{font-family:KitWave;font-weight:100 900;font-stretch:50% 150%;font-display:block;src:url("assets/fonts/Anybody.ttf") format("truetype")}
+.wground{position:absolute;inset:0;background:color-mix(in srgb,var(--accent) 16%,#07080c)}
+.wrow{position:absolute;left:0;width:1080px;text-align:center;white-space:pre;font-family:KitWave;line-height:.86;text-transform:uppercase;color:#fff}
+.wrow.mid{color:var(--accent)}
+.scene.font_wave .type,.scene.font_wave .type span,.scene.font_letters .type,.scene.font_letters .type span,.scene.type_spread .type,.scene.type_spread .type span,.scene.scramble_swap .type,.scene.scramble_swap .type span,.scene.typewriter .type,.scene.typewriter .type span,.scene.text_roll .type,.scene.text_roll .type span{color:#fff}
+.wrow.spread{line-height:1.15}
+.wrow.solo{line-height:1.1;font-variation-settings:"wdth" 100,"wght" 800}
+.wrow.spread{font-variation-settings:"wdth" 100,"wght" 800}
+.wcursor{display:inline-block;width:.06em;height:.8em;margin-left:.08em;background:var(--accent);vertical-align:-.06em}
+.wreel{position:absolute;left:70px;width:940px;overflow:hidden;font-family:KitWave;font-variation-settings:"wdth" 100,"wght" 800;text-transform:uppercase;color:#fff}
+.witem{white-space:pre;line-height:1.2}
+.witem.on{color:var(--accent)}

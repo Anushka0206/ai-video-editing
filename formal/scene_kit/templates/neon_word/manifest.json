@@ -1,0 +1,24 @@
+{
+ "name": "neon_word",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "needs": [
+  "matte"
+ ],
+ "hero": "one",
+ "seconds": [
+  1.3,
+  5
+ ],
+ "use_for": "The room goes dark and one word lights up behind the speaker's head like a neon sign, flickering on. Use for a hook question, a night or secret mood, a brand or a word the speaker wants to glow (clients, viral, online). 1 emphasis of 1 word. Once."
+}

@@ -1,0 +1,20 @@
+{
+ "name": "scribble_circle",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "One word or number stands large and a hand-drawn circle is scribbled around it, twice, like a marker on paper. Use for a figure or a word the viewer must notice ('200 views', 'this one', 'the real reason'). 1 emphasis of 1 or 2 words."
+}

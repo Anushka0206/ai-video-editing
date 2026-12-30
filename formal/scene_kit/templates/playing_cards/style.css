@@ -1,0 +1,6 @@
+.playing_cards{background:radial-gradient(ellipse at 50% 40%,#1f6b4a,#0b2a1d 75%)}
+.pcard{position:absolute;top:520px;width:300px;height:440px;border-radius:26px;background:#fbf8ef;color:#16171a;box-shadow:0 34px 60px -20px rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;text-align:center}
+.pk{position:absolute;left:22px;top:14px;font:800 54px/1 KitSans;color:#d1242f}
+.pk.low{left:auto;top:auto;right:22px;bottom:14px;transform:rotate(180deg)}
+.pt{font-family:KitSans;font-weight:800;line-height:1.02;letter-spacing:-.04em;padding:0 16px;white-space:normal}
+.playing_cards .type{color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.6)}

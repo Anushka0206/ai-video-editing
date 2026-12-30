@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from . import geom
+from . import claude_director, geom
 from .make_plan import allowed_templates
 from .rulebook import clean, norm
 from .schema import (CUE_ADAPTER, SCENE_PRESENTATION, CameraCue, Choice, Choices, CutCue, DirectorChoices,
@@ -52,6 +52,14 @@ def build_request(cands, shots, profile, rules):
 
 def call_api(user, cfg, images=(), system=None, usage=None):
     """Returns the answer text. usage: an optional dict that is filled with the provider's token counts and cost."""
+    if claude_director.wanted(system):
+        answer = claude_director.ask(user, system or SYSTEM, images)
+        if answer:
+            if usage is not None:
+                usage.update(model="claude (chat)")
+            return answer
+        if claude_director.zero():
+            raise RuntimeError("no answer from the chat, and zero-cost mode never calls the API")
     key = os.environ.get(cfg["api_key_env"])
     if not key:
         raise RuntimeError(f"{cfg['api_key_env']} is empty: paste the key into the .env file")

@@ -1,0 +1,5 @@
+.gssky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#0e100d 0 48%,#23261f 100%)}
+.gsrays{position:absolute;left:-660px;top:-600px;width:2400px;height:2400px;border-radius:50%;background:repeating-conic-gradient(var(--accent) 0 6deg,transparent 6deg 18deg);opacity:.22;-webkit-mask-image:radial-gradient(circle,#000 10%,transparent 55%)}
+.gspersp{position:absolute;left:0;top:1150px;width:1080px;height:770px;perspective:600px;overflow:hidden}
+.gsfloor{position:absolute;left:-800px;top:-200px;width:2680px;height:1400px;transform:rotateX(68deg);background-image:linear-gradient(var(--accent) 5px,transparent 5px),linear-gradient(90deg,var(--accent) 5px,transparent 5px);background-size:140px 140px;opacity:.6}
+.green_screen .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.85)}

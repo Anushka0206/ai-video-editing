@@ -1,0 +1,630 @@
+{
+ "principles": [
+  "The standard is the owner's reference reels. Each editing style is a sheet learned from a group of those reels that are edited alike; follow its look, its rhythm, its tools and when it uses them. A tool is used only where a line of the talk calls for it, never to use it. A steady camera, a transition at every change of scene, and all words inside the Instagram Reels frame.",
+  "Understand the whole talk first. A phrase means what the story makes it mean, never what one word of it means alone; a wrong picture is worse than none.",
+  "Instagram Reels covers the bottom and top of the frame: keep every word between y=220 and y=1440 of 1080x1920.",
+  "Edit by meaning: for each line ask what the viewer should SEE to understand it. A count gets a number, a comparison gets two things side by side, a process gets connected nodes, a place or event gets real footage, an app action gets its interface.",
+  "A new picture as often as the editing style's reels show one (its pace), with the speaker and captions between them.",
+  "Graphics live above the head or below the chin and never cover the face. B-roll is a card or a part of the frame while the teller stays visible.",
+  "One idea per graphic, built in step with the words: each item appears on the word that names it.",
+  "Blur the speaker briefly for a question, a turn, or a quote; black and white for a mistake or failure.",
+  "Never show the same kind of graphic twice in a row, and do not use one kind more than twice in a video.",
+  "The first two seconds get the strongest edit (a frame change, a giant word or number). The end returns to the speaker.",
+  "Lessons and advice are diagrams; stories and case studies are footage."
+ ],
+ "videos": [
+  {
+   "video": 1,
+   "content": "storytelling lesson with film examples",
+   "moments": [
+    {
+     "said": "do you guys watch this director's films",
+     "edit": "b-roll of the director as a cut-out sticker, then each film still with its title",
+     "why": "names mean little until the viewer sees them; recognition keeps them"
+    },
+    {
+     "said": "a simple formula",
+     "edit": "one giant condensed word behind the speaker",
+     "why": "the promise of the video is the one thing to remember"
+    },
+    {
+     "said": "character, problem, conflict, solution",
+     "edit": "each word pops beside the speaker as it is said, one at a time",
+     "why": "a formula is learned step by step"
+    },
+    {
+     "said": "the character has a problem, then a conflict",
+     "edit": "film scene as b-roll with the matching formula word over it",
+     "why": "shows the abstract idea happening in a story everyone knows"
+    }
+   ]
+  },
+  {
+   "video": 2,
+   "content": "three checks to fix reach",
+   "moments": [
+    {
+     "said": "is your reach falling",
+     "edit": "a falling line graphic beside the head",
+     "why": "shows the pain before any advice"
+    },
+    {
+     "said": "first, second, third",
+     "edit": "giant 01 02 03 behind the head, new background angle for each point",
+     "why": "the viewer always knows where they are in the list"
+    },
+    {
+     "said": "saves",
+     "edit": "bookmark icon pops as the word is said",
+     "why": "the icon is the exact app action being asked for"
+    },
+    {
+     "said": "send it to someone",
+     "edit": "the verb large beside the speaker",
+     "why": "the action is the lesson"
+    },
+    {
+     "said": "how long are people watching",
+     "edit": "blur then a retention style graphic",
+     "why": "a question gets a pause, the metric gets a picture"
+    }
+   ]
+  },
+  {
+   "video": 3,
+   "content": "posting less but better",
+   "moments": [
+    {
+     "said": "scheduled content",
+     "edit": "full screen calendar with the hook word over it",
+     "why": "opens on the object everyone recognises"
+    },
+    {
+     "said": "less is probably faster",
+     "edit": "large words around the speaker, key word in another colour",
+     "why": "the contrarian claim is the hook"
+    },
+    {
+     "said": "training your audience to scroll past you",
+     "edit": "the speaker shrinks into a phone feed",
+     "why": "the viewer sees themselves scrolling"
+    },
+    {
+     "said": "a clear goal, a clear hook, a reason",
+     "edit": "three numbered white cards build above the head",
+     "why": "three parts become three objects"
+    },
+    {
+     "said": "one post beats five posts",
+     "edit": "huge number with a small label",
+     "why": "a comparison is read fastest as numbers"
+    },
+    {
+     "said": "plain talk between points",
+     "edit": "only small yellow captions, camera angle change",
+     "why": "quiet moments make the graphics hit"
+    }
+   ]
+  },
+  {
+   "video": 4,
+   "content": "followers are not the problem",
+   "moments": [
+    {
+     "said": "500 followers ... 5000 followers",
+     "edit": "huge number behind the head with 'Followers'",
+     "why": "the scale of the number is the argument"
+    },
+    {
+     "said": "10 times",
+     "edit": "giant 10x",
+     "why": "multiplication is the punchline"
+    },
+    {
+     "said": "three things",
+     "edit": "giant 3, then 1st 2nd 3rd behind the head",
+     "why": "lists are numbered on screen"
+    },
+    {
+     "said": "the wrong kind",
+     "edit": "picture turns black and white, 'Wrong' large",
+     "why": "a mistake drains the colour"
+    },
+    {
+     "said": "lacks authority, lack of trust",
+     "edit": "two-weight word block: small italic lead, big yellow key word",
+     "why": "the key word carries the line"
+    }
+   ]
+  },
+  {
+   "video": 5,
+   "content": "four signals that content works",
+   "moments": [
+    {
+     "said": "none of them are working",
+     "edit": "halftone black and white, scattered words",
+     "why": "failure looks printed and dead"
+    },
+    {
+     "said": "here are four signals",
+     "edit": "four yellow sticky notes numbered around the speaker on white",
+     "why": "previews the structure so the viewer stays"
+    },
+    {
+     "said": "share rate 2%",
+     "edit": "giant 02% behind the head",
+     "why": "the benchmark is the takeaway"
+    },
+    {
+     "said": "audiences it hasn't reached",
+     "edit": "bubbles labelled Audiences grow outward",
+     "why": "reach is shown as spreading"
+    },
+    {
+     "said": "not from ads, not from stories, but one post",
+     "edit": "the words drift past large and are crossed over by the real answer",
+     "why": "negation is shown, then replaced"
+    }
+   ]
+  },
+  {
+   "video": 6,
+   "content": "how to make a content calendar",
+   "moments": [
+    {
+     "said": "sixty minutes",
+     "edit": "black bars letterbox and a big '60 min'",
+     "why": "the time promise is the hook"
+    },
+    {
+     "said": "map last month's top three posts",
+     "edit": "a curve draws itself with three thumbnails on its peaks",
+     "why": "'top performing' is a peak on a chart"
+    },
+    {
+     "said": "four weeks",
+     "edit": "'04 weeks' beside the head then calendar blocks",
+     "why": "the plan becomes a grid"
+    },
+    {
+     "said": "assign a pillar",
+     "edit": "three tall pillars rise behind the speaker with the word",
+     "why": "a metaphor is drawn literally"
+    },
+    {
+     "said": "write all your 20 hooks",
+     "edit": "'all your 20 Hooks' stacked behind the head",
+     "why": "the workload is one number"
+    },
+    {
+     "said": "save this reel",
+     "edit": "bookmark icon grows",
+     "why": "the call to action points at the button"
+    }
+   ]
+  },
+  {
+   "video": 7,
+   "content": "consistency beats budget",
+   "moments": [
+    {
+     "said": "your competitor",
+     "edit": "speaker in a browser window among other profiles on white",
+     "why": "comparison needs both sides on screen"
+    },
+    {
+     "said": "on budget",
+     "edit": "wallet icon beside the word",
+     "why": "money gets a money object"
+    },
+    {
+     "said": "content calendar",
+     "edit": "real calendar screen over the speaker",
+     "why": "show the tool that is named"
+    },
+    {
+     "said": "same message, same value, same time",
+     "edit": "the repeated word 'same' stays while the second word changes",
+     "why": "repetition in speech becomes repetition on screen"
+    },
+    {
+     "said": "does not remember your best post",
+     "edit": "floating profile pictures, big 'not'",
+     "why": "the audience is shown forgetting"
+    }
+   ]
+  },
+  {
+   "video": 8,
+   "content": "research finding about search keywords",
+   "moments": [
+    {
+     "said": "why do your highest traffic keywords bring your worst customers",
+     "edit": "big question words above the head, picture blurred",
+     "why": "open with the question"
+    },
+    {
+     "said": "we pulled search data from companies",
+     "edit": "grid of data icons above the head",
+     "why": "evidence looks like many data points"
+    },
+    {
+     "said": "converted at 0.17 percent, 1 in 500",
+     "edit": "the percentage huge, then a grid of dots with one lit, then '1 in 500'",
+     "why": "a ratio is felt when one dot is alone"
+    },
+    {
+     "said": "shoes ... best running shoes for flat feet",
+     "edit": "a search bar types both queries and shows result rows",
+     "why": "the difference between vague and specific is typed out"
+    },
+    {
+     "said": "keyword tools ignore them",
+     "edit": "bar chart: few tall bars, long tail of dots highlighted",
+     "why": "where the money hides is the tail"
+    },
+    {
+     "said": "questions asked to ChatGPT",
+     "edit": "a chat bubble with the question and an answer being written",
+     "why": "show the interface where it happens"
+    }
+   ]
+  },
+  {
+   "video": 9,
+   "content": "AI is deciding which brands get seen",
+   "moments": [
+    {
+     "said": "comparisons on AI overview or ChatGPT",
+     "edit": "answer card above, brand name chip below",
+     "why": "name the product exactly where it is said"
+    },
+    {
+     "said": "59 percent buy through AI",
+     "edit": "grid of dots filling to the percentage",
+     "why": "a survey share is people lighting up"
+    },
+    {
+     "said": "AI is deciding which brands they see",
+     "edit": "flow: brands, then AI spark, then a person",
+     "why": "a middleman is drawn as the middle node"
+    },
+    {
+     "said": "win the sale twice",
+     "edit": "two nodes joined, one then the other lights",
+     "why": "sequence shown left to right"
+    },
+    {
+     "said": "six AI platforms, ranked highest on five",
+     "edit": "six pairs of bars, five leaders lit",
+     "why": "a study result is a chart"
+    },
+    {
+     "said": "they launched a checkout button",
+     "edit": "product card grows a cart button, then a search button",
+     "why": "the product change is animated as a UI change"
+    },
+    {
+     "said": "comparison before buying",
+     "edit": "flow from chart to cart with an arrow",
+     "why": "order of events"
+    }
+   ]
+  },
+  {
+   "video": 10,
+   "content": "new SEO idea: information gain",
+   "moments": [
+    {
+     "said": "Google",
+     "edit": "the logo in a ring above the head",
+     "why": "a named company is its logo"
+    },
+    {
+     "said": "adding something new instead of repeating",
+     "edit": "grey message bubbles stack, then one yellow bubble with a plus",
+     "why": "new versus repeated is one colour among grey"
+    },
+    {
+     "said": "raw, unique, human",
+     "edit": "a grid with a magnifier finding one lit tile",
+     "why": "Google searching for the different one"
+    },
+    {
+     "said": "opinions, stories, failures, lessons",
+     "edit": "four icon tiles appear one by one, each lit on its word",
+     "why": "each item gets its own object at its own moment"
+    },
+    {
+     "said": "follow these three steps",
+     "edit": "three numbered icon circles, the current one rings",
+     "why": "progress through steps is visible"
+    },
+    {
+     "said": "entirely yours",
+     "edit": "row of identical dots, one with a flag",
+     "why": "standing out"
+    }
+   ]
+  },
+  {
+   "video": 11,
+   "content": "real estate content and AI citations",
+   "moments": [
+    {
+     "said": "if your content answers what is a premium project",
+     "edit": "speaker inside a phone reel with the question as headline",
+     "why": "it is about their own posts"
+    },
+    {
+     "said": "AI will never cite you",
+     "edit": "'NEVER' huge behind the head",
+     "why": "the hard claim"
+    },
+    {
+     "said": "harder questions: the project, the developer, your situation",
+     "edit": "a progress bar and a question pill that gains a new icon per detail",
+     "why": "a question getting specific is built piece by piece"
+    },
+    {
+     "said": "it keeps looking",
+     "edit": "a dashed orbit with a spark going round",
+     "why": "searching is a loop"
+    },
+    {
+     "said": "your best client asked last month",
+     "edit": "two person icons and a timeline of ticks",
+     "why": "people and time"
+    },
+    {
+     "said": "ChatGPT, Google AI overview",
+     "edit": "each logo large above the head with its name",
+     "why": "brand names get their marks"
+    }
+   ]
+  },
+  {
+   "video": 12,
+   "content": "website content structure for AI",
+   "moments": [
+    {
+     "said": "not ranking because of content",
+     "edit": "website windows fly past, 'NOT RANKING' over the speaker",
+     "why": "shows many sites losing"
+    },
+    {
+     "said": "skims it like a journalist on deadline",
+     "edit": "full screen paper: a page wireframe, a scan line moving down it, a stopwatch",
+     "why": "skimming under time pressure is drawn exactly"
+    },
+    {
+     "said": "buried in sentence 4",
+     "edit": "six text blocks with a magnifier",
+     "why": "buried means hard to find"
+    },
+    {
+     "said": "lead with the answer",
+     "edit": "document card with the first line highlighted yellow",
+     "why": "the fix is visible in the layout"
+    },
+    {
+     "said": "make every key line quotable",
+     "edit": "card with ticked lines",
+     "why": "a checklist of done"
+    }
+   ]
+  },
+  {
+   "video": 13,
+   "content": "SEO tools find problems but do not fix them",
+   "moments": [
+    {
+     "said": "every SEO tool",
+     "edit": "giant 'seo' with small words around it",
+     "why": "the category is the subject"
+    },
+    {
+     "said": "title too long, description missing, homepage slow",
+     "edit": "full screen paper: audit rows gain warning triangles one at a time",
+     "why": "each complaint lands on its own word"
+    },
+    {
+     "said": "between what's wrong and fixed",
+     "edit": "two documents with a gap between, then a bridge",
+     "why": "the gap is literal"
+    },
+    {
+     "said": "more expensive than two years ago",
+     "edit": "two bars, the second much taller with a price tag",
+     "why": "cost over time is two bars"
+    },
+    {
+     "said": "write the fix and apply it",
+     "edit": "two nodes joined by a line, search then pencil",
+     "why": "process"
+    }
+   ]
+  },
+  {
+   "video": 14,
+   "content": "keyword on the wrong page type",
+   "moments": [
+    {
+     "said": "you are ranking",
+     "edit": "word framed by corner brackets",
+     "why": "a target"
+    },
+    {
+     "said": "how do you pick the keyword",
+     "edit": "full screen search bar typing the query",
+     "why": "searching is shown by searching"
+    },
+    {
+     "said": "a completely different page",
+     "edit": "two page wireframes side by side with a dot between",
+     "why": "a contrast of two page types"
+    },
+    {
+     "said": "the 10 second check",
+     "edit": "a stopwatch ring filling around the head",
+     "why": "duration is a ring"
+    },
+    {
+     "said": "clinic pages, to book, guides",
+     "edit": "stacked result rows, the matching one turns black with a tick",
+     "why": "sorting what ranks"
+    },
+    {
+     "said": "people expect to find",
+     "edit": "small bar chart and ranked list on paper",
+     "why": "evidence"
+    }
+   ]
+  },
+  {
+   "video": 15,
+   "content": "why a brand is not cited by AI: reviews and old details",
+   "moments": [
+    {
+     "said": "most brands",
+     "edit": "product listing page screenshot, zoomed",
+     "why": "real evidence beats words"
+    },
+    {
+     "said": "Gemini reads the reviews and compares",
+     "edit": "Gemini logo, then a star rating with two short review quotes",
+     "why": "show what the AI reads"
+    },
+    {
+     "said": "complaints",
+     "edit": "three chat complaint bubbles on a dark gradient",
+     "why": "complaints look like messages"
+    },
+    {
+     "said": "outdated details",
+     "edit": "business info card with an old 'last updated' date",
+     "why": "stale data is a date"
+    },
+    {
+     "said": "4.5 star rating, best property",
+     "edit": "rating card slides over an older one, tagged AI pick",
+     "why": "the winner visibly replaces"
+    },
+    {
+     "said": "reply with what you fixed",
+     "edit": "forum thread where a reply is typed",
+     "why": "the action to take, performed"
+    }
+   ]
+  },
+  {
+   "video": 16,
+   "content": "competitor with a worse product ranks above you",
+   "moments": [
+    {
+     "said": "your competitor, worse than you",
+     "edit": "speaker framed in yellow then in a grid of tiles",
+     "why": "opening on a frame change stops the scroll"
+    },
+    {
+     "said": "shows up above you on Google",
+     "edit": "two ranking rows, the other one glowing at number 1, Google logo between the words",
+     "why": "ranking is a list"
+    },
+    {
+     "said": "before you scroll, the service",
+     "edit": "full screen paper phone that fills with blocks as each part is named",
+     "why": "a page is built piece by piece"
+    },
+    {
+     "said": "yours says welcome to our website",
+     "edit": "the phrase zooms huge and soft, then quoted large over blurred speaker",
+     "why": "mocking a weak headline by making it big"
+    },
+    {
+     "said": "reviews this month, theirs a year old",
+     "edit": "review rows with stars and calendar marks",
+     "why": "freshness is a date on a review"
+    },
+    {
+     "said": "pages you already own",
+     "edit": "a browser card filling with lines",
+     "why": "it is already theirs"
+    }
+   ]
+  },
+  {
+   "video": 17,
+   "content": "behind the scenes story: a video delivered in 24 hours (Hinglish)",
+   "moments": [
+    {
+     "said": "16 people, 32, 1 video, 24 hours",
+     "edit": "one giant number per count behind the speaker, label under it",
+     "why": "the scale of the job is the hook"
+    },
+    {
+     "said": "toxic",
+     "edit": "one huge word filling a yellow frame",
+     "why": "a joke beat"
+    },
+    {
+     "said": "150 year old mandir",
+     "edit": "real footage in a dashed frame with a star badge '150 year old'",
+     "why": "story b-roll, the fact stuck on it"
+    },
+    {
+     "said": "start at five, then nine",
+     "edit": "footage card with a time stamp that changes",
+     "why": "a timeline needs clock times"
+    },
+    {
+     "said": "light setup, set design, rehearsal",
+     "edit": "split screen: speaker on one side, footage on the other, word across",
+     "why": "shows the work while keeping the teller"
+    },
+    {
+     "said": "chaos",
+     "edit": "full footage with motion blur",
+     "why": "the feeling, not a graphic"
+    }
+   ]
+  },
+  {
+   "video": 18,
+   "content": "case study: 27 reels in 5 days (Hinglish)",
+   "moments": [
+    {
+     "said": "we delivered 27 reels",
+     "edit": "giant 27 with a moving strip of the reel thumbnails below",
+     "why": "proof appears with the claim"
+    },
+    {
+     "said": "5 days, 45 degree heat",
+     "edit": "tally marks and large numbers",
+     "why": "effort is countable"
+    },
+    {
+     "said": "made the moodboard",
+     "edit": "full screen scrolling moodboard grid",
+     "why": "show the artefact"
+    },
+    {
+     "said": "found a beautiful haveli, the models, the shoot",
+     "edit": "real footage, one shot for each step",
+     "why": "a story is shown, not diagrammed"
+    },
+    {
+     "said": "data sorted, editors started",
+     "edit": "editing timeline and team footage",
+     "why": "the process"
+    },
+    {
+     "said": "when is your next shoot",
+     "edit": "back to the speaker, only captions",
+     "why": "end on the person asking"
+    }
+   ]
+  }
+ ]
+}

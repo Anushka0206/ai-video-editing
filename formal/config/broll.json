@@ -1,0 +1,4 @@
+{
+  "fetch": true,
+  "never": ["malviya nagar", "usha colony", "bedroom", "kids room", "living room", "bathroom", "washroom", "balcony", "kitchen", "dining", "parking", "club house", "clubhouse", "mini bar", "home bar", "dress area"]
+}

@@ -1248,6 +1248,8 @@ html,body,#root{width:1080px;height:1920px;overflow:hidden;background:transparen
       tl.fromTo(img, { scale: .8 }, { scale: 1, duration: P.duration - from, ease: "power2.out" }, from);
     }
   }
+  {{READY}}
+  (P.ready || []).forEach((it) => READY(root, tl, it));
   window.__timelines = window.__timelines || {};
   window.__timelines.main = tl;
   tl.seek(0);

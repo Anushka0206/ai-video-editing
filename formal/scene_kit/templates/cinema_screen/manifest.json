@@ -1,0 +1,20 @@
+{
+ "name": "cinema_screen",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": true,
+ "band": [
+  430,
+  900
+ ],
+ "under_face": false,
+ "world": true,
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "A dark cinema seen from the back rows: the sentence is shown on the screen above the heads of the audience. Use for a reveal, a story being told, 'imagine this', or when the speaker talks about an audience watching. Once."
+}

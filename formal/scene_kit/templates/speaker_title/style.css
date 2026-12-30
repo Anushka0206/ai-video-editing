@@ -1,0 +1,5 @@
+.scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 44%,rgba(8,9,7,.62) 62%,rgba(8,9,7,.9) 100%)}
+.speaker_title .type,.giant_word .type,.chapter_number .type,.kinetic_words .type,.floating_cards .type{color:#fff}
+/* as in the reference edits: small words white, the strong words in the accent colour, the italic word white */
+.speaker_title .big,.giant_word .big,.chapter_number .big,.kinetic_words .big,.floating_cards .big,.blur_text .big{color:var(--accent)}
+.speaker_title .serif.accent,.giant_word .serif.accent,.chapter_number .serif.accent,.kinetic_words .serif.accent,.floating_cards .serif.accent{color:#fff}

@@ -1,0 +1,22 @@
+{
+ "name": "ribbon_text",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "latin": true,
+ "hero": "one",
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "A ribbon of the accent colour waves across the frame under the speaker's chin and the key phrase runs along it. Use for a flowing thought, a question the speaker wonders about, or a line that connects two ideas. 1 emphasis of 2 or 3 words. Once."
+}

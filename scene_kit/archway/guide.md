@@ -60,7 +60,7 @@ A small line, one to three large words, a small line: spoken words, in order. `m
 | `crossed` | say something is not enough or not needed | 1 to 3 |
 | `badge` | give a short claim or offer | 1 |
 | `pin` | name a place | 1 |
-| `custom` | are a line that a new drawn animation explains best: a process, a change, a comparison, growth, how something works, something being built. Add `"idea":"what is drawn and how it moves"`. At most 2 in a video, `speaker` beats only; use one whenever the talk has such a line | 1 (the line) |
+| `custom` | are a line that a new drawn animation explains best: a process, a change, a comparison, growth, how something works, something being built. Add `"idea":"what is drawn and how it moves"`. `speaker` beats only; the message says how many; use one for every line it can show | 1 (the line) |
 
 Icons: house, tower, documents, plan, key, pin, rupee, phone, play, vr, handshake, calendar, chart, people, shield, star, clock, search, camera, bulb, sofa, pool, tree, car, school, hospital, cart, train, airplane.
 
@@ -75,7 +75,7 @@ Icons: house, tower, documents, plan, key, pin, rupee, phone, play, vr, handshak
 - After the search, the director is shown what was found and rejects every picture that does not fit; a rejected one is searched once more, then the speaker stays.
 
 ## Balance
-- Something designed every 5 to 8 seconds: a headline, a visual or a change of layout. Not all three at once.
+- Something designed every 3 seconds: a headline, a visual or a change of layout. Not all three at once.
 - Vary the tools; do not use the same one twice in a row.
 - After a busy beat, give a quiet one.
 - Headlines: the big words must mean something alone, never "and", "the" or "will".

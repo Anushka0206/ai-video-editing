@@ -1,0 +1,21 @@
+{
+ "name": "extruded_word",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "showpiece": true,
+ "use_for": "One word stands as thick 3D block letters with a long shadow and drops in with weight. Use for the heaviest word of the video: a command, a name, a number said with force. 1 emphasis of 1 word. Once."
+}

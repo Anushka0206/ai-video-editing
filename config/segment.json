@@ -14,7 +14,7 @@
   "motion_scale": 12,
   "alpha_delta": 0.18,
   "model_selection": 0,
-  "threads": 4,
+  "threads": 6,
   "birefnet": {
     "path": "models/birefnet.onnx",
     "url": "https://huggingface.co/onnx-community/BiRefNet_lite-ONNX/resolve/main/onnx/model.onnx",

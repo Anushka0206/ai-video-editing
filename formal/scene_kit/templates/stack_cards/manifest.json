@@ -1,0 +1,11 @@
+{
+  "name": "stack_cards",
+  "use_for": "A clean paper scene replaces the speaker: numbered cards land one under the other, one card for each emphasised phrase, the last one in the accent colour. Use when one sentence lists 2 to 4 short items, steps or options ('photos, reviews and timings'). Every emphasis becomes a card: give 2 to 4 emphasis spans of 1 to 3 words. The other words stand below the cards.",
+  "fullscreen": true,
+  "seconds": [1.8, 6.5],
+  "band": [1180, 1560],
+  "styles": ["big", "serif"],
+  "hero": "all",
+  "most": 4,
+  "visual": false
+}

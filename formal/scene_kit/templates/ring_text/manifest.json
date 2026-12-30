@@ -1,0 +1,25 @@
+{
+ "name": "ring_text",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "latin": true,
+ "needs": [
+  "matte"
+ ],
+ "hero": "one",
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "A phrase runs in a turning circle around the speaker's head, passing behind it. Use for something that repeats or never stops: a loop, a habit, a cycle, 'again and again', 'every single day'. 1 emphasis of 2 or 3 words. Once."
+}

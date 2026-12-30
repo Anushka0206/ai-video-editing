@@ -1,0 +1,23 @@
+{
+ "name": "clone_trio",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "needs": [
+  "matte"
+ ],
+ "seconds": [
+  1.5,
+  5.5
+ ],
+ "use_for": "Two more copies of the speaker slide out behind them, left and right, smaller and grey. Use when the speaker talks about doing several jobs alone, many roles or versions of themselves, or 'everyone does the same'. Once."
+}

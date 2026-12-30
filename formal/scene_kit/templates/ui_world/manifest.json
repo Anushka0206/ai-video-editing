@@ -1,0 +1,21 @@
+{
+ "name": "ui_world",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "A dark digital world of floating app windows, one window for each emphasised phrase (2 to 4 spans of 1 or 2 words), with a cursor that clicks each one. Use for software, apps, tools, automations, dashboards and online work.",
+ "fullscreen": true,
+ "seconds": [
+  2,
+  6
+ ],
+ "band": [
+  1220,
+  1440
+ ],
+ "hero": "all",
+ "most": 4
+}

@@ -1,0 +1,4 @@
+.sawrap{position:absolute;left:0;width:1080px;display:flex;flex-direction:column;align-items:center;transform:rotate(-5deg);opacity:0}
+.saword{font:italic 400 190px/1.05 KitSerif;color:var(--accent);white-space:nowrap;padding:0 .14em;text-shadow:0 6px 26px rgba(0,0,0,.75)}
+.sawrap svg{width:520px;height:52px;margin-top:-6px;color:#fff;stroke-width:7px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.6))}
+.script_accent .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

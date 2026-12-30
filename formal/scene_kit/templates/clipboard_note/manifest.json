@@ -1,0 +1,20 @@
+{
+ "name": "clipboard_note",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": true,
+ "band": [
+  500,
+  1230
+ ],
+ "under_face": false,
+ "world": true,
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "A full-screen clipboard with a sheet of paper on which the sentence is written. Use for a question to think about, a note to self, a plan or a list item ('the real question is'). Once."
+}

@@ -1,0 +1,10 @@
+{
+  "name": "floating_cards",
+  "use_for": "The speaker stays on screen and small accent-coloured app cards pop up above the head, one on each emphasised word, and float there. Use when the speaker lists features, parts or things side by side ('one page per service', 'photos, reviews and timings') or talks about items of a product, page or plan. Give 2 or 3 emphasis spans: each one triggers a card.",
+  "fullscreen": false,
+  "seconds": [1.4, 6],
+  "band": [985, 1425],
+  "styles": ["big", "serif"],
+  "under_face": true,
+  "visual": false
+}

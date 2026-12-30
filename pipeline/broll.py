@@ -321,15 +321,21 @@ COVERR = "https://api.coverr.co/videos?"
 MOST_CLIP = 80 * 1024 ** 2
 
 
+# words that fit any picture: they say nothing about what it shows
+VAGUE = {"the", "and", "with", "bright", "modern", "close", "beautiful", "cozy", "home", "interior", "view"}
+
+
 def from_pexels_video(query, taken=()):
     """(video bytes, credit) or None. Upright footage whose page address speaks of what was asked. Needs PEXELS_API_KEY."""
     key = os.environ.get("PEXELS_API_KEY", "").strip()
     if not key:
         return None
     found = json.loads(get("https://api.pexels.com/videos/search?" + urllib.parse.urlencode(dict(query=query, per_page=20, orientation="portrait")), {"Authorization": key}))["videos"]
-    words = set(re.findall(r"[a-z]{3,}", query.lower()))
+    said = set(re.findall(r"[a-z]{3,}", query.lower()))
+    words = said - VAGUE or said
     for v in found:
-        if f"pe{v.get('id')}" in taken or float(v.get("duration") or 0) < 3 or not any(w[:5] in str(v.get("url", "")).lower() for w in words):
+        page = str(v.get("url", "")).lower()
+        if f"pe{v.get('id')}" in taken or float(v.get("duration") or 0) < 3 or OFF.search(page) or sum(w[:5] in page for w in words) < min(2, len(words)):
             continue
         sizes = sorted((f for f in v.get("video_files", []) if f.get("link") and 1280 <= (f.get("height") or 0) <= 2000), key=lambda f: f["height"])
         if not sizes:

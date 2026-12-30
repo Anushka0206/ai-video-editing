@@ -1,0 +1,24 @@
+{
+ "name": "cover_story",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "The frame becomes a magazine cover: one big masthead word stands behind the speaker's head, with a thin border and cover lines. Use to introduce the topic, a person or 'my story'. Once, best near the start. 1 emphasis of 1 word.",
+ "fullscreen": false,
+ "seconds": [
+  1.5,
+  4.5
+ ],
+ "band": [
+  985,
+  1425
+ ],
+ "needs": [
+  "matte"
+ ],
+ "hero": "one",
+ "under_face": true
+}

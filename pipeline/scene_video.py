@@ -19,7 +19,7 @@ import cv2
 import numpy as np
 from PIL import ImageFont
 
-from . import accents, features, ai_director, beats, caption_colours, broll, custom, graphic, learned, light, looks, compose, media, music, qc, render, scene_director, scene_library, scene_matte, scene_rules, scene_sfx, scene_theme, scene_visuals, sound_clean
+from . import accents, features, ai_director, beats, caption_colours, broll, custom, graphic, learned, light, looks, compose, media, music, qc, render, scene_director, scene_library, scene_matte, scene_rules, depth_design, ready, scene_sfx, scene_theme, scene_visuals, sound_clean
 from .fill_templates import DEVANAGARI
 from .rulebook import CLAUSE_END, SENTENCE_END, norm
 from .schema import ROOT, QCReport, read_json, write_json
@@ -1232,12 +1232,13 @@ def build(cut, words, faces, shots, rules, duration, matte=True, fetch=False, be
     if brand.get("accents"):  # the lines the director names as the ones that must hit hardest come first
         picked = [int(m["word"]) for m in ((cut.analysis or {}).get("key_moments") or []) if isinstance(m, dict) and m.get("as") == "type" and str(m.get("word", "")).isdigit()]
         add_accents(scenes, words, duration, picked)
+    placed = ready_graphics(cut, words, scenes, brand, warnings)
     cutout = [[s["start"], s["end"]] for s in scenes if s.get("matte")]
     close, last = brand.get("end_card") or {}, scenes[-1]
     ending = None
     if close.get("text") and duration >= 12 and not last["fullscreen"] and not any(k in last for k in ("graphic", "broll", "hero", "visual", "chips", "doodle", "burst")):
         ending = dict(text=str(close["text"])[:28], handle=str(close.get("handle") or "")[:24], at=round(max(last["start"] + .3, duration - 2.2), 3))
-    return dict(version=2, end=ending, sfx_family=sfx_family, source=cut.source, theme=cut.theme or scene_theme.DEFAULT, width=W, height=H, fps=fps, duration=round(duration, 3), brand=brand, intro=True, scenes=scenes, camera=camera, faces=heads,
+    return dict(version=2, ready=placed, end=ending, sfx_family=sfx_family, source=cut.source, theme=cut.theme or scene_theme.DEFAULT, width=W, height=H, fps=fps, duration=round(duration, 3), brand=brand, intro=True, scenes=scenes, camera=camera, faces=heads,
                 matte=cutout, zooms=[z.model_dump() | dict(t=words[z.word].start, text=words[z.word].text) for z in cut.zooms], warnings=warnings, beat_cuts=on_beat)
 
 
@@ -1513,6 +1514,37 @@ def value(keys, t):
 
 
 # ---------- picture ----------
+def ready_graphics(cut, words, scenes, brand, warnings):
+    """The director's `ready` list: each stands above the head on a scene with nothing else there, and its words leave the captions."""
+    out, last = [], -ready.EVERY
+    for x in sorted((x for x in cut.ready if isinstance(x, dict) and isinstance(x.get("first"), int) and 0 <= x["first"] < len(words)), key=lambda x: x["first"]):
+        first = x["first"]
+        end = min(len(words) - 1, max(first, x["last"])) if isinstance(x.get("last"), int) else first
+        s = next((s for s in scenes if s.get("first", 0) <= first <= s.get("last", -1)), None)
+        at = max(0.0, words[first].start - .08)
+        until = at + min(5.0, max(2.8, words[end].end - at + .8))  # long enough to be seen, even past a short scene
+        taken = lambda s: s["fullscreen"] or any(k in s for k in ("graphic", "broll", "photo", "wall", "card", "chips", "hero", "visual", "made"))
+        busy = not s or any(taken(o) for o in scenes if o["start"] < until and o["end"] > at)
+        if busy or at - last < ready.EVERY:
+            warnings.append(f"{at:.1f} s: a ready graphic was left out, the line already has something or one was just shown")
+            continue
+        hair = s["face"][1] - .25 * (s["face"][3] - s["face"][1]) if s.get("face") else 0  # the face box already holds the forehead
+        item, written, why = ready.item(x, [w.text for w in words[first:end + 1]], cut.look, brand["accent"], at, until, hair)
+        if not item:
+            warnings.append(f"{at:.1f} s: a ready graphic was left out: {why}")
+            continue
+        out.append(item)
+        last = at
+        for scene in scenes:  # never the same words twice on screen
+            for g in scene.get("groups", []):
+                for line in g["lines"]:
+                    line["words"] = [w for w in line["words"] if not (item["at"] - .1 <= w["start"] < item["to"] and depth_design.plain(str(w.get("text") or w.get("t") or "")) in written)]
+                g["lines"] = [line for line in g["lines"] if line["words"]]
+            if "groups" in scene:
+                scene["groups"] = [g for g in scene["groups"] if g["lines"]]
+    return out
+
+
 def write_project(plan, folder, layer="front", preview=False):
     """layer: front = over the speaker, back = under the cut-out speaker, both = one page with a stand-in speaker, to look at in a browser."""
     project = folder / ("project_scenes" + ("" if layer == "front" else "_" + layer))
@@ -1561,12 +1593,13 @@ def write_project(plan, folder, layer="front", preview=False):
             cut_ = lifted_subject(src, project / "assets" / "broll" / f"{k}_cut.png")
             s = {**s, "broll": {**s["broll"], "src": f"assets/broll/{k}{src.suffix}", **({"cut": f"assets/broll/{k}_cut.png"} if cut_ else {})}}
         pages.append(s)
-    data = dict(brand=brand, said_end=said_end, scenes=pages, duration=plan["duration"], intro=plan.get("intro", False), end=plan.get("end"))
+    above = ready.write_models(plan.get("ready") or [], project) if layer != "back" else []
+    data = dict(ready=above, brand=brand, said_end=said_end, scenes=pages, duration=plan["duration"], intro=plan.get("intro", False), end=plan.get("end"))
     if preview:
         data.update(camera=plan["camera"], faces=plan["faces"], fps=plan["fps"])
     data["scenes"] = [{**s, "visual": {**s["visual"], "lottie": scene_library.lottie(s["visual"]["icon"])}} if s.get("visual", {}).get("emoji") else s for s in data["scenes"]]
     for key, val in dict(SANS=brand["sans"], SERIF=brand["serif"], HINDI=brand["hindi"], DISPLAY=brand["display"], SCRIPT=brand.get("script") or brand["serif"], LAYER=layer, CSS=read("style.css") + "\n" + (KIT / "skin.css").read_text(encoding="utf-8"), JS=read("build.js"),
-                         PREVIEW=(KIT / "preview.js").read_text(encoding="utf-8") if preview else "",
+                         PREVIEW=(KIT / "preview.js").read_text(encoding="utf-8") if preview else "", READY=ready.HOST,
                          DURATION=plan["duration"], FPS=plan["fps"], DATA=json.dumps(data, ensure_ascii=False).replace("</", "<\\/")).items():
         html = html.replace("{{" + key + "}}", str(val))
     (project / "index.html").write_text(html, encoding="utf-8")

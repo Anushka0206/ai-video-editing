@@ -1,0 +1,23 @@
+{
+ "name": "green_screen",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "The room is replaced by a designed studio backdrop (moving grid floor, sun rays) while the speaker stays in front, like a green screen. Use when the talk moves to a new chapter, a dream or a big picture idea.",
+ "fullscreen": false,
+ "seconds": [
+  1.5,
+  5
+ ],
+ "band": [
+  985,
+  1425
+ ],
+ "needs": [
+  "matte"
+ ],
+ "under_face": true
+}

@@ -1,0 +1,21 @@
+{
+ "name": "halftone_speaker",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "The speaker is shown in printed newspaper dots. Use for a flashback, something old, a quote from the past or 'back in the day'. Once.",
+ "look": "dots"
+}

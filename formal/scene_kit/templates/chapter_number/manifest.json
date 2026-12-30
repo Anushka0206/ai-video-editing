@@ -1,0 +1,12 @@
+{
+  "name": "chapter_number",
+  "use_for": "A giant number (01, 02, 03 or the count itself) stands BEHIND the speaker's head. Use every time the speaker starts a numbered point or names a count: 'reason one', 'second', 'step 3', '3 reasons', 'pehli baat', 'teen cheezein'. The scene must contain that number word. Use it for each point of the same list, so the list reads as chapters.",
+  "fullscreen": false,
+  "seconds": [1.1, 5],
+  "band": [985, 1425],
+  "styles": ["big", "serif"],
+  "needs": ["matte", "number"],
+  "hero": "number",
+  "under_face": true,
+  "visual": false
+}

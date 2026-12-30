@@ -1,0 +1,22 @@
+{
+ "name": "pixel_block_text",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "latin": true,
+ "showpiece": true,
+ "seconds": [
+  1.2,
+  5
+ ],
+ "use_for": "One short word in chunky pixel letters stacked like game blocks. Use for games, levels, code, retro or a score: 'level up', 'win', 'code'. 1 emphasis of 1 short word. Once."
+}

@@ -1,0 +1,256 @@
+{
+ "name": "formal",
+ "title": "Formal",
+ "use_for": "A person talking about property, their service, their results, a listing or an event.",
+ "look": "The speaker stays on screen; big coloured words above the head, proof shown as it is named, the Instagram handle and ending.",
+ "calm": true,
+ "themes": [
+  "gold",
+  "amber",
+  "coral",
+  "sky",
+  "azure",
+  "silver",
+  "rose",
+  "crimson",
+  "violet",
+  "emerald"
+ ],
+ "brand": {
+  "captions": "behind",
+  "accent": "#f2c14e",
+  "ink": "#101217",
+  "paper": "#f7f7f5",
+  "grade": "warm",
+  "caps": false,
+  "close_up": "chest",
+  "framing": "headroom",
+  "giant_mono": false,
+  "giant_colour": "#f2c14e",
+  "hero_px": 132,
+  "script": "GreatVibes-Regular.ttf",
+  "accents": true,
+  "accent_most": 14,
+  "accent_set": [
+   "luxe",
+   "poster",
+   "luxe",
+   "slam",
+   "luxe",
+   "cascade"
+  ],
+  "end_card": {
+   "text": "Book a site visit",
+   "handle": "",
+   "always": true
+  },
+  "luxe": true,
+  "icons": false,
+  "icon_words": {
+   "building-skyscraper": [
+    "project",
+    "projects",
+    "building",
+    "tower",
+    "apartment",
+    "construction"
+   ],
+   "home": [
+    "home",
+    "homes",
+    "house",
+    "flat",
+    "villa",
+    "ghar"
+   ],
+   "camera": [
+    "videos",
+    "video",
+    "films",
+    "walkthrough",
+    "photo"
+   ],
+   "calendar": [
+    "booking",
+    "bookings",
+    "visit"
+   ],
+   "shield": [
+    "trust",
+    "safe",
+    "security"
+   ],
+   "cash": [
+    "money",
+    "price",
+    "emi",
+    "investment"
+   ],
+   "key": [
+    "possession",
+    "keys",
+    "key"
+   ],
+   "bulb": [
+    "vision",
+    "idea"
+   ]
+  },
+  "most_plain_seconds": 5,
+  "checked_broll": true,
+  "ai_design": true,
+  "social": true,
+  "reel": true
+ },
+ "hero": "big",
+ "pace": {
+  "scene_seconds": [
+   1.6,
+   3.2
+  ],
+  "hidden": 0.55,
+  "designed_per_30s": 8,
+  "graphics_per_30s": 2,
+  "photos_per_30s": 5
+ },
+ "only": [
+  "story_scene",
+  "giant_word",
+  "taped_photo",
+  "photo_wall",
+  "cinema_strip",
+  "split_screen",
+  "fullscreen_text",
+  "tape_label",
+  "side_text",
+  "selection_box",
+  "script_accent",
+  "outline_fill",
+  "scribble_circle",
+  "strike_replace",
+  "spotlight_dim",
+  "depth_words",
+  "ribbon_text",
+  "kinetic_words",
+  "type_stack",
+  "speaker_card",
+  "number_flip",
+  "chapter_number",
+  "chart_grow",
+  "framework",
+  "pull_back_reveal",
+  "phone_frame",
+  "phone_steps"
+ ],
+ "prefer": {
+  "templates": [
+   "story_scene",
+   "giant_word",
+   "taped_photo",
+   "photo_wall",
+   "cinema_strip",
+   "split_screen",
+   "fullscreen_text",
+   "tape_label",
+   "side_text",
+   "selection_box",
+   "script_accent",
+   "outline_fill",
+   "scribble_circle",
+   "strike_replace",
+   "spotlight_dim",
+   "depth_words",
+   "ribbon_text",
+   "kinetic_words",
+   "type_stack",
+   "speaker_card",
+   "number_flip",
+   "chapter_number",
+   "chart_grow",
+   "framework",
+   "pull_back_reveal",
+   "phone_frame",
+   "phone_steps"
+  ],
+  "graphics": [
+   "checklist",
+   "tags",
+   "stat",
+   "price",
+   "lower",
+   "flow",
+   "versus",
+   "tiers",
+   "ring",
+   "progress",
+   "timer",
+   "calendar",
+   "search",
+   "chat",
+   "profile",
+   "dashboard",
+   "steps",
+   "hexes",
+   "people",
+   "alerts"
+  ]
+ },
+ "swap": [
+  "flash",
+  "whip",
+  "glitch",
+  "pop",
+  "pixel",
+  "strips",
+  "liquid",
+  "tilt",
+  "tear",
+  "morph",
+  "peel",
+  "leak",
+  "editorial",
+  "scribble",
+  "wordwall",
+  "blink",
+  "clock",
+  "blocks",
+  "slash",
+  "spin"
+ ],
+ "cover": [
+  "circle",
+  "wipe",
+  "bars"
+ ],
+ "reveal": [
+  "slide_up",
+  "iris",
+  "shutter",
+  "dissolve"
+ ],
+ "zooms": "few",
+ "showpieces": 8,
+ "sfx": "soft",
+ "words": [
+  "bhk",
+  "flat",
+  "property",
+  "sqft",
+  "square",
+  "villa",
+  "plot"
+ ],
+ "never": [
+  "a stock picture standing for the property's own room, amenity or building",
+  "a price, size, phone number or distance that the speaker did not say",
+  "an outline round the speaker, a tinted speaker, a frozen speaker",
+  "newspapers, cinema screens, floating app windows, doodles or other effects that decorate without informing",
+  "text on the speaker's face",
+  "the same text twice"
+ ],
+ "unasked_swap": [
+  "editorial",
+  "whip",
+  "leak"
+ ]
+}

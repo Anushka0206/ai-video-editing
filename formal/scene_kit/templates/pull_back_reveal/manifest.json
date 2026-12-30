@@ -1,0 +1,20 @@
+{
+ "name": "pull_back_reveal",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "Starts inside one huge word, then the camera pulls back and shows it is one poster on a whole wall. Use to reveal the answer, the name or the real point after a build-up. 1 emphasis of 1 or 2 words.",
+ "fullscreen": true,
+ "seconds": [
+  1.5,
+  4.5
+ ],
+ "band": [
+  1220,
+  1440
+ ],
+ "hero": "one"
+}

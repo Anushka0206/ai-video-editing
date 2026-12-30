@@ -1,0 +1,7 @@
+.clipboard_note{background:linear-gradient(160deg,#6b4a2f,#3f2a1a)}
+.clb{position:absolute;left:110px;top:330px;width:860px;height:1090px;border-radius:26px;background:#8a6239;box-shadow:0 50px 90px -30px #000}
+.clp{position:absolute;left:44px;top:110px;right:44px;bottom:50px;background:#fbf8ef;border-radius:6px;background-image:repeating-linear-gradient(transparent 0 76px,rgba(60,90,160,.16) 76px 79px);box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.clc{position:absolute;left:50%;top:-34px;width:330px;height:130px;margin-left:-165px;border-radius:24px 24px 12px 12px;background:linear-gradient(#e2e5ea,#9aa1ab);box-shadow:0 8px 16px rgba(0,0,0,.4);z-index:2}
+#root .scene.clipboard_note .type,#root .scene.clipboard_note .type .line span{color:#1c1d22}
+#root .scene.clipboard_note .type .line.accent span{color:#c0262d}
+.clipboard_note .type .small{font-family:KitSerif;font-style:italic;font-weight:400}

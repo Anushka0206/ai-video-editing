@@ -1,0 +1,5 @@
+.scard{position:absolute;left:130px;width:820px;height:170px;display:flex;align-items:center;gap:34px;padding:0 44px;border:4px solid var(--ink);border-radius:44px;background:#fff;color:var(--ink);box-shadow:0 30px 54px -32px rgba(0,0,0,.4)}
+.scard.last{background:var(--accent)}
+.scard .no{flex:none;width:84px;height:84px;border-radius:50%;background:var(--ink);color:var(--paper);text-align:center;font:800 44px/84px KitSans}
+.scard .txt{white-space:nowrap;font:800 72px/1 KitSans;letter-spacing:-.045em}
+.scard .txt span{display:inline-block;margin-right:.22em}

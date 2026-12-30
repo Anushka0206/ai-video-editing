@@ -15,6 +15,7 @@ import cv2
 import numpy as np
 
 from . import ai_director, broll, media, motion, music, render, scene_sfx, scene_theme, sound_clean, transcribe
+from . import depth_design, ready
 from .schema import ROOT, read_json, write_json
 
 KIT = ROOT / "scene_kit" / "archway"
@@ -26,9 +27,8 @@ PHONE = (290, 560, 500, 980)
 SPLIT_AT, SPLIT_SHIFT = 760, 210  # the foot of the upper picture, and how far the speaker moves down under it
 MOST_ARCHES = 2
 SHOWS = ("speaker", "footage", "arch_drawing", "before_after", "split", "gallery", "phone")
-VISUALS = dict(list=(2, 4), checklist=(2, 4), tags=(2, 5), steps=(2, 4), bars=(2, 4), versus=(2, 2), stat=(1, 2), icons=(1, 4), drawing=(1, 1), crossed=(1, 3), badge=(1, 1), pin=(1, 1), custom=(1, 1))
-ICONS = ("house", "tower", "documents", "plan", "key", "pin", "rupee", "phone", "play", "vr", "handshake", "calendar", "chart", "people", "shield", "star",
-         "clock", "search", "camera", "bulb", "sofa", "pool", "tree", "car", "school", "hospital", "cart", "train", "airplane")
+VISUALS = dict(list=(2, 4), checklist=(2, 4), tags=(2, 5), steps=(2, 4), bars=(2, 4), versus=(2, 2), stat=(1, 2), icons=(1, 4), drawing=(1, 1), crossed=(1, 3), badge=(1, 1), pin=(1, 1), custom=(1, 1), ready=(1, 1))
+ICONS = motion.ICONS
 ICON_WORDS = (("brochure|document|paper|voucher|leaflet", "documents"), ("plan|map|layout", "plan"), ("key|possession", "key"), ("price|money|invest|lakh|crore|emi", "rupee"),
               ("video|film|walkthrough", "play"), ("virtual|vr", "vr"), ("phone|call|app|online", "phone"), ("trust|safe|secure", "shield"), ("location|near|road", "pin"),
               ("book|date|month|year", "calendar"), ("growth|increase|return", "chart"), ("buyer|family|people|customer", "people"), ("deal|partner", "handshake"),
@@ -134,7 +134,7 @@ def clean_visual(raw, first, last, words=None):
     for item in wanted[:most]:
         got = span(item, at, last) if item is not None else None
         if got:
-            got[1] = min(got[1], got[0] + (40 if kind == "custom" else 5))  # a new drawing belongs to a whole line
+            got[1] = min(got[1], got[0] + (40 if kind in ("custom", "ready") else 5))  # a new drawing belongs to a whole line
             items.append(got)
             at = got[1] + 1
     if len(items) < least:
@@ -144,6 +144,8 @@ def clean_visual(raw, first, last, words=None):
         kind = "list"  # a chart only for numbers that were really said
     icons = [str(x) for x in (raw.get("icons") or [])]
     visual = dict(kind=kind, items=items, icons=[x if x in ICONS else None for x in icons][:len(items)])
+    if kind == "ready":
+        visual.update({k: raw.get(k) for k in ("preset", "values", "model", "html")})
     if kind == "custom":
         visual["idea"] = " ".join(str(raw.get("idea") or "").split())[:240]
     return visual
@@ -195,7 +197,7 @@ def clean_beat(raw, a, b, words=None):
     return beat
 
 
-def normalise(raw, count, words=None):
+def normalise(raw, count, words=None, custom=motion.LEAST):
     """Every word 0..count-1 in exactly one beat, in order; at most two arches and never side by side."""
     beats, at = [], 0
     listed = raw.get("beats") if isinstance(raw.get("beats"), list) else []
@@ -218,7 +220,7 @@ def normalise(raw, count, words=None):
         else:
             arches += 1
     own = [b for b in beats if b["visual"] and b["visual"]["kind"] == "custom"]
-    for beat in own[motion.MOST_PER_VIDEO:]:
+    for beat in own[custom:]:
         beat["visual"] = None
     return beats
 
@@ -254,7 +256,8 @@ def ask_director(words, cfg, frames):
     text = " ".join(f"{i}:{w.text}" for i, w in enumerate(words))
     user = f"The talk, {len(words)} words, numbered 0 to {len(words) - 1}:\n{text}\n\nStarting second of each sentence: " + \
         ", ".join(f"word {i} at {w.start:.1f}s" for i, w in enumerate(words) if i == 0 or words[i - 1].text.rstrip().endswith((".", "?", "!")))
-    guide = (KIT / "guide.md").read_text(encoding="utf-8")
+    guide = (KIT / "guide.md").read_text(encoding="utf-8") + ready.guide("Archway")
+    user += f"\n\nThis talk is {words[-1].end:.0f} seconds long: give up to {motion.budget(words[-1].end, cfg)} beats a custom visual, one for every line that a new animation can show."
     try:
         said = ai_director.call_api(user, cfg, system=guide, images=frames)
     except RuntimeError:
@@ -470,9 +473,8 @@ def blend(img, over):
     y0, y1 = rows[0], rows[-1] + 1
     cols = np.flatnonzero(alpha[y0:y1].any(axis=0))
     x0, x1 = cols[0], cols[-1] + 1
-    a = alpha[y0:y1, x0:x1, None].astype(np.uint16)
-    under = img[y0:y1, x0:x1].astype(np.uint16)
-    img[y0:y1, x0:x1] = ((under * (255 - a) + over[y0:y1, x0:x1, :3].astype(np.uint16) * a) // 255).astype(np.uint8)
+    a = cv2.multiply(np.ascontiguousarray(alpha[y0:y1, x0:x1]), 1 / 255, dtype=cv2.CV_32F)  # on all processor cores
+    img[y0:y1, x0:x1] = cv2.blendLinear(np.ascontiguousarray(img[y0:y1, x0:x1]), np.ascontiguousarray(over[y0:y1, x0:x1, :3]), 1 - a, a)
     return img
 
 
@@ -616,7 +618,7 @@ def gallery_rects(n):
     return [(85, 250, 440, 620), (555, 250, 440, 620), (85, 900, 440, 620), (555, 900, 440, 620)]
 
 
-def layout(beats, words, duration, chin, hair, captions="pill"):
+def layout(beats, words, duration, chin, hair, captions="pill", accent="#c9a45c"):
     """(window shapes, pictures shown, things drawn, queries that found nothing)."""
     at = lambda i: max(0.0, round(words[i].start - .08, 3))
     end_of = lambda n: at(beats[n + 1]["first"]) if n + 1 < len(beats) else round(duration, 3)
@@ -723,6 +725,14 @@ def layout(beats, words, duration, chin, hair, captions="pill"):
                 items.append(dict(type="motion", spec=spec, x=40, y=motion.canvas(hair)[0], w=motion.WIDTH, h=spec["height"], at=at(a), to=min(stop, at(a) + 4.0)))
                 written = motion.words_written(spec)
                 used.update(i for i in range(beat["first"], beat["last"] + 1) if plain(words[i].text) in written)
+        elif visual and visual["kind"] == "ready":
+            a, b = visual["items"][0]
+            made, written, why = ready.item(visual, [words[i].text for i in range(a, b + 1)], "archway", accent, at(a), stop, hair)
+            if made:
+                items.append(made)
+                used.update(i for i in range(a, b + 1) if depth_design.plain(words[i].text) in written)
+            else:
+                print(f"        a ready graphic was left out: {why}")
         elif visual and not low:
             entries = []
             for i, (a, b) in enumerate(visual["items"]):
@@ -794,8 +804,9 @@ def project(folder, items, duration, colours):
     for f in ("InstrumentSerif-Italic.ttf", "InterTight.ttf", "Mukta-Bold.ttf"):
         shutil.copy(ROOT / "assets" / "fonts" / f, folder / "assets" / "fonts")
     html = (KIT / "page.html").read_text(encoding="utf-8")
+    items = ready.write_models(items, folder)
     data = json.dumps(dict(items=items, duration=round(duration, 3), theme=colours), ensure_ascii=False).replace("</", "<\\/")
-    html = html.replace("{{MOTION}}", (motion.KIT / "motion.js").read_text(encoding="utf-8"))
+    html = html.replace("{{MOTION}}", (motion.KIT / "motion.js").read_text(encoding="utf-8")).replace("{{READY}}", ready.HOST)
     (folder / "index.html").write_text(html.replace("{{DURATION}}", f"{duration:.3f}").replace("{{DATA}}", data), encoding="utf-8")
     return folder
 
@@ -830,14 +841,72 @@ def check(final, duration, beats, count):
     return failures
 
 
+def carve(beats, a, b):
+    """Gives words a..b a beat of their own where the speaker is shown with nothing on screen; None when there is no such place."""
+    for k, beat in enumerate(beats):
+        if beat["first"] <= a <= beat["last"] and beat["show"] == "speaker" and not beat["visual"]:
+            b = min(b, beat["last"])
+            if b - a < 1 or any(h[x] and h[x][1] >= a for h in beat["headlines"] for x in ("before", "big", "after")):
+                return None
+            new = clean_beat({}, a, b)
+            parts = ([dict(beat, last=a - 1)] if beat["first"] < a else []) + [new] + ([clean_beat({}, b + 1, beat["last"])] if b < beat["last"] else [])
+            beats[k:k + 1] = parts
+            return new
+    return None
+
+
+def covered(beats, words, duration, chin, hair, captions):
+    """The seconds during which something is drawn or shown (captions do not count)."""
+    _, show, items, _ = layout(beats, words, duration, chin, hair, captions)
+    spans = [(i["at"], i["to"]) for i in items if i["type"] not in ("cap", "scrim")]
+    spans += [(s["from"], show[k + 1]["from"] if k + 1 < len(show) else duration) for k, s in enumerate(show) if s["what"] != "speaker"]
+    waiting = [b["visual"]["items"][0][0] for b in beats if b["visual"] and b["visual"]["kind"] == "custom" and not b["visual"].get("spec")]
+    return spans + [(words[i].start, words[i].start + 4.0) for i in waiting]
+
+
+def more_drawings(beats, raw, words, duration, chin, hair, captions, most, can):
+    """Stretches with nothing on screen get a new drawing of what is said there, while the video's number of drawings lasts."""
+    have = sum(bool(b["visual"] and b["visual"]["kind"] == "custom") for b in beats)
+    if hair - 200 < 230:
+        return  # no room above the head for a drawing
+    for a, b in motion.chunks(words, motion.gaps(covered(beats, words, duration, chin, hair, captions), duration)):
+        end = min(b, a + 11)
+        if have >= most or not (can or f"{a}-{end}" in (raw.get("drawings") or {})):
+            continue
+        new = carve(beats, a, b)
+        if new:
+            new["visual"] = dict(kind="custom", items=[[a, min(end, new["last"])]], icons=[], idea="")
+            have += 1
+
+
+def fill_gaps(beats, words, duration, chin, hair, captions):
+    """What is still empty gets the line's weightiest word as a headline, which costs nothing."""
+    used = set()
+    for a, b in motion.chunks(words, motion.gaps(covered(beats, words, duration, chin, hair, captions), duration)):
+        new = carve(beats, a, b)
+        if new:
+            i, j = motion.weighty(words, new["first"], new["last"], SMALL_WORDS, 2, used)
+            used.update(motion.plain(words[k].text) for k in range(i, j + 1))
+            new["headlines"] = [dict(before=None, big=[i, j], after=None, mark=None)]
+
+
 def plan_video(video, raw, words, faces, shots, check=None, cfg=None, folder=None):
     """Everything that is decided before drawing: beats, colours, framing, pictures and lettering."""
-    beats = normalise(raw, len(words), words)
+    most = motion.budget(faces.duration, cfg)
+    beats = normalise(raw, len(words), words, most)
+    for x in (raw.get("ready") or []):  # the list every style's director may give; it becomes the beat's visual where the beat is free
+        first = x.get("first") if isinstance(x, dict) else None
+        b = next((b for b in beats if isinstance(first, int) and b["first"] <= first <= b["last"]), None)
+        if b and b["show"] == "speaker" and not b["visual"]:
+            last = x.get("last") if isinstance(x.get("last"), int) else b["last"]
+            b["visual"] = clean_visual(dict(x, kind="ready", items=[[first, max(first, min(last, b["last"]))]]), b["first"], b["last"], words)
+            b["headlines"] = []
     if check:
         check(beats)
     colours = theme(raw.get("accent"), raw.get("page"), scene_theme.look(faces, shots))
     matrix, hair, chin = framing(faces)
     captions = raw.get("captions") if raw.get("captions") in CAPTIONS else "pill"
+    more_drawings(beats, raw, words, faces.duration, chin, hair, captions, most, motion.can_write(cfg, folder))
     wanted = []
     for n, b in enumerate(beats):
         if b["visual"] and b["visual"]["kind"] == "custom" and hair - 200 >= 230:
@@ -845,8 +914,12 @@ def plan_video(video, raw, words, faces, shots, check=None, cfg=None, folder=Non
             stop = words[beats[n + 1]["first"]].start if n + 1 < len(beats) else faces.duration
             wanted.append((b["visual"], first, last, b["visual"]["idea"], min(4.0, max(1.5, stop - words[first].start))))
     still = Stage(video, matrix, [(0.0, FULL)], [], colours).speaker
-    new = motion.fill(wanted, raw, words, cfg, folder, colours["acc"], still, hair) if wanted else (0, [], 0.0)
-    shapes, show, items, missing = layout(beats, words, faces.duration, chin, hair, captions)
+    new = motion.fill(wanted, raw, words, cfg, folder, colours["acc"], still, hair, most=most) if wanted else (0, [], 0.0)
+    for b in beats:
+        if b["visual"] and b["visual"]["kind"] == "custom" and not b["visual"].get("spec"):
+            b["visual"] = None  # no drawing: a headline below may take its place
+    fill_gaps(beats, words, faces.duration, chin, hair, captions)
+    shapes, show, items, missing = layout(beats, words, faces.duration, chin, hair, captions, colours["acc"])
     set_tones(items, Stage(video, matrix, shapes, show, colours), colours["accd"])
     return dict(beats=beats, colours=colours, matrix=matrix, shapes=shapes, show=show, items=items, missing=missing, captions=captions, new=new)
 

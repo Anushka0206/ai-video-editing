@@ -152,6 +152,8 @@ def follow(j):
                 j["qc"] = line[3:].strip()
             elif line.startswith("WARNING:") and "absl" not in line:  # a library's own chatter is not a warning about the edit
                 j["warning"] = line[8:].strip()
+            elif line.startswith("CONFIRM:"):
+                j["confirm"] = json.loads(line[8:])
             elif line.startswith("video:"):
                 j["final"] = Path(line[6:].strip())
             j["log"] = (j["log"] + [line])[-150:]
@@ -165,6 +167,8 @@ def follow(j):
         # the video was made; only the quality check complained: show it, and say what the check found
         found = "; ".join(l.strip().lstrip("- ") for l in j["log"] if l.startswith("  - "))
         j.update(state="done", video=final.relative_to(OUTPUT).as_posix(), done=7, warning=f"The quality check found: {found or 'a problem'}. Watch the video before you post it.")
+    elif code == 3 and j.get("confirm") and j["state"] != "cancelled":
+        j["state"] = "confirm"  # the figures wait for the owner; nothing has been rendered
     elif j["state"] != "cancelled":
         error = next((l for l in reversed(j["log"]) if l.strip() and not l.startswith(("[", "video:", "sheet:"))), f"the editor stopped with code {code}")
         if "MemoryError" in error or "bad allocation" in error:
@@ -173,15 +177,16 @@ def follow(j):
     j["ended"] = time.time()
 
 
-def start(video, language, look=""):
-    command = [sys.executable, str(ROOT / "run.py"), "--mode", "scenes", "--video", str(video)]
+def start(video, language, look="", extra=()):
+    command = [sys.executable, str(ROOT / ("formal/run.py" if look == "formal" else "run.py")), "--mode", "scenes", "--video", str(video)]
     if language in ("en", "hi"):
         command += ["--language", language]
-    if look == "archway" or look in {p.stem for p in (ROOT / "scene_kit" / "styles").glob("*.json")}:
+    if look in ("archway", "depth", "formal") or look in {p.stem for p in (ROOT / "scene_kit" / "styles").glob("*.json")}:
         command += ["--look", look]
+    command += list(extra)
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"}
     process = subprocess.Popen(command, cwd=ROOT, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    return dict(state="running", name=video.name, process=process, step=0, done=0, log=[], qc="", started=time.time())
+    return dict(state="running", asked=(video, language, look), name=video.name, process=process, step=0, done=0, log=[], qc="", started=time.time())
 
 
 def stop(j):
@@ -196,7 +201,7 @@ def status():
     if not job:
         return dict(state="idle")
     seconds = int(job.get("ended", time.time()) - job["started"])
-    return {**{k: job.get(k) for k in ("state", "name", "step", "done", "qc", "video", "error", "warning")}, "seconds": seconds, "log": job["log"][-60:]}
+    return {**{k: job.get(k) for k in ("state", "name", "step", "done", "qc", "video", "error", "warning", "confirm")}, "seconds": seconds, "log": job["log"][-60:]}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -275,6 +280,23 @@ class Handler(BaseHTTPRequestHandler):
         except (ConnectionError, TimeoutError):
             pass  # the player moved to another part of the video
 
+    def confirm(self):
+        """The owner has checked the figures: the same video goes on, with their corrections."""
+        global job
+        size = int(self.headers.get("Content-Length") or 0)
+        if not job or job["state"] != "confirm" or not 0 < size <= 20000:
+            return self.send(409, dict(error="Nothing is waiting to be confirmed"))
+        try:
+            changed = json.loads(self.rfile.read(size).decode("utf-8"))["changed"]
+            UPLOADS.mkdir(parents=True, exist_ok=True)
+            fixes = UPLOADS / "confirmed_figures.json"
+            fixes.write_text(json.dumps(changed, ensure_ascii=False), encoding="utf-8")
+        except (ValueError, KeyError, TypeError):
+            return self.send(400, dict(error="The corrections could not be read"))
+        job = start(*job["asked"], extra=["--facts-ok", job["confirm"]["key"], "--fix-figures", str(fixes)])
+        threading.Thread(target=follow, args=(job,), daemon=True).start()
+        self.send(200, status())
+
     def do_POST(self):
         global job
         # X-App cannot be added by another website without a permission this server never gives
@@ -287,6 +309,8 @@ class Handler(BaseHTTPRequestHandler):
                 stop(job)
             return self.send(200, status())
         query = parse_qs(url.query)
+        if url.path == "/api/confirm":
+            return self.confirm()
         if url.path in ("/api/photokey", "/api/photo", "/api/photoremove"):
             return self.photos(url.path, query)
         if url.path != "/api/upload":

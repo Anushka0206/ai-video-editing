@@ -1,0 +1,21 @@
+{
+ "name": "outline_fill",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "hero": "one",
+ "seconds": [
+  1.2,
+  5
+ ],
+ "showpiece": false,
+ "use_for": "One word stands large as an empty outline and then fills with colour from the bottom, on the beat. Use for a word that is repeated or stressed, or something that becomes real or complete ('done', 'full', 'finally'). 1 emphasis of 1 word."
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depth Reel: reusable style sheet</title>
+<style>
+:root{--bg:#0f1115;--panel:#181b22;--line:#2b303b;--ink:#f3f4f6;--mut:#9aa2b1;--acc:#f2c318;--ok:#37c46b;--part:#f2a33c;--no:#ef5b5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif;padding:32px 20px 60px}
+main{max-width:1080px;margin:auto}
+h1{font-size:40px;margin:0;letter-spacing:-.02em}
+h2{font-size:24px;margin:44px 0 14px}
+.by{color:var(--acc);font-weight:700;margin:4px 0 0}
+p.lead{color:var(--mut);max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17px}
+.card small{color:var(--mut);display:block}
+.tag{align-self:flex-start;border-radius:99px;padding:2px 11px;font-size:12px;font-weight:800;color:#0f1115}
+.ok{background:var(--ok)}.part{background:var(--part)}.no{background:var(--no)}
+svg.f{width:100%;aspect-ratio:9/12;border-radius:12px;background:linear-gradient(#8fa0ae,#c9c2b4 58%,#e8e4da)}
+svg.f text{font-family:Impact,"Arial Narrow",sans-serif;fill:#fff;text-anchor:middle}
+svg.f text.s{font-family:system-ui,"Segoe UI",sans-serif;font-weight:800}
+.beat{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.beat div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:13px}
+.beat b{display:block;color:var(--acc)}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:14px;overflow:hidden}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.sw{display:inline-block;width:26px;height:26px;border-radius:7px;vertical-align:middle;margin-right:8px;border:1px solid #fff3}
+@media(max-width:700px){.beat{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Depth Reel</h1>
+<p class="by">Presented by THH</p>
+<p class="lead">A reusable template for any talking video: the presenter stays in front, and words, pictures and graphics live behind and around them. It was written from a frame-by-frame study of the reference reel (four frames a second). The AI director chooses every element from what is said.</p>
+
+<h2>The rhythm: something new every 2 seconds</h2>
+<p class="lead">One story arc for any length of video. Longer videos repeat the middle part. Never more than 3 seconds with only captions.</p>
+<div class="beat">
+<div><b>Hook</b>cards or big words</div><div><b>Problem</b>one huge word, light change</div><div><b>Contrast</b>warning word</div><div><b>Proof</b>marks, graph, map</div>
+<div><b>Name</b>brand slam</div><div><b>Old way</b>grey room, two panels</div><div><b>Value</b>card ring, labels, layered words</div><div><b>Action</b>CTA and contact card</div>
+</div>
+
+<h2>The moves</h2>
+<p class="lead">Green: the app does it. Orange: it does a simpler version. Red: not built yet.</p>
+<div class="grid" id="moves"></div>
+
+<h2>Look and sound</h2>
+<table>
+<tr><th>Part</th><th>Rule</th></tr>
+<tr><td>Accent colour</td><td><span class="sw" style="background:#f2c318"></span>One per video. Gold first; if it is weak on this footage, the colour that reads best.</td></tr>
+<tr><td>Lettering</td><td>At most two fonts: a tall condensed face for single huge words, a heavy clean sans for phrases. Stacked phrases mix big and small lines and arrive letter by letter from the left.</td></tr>
+<tr><td>Captions</td><td>One or two words on the chest, styled, the weighty word in the accent. Never repeat a word that is already big on screen.</td></tr>
+<tr><td>Depth</td><td>Room slightly out of focus and darker while something stands behind; the presenter casts a shadow on it; near cards move faster than far ones.</td></tr>
+<tr><td>Motion</td><td>Entrances take 0.2 to 0.5 s. Big words creep closer while they are held. Cards stagger 0.1 s apart. Nothing zooms in on the face again and again.</td></tr>
+<tr><td>Transitions</td><td>A blur zoom or a block break only where the talk turns. A quick white flash into the evening light, at most once.</td></tr>
+<tr><td>Sound</td><td>A soft whoosh on a change, a light pop as a graphic arrives, quiet licensed music under the voice.</td></tr>
+<tr><td>Safety</td><td>Nothing on the face. Nothing important below the lower quarter of the screen. No stock buildings or skylines. A wrong picture is worse than none. No invented names, numbers or logos.</td></tr>
+</table>
+
+<h2>How to shoot for this style</h2>
+<table>
+<tr><th>Do</th><th>Why</th></tr>
+<tr><td>Film wide: the presenter fills about half the height, with open space above and at both sides.</td><td>Most moves live around the presenter. A close, seated shot leaves them almost no room.</td></tr>
+<tr><td>Stand or walk, outdoors or in a deep room.</td><td>Depth and shadow read best with real distance behind.</td></tr>
+<tr><td>Keep your logos, project photos and contact details in the app.</td><td>Logo circles, project cards and the contact card use only your own.</td></tr>
+</table>
+</main>
+<script>
+const P = '<circle cx="90" cy="112" r="17" fill="#c89273"/><path d="M58 236v-72q0-30 32-30t32 30v72z" fill="#1d2430"/>';
+const T = (x, y, s, t, extra = "", cls = "") => `<text x="${x}" y="${y}" font-size="${s}" class="${cls}" ${extra}>${t}</text>`;
+const C = (x, y, w, h, r = 0, fill = "#3f6c58") => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${fill}" stroke="#fff" stroke-width="3" transform="rotate(${r} ${x + w / 2} ${y + h / 2})"/>`;
+const A = "#f2c318";
+const MOVES = [
+["Picture wall", "Opening, or many works are named. Cards appear around the presenter, one after another.", "ok", C(12,40,40,52,-8)+C(70,18,40,52)+C(128,40,40,52,8)+C(12,110,40,52,-5,"#7a5c49")+C(128,110,40,52,5,"#4d6f8f"), ""],
+["Stacked phrase", "The problem or promise. Big, small, big lines sweep in from the left, behind the presenter.", "ok", T(72,52,34,"Waiting","","s")+T(70,80,22,"to be","","s")+T(112,116,34,"found",`style="fill:${A}"`,"s"), ""],
+["Glowing giant word", "The most important word; the light turns to evening.", "part", T(90,96,40,"ATTENTION",`style="filter:drop-shadow(0 0 7px ${A})"`), "Has the big word and evening light; the neon glow is weaker."],
+["Warning word", "not, never, but: small words first, then one huge word.", "ok", T(90,56,15,"but that shift","","s")+T(90,112,62,"ISN'T",`style="fill:${A}"`), ""],
+["Service marks", "Partners or channels: round marks fly in from the edges.", "part", `<g fill="#15171f" stroke="${A}" stroke-width="3"><circle cx="34" cy="55" r="23"/><circle cx="146" cy="50" r="23"/><circle cx="30" cy="140" r="23"/><circle cx="150" cy="140" r="23"/></g>`, "Icon circles are built. Real logos show when you add your files."],
+["Line graph", "Growth or demand: a line draws itself and ends in a glowing dot.", "ok", `<path d="M22 40V130H158" stroke="#fff9" stroke-width="3" fill="none"/><path d="M24 124C50 90 62 118 84 92S110 80 122 62S146 58 154 40" stroke="${A}" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="154" cy="40" r="7" fill="${A}"/>`, "New in this build."],
+["Map from stripes", "A country is named: its outline snaps together out of sliding stripes.", "part", `<g fill="${A}"><rect x="50" y="30" width="70" height="7"/><rect x="38" y="43" width="96" height="7"/><rect x="58" y="56" width="82" height="7"/><rect x="72" y="69" width="50" height="7"/><rect x="88" y="82" width="22" height="7"/></g>`, "Countries and world only; no states, no shape-to-shape change."],
+["Brand slam", "The company name, the first time: huge, then settles.", "part", T(90,72,44,"BRAND",`style="font-family:Georgia,serif;font-weight:700"`)+T(90,100,22,"company",`style="font-family:Georgia,serif"`), "Lands big; uses the condensed face, not a logo-like serif."],
+["Grey room, two panels", "The old way or ordinary things: the room loses colour, two tilted panels slide in.", "ok", `<rect width="180" height="240" fill="#8a8a8a"/>`+C(10,62,44,94,-7,"#c0392b")+C(126,62,44,94,7,"#2e86c1"), ""],
+["Card ring and labels", "Value and benefits: cards circle the presenter, pill labels sit on top.", "part", C(72,22,36,36)+C(24,62,36,36,-6,"#4d6f8f")+C(120,62,36,36,6,"#7a5c49")+C(24,148,36,36,5)+C(120,148,36,36,-5,"#4d6f8f")+`<rect x="10" y="112" width="68" height="22" rx="11" fill="#000a"/>`+T(44,127,11,"Builds trust","","s"), "Cards float; they do not yet orbit."],
+["Layered words", "The line to remember: two huge words behind each other.", "ok", T(90,62,52,"IGNORE",`style="fill:${A}"`)+T(90,98,34,"IMPOSSIBLE"), ""],
+["Photo cards in a drawing", "A line about something that can be filmed. Every picture is checked before use.", "ok", C(18,45,44,58,-8)+C(68,30,44,58,0,"#7a5c49")+C(118,45,44,58,8,"#4d6f8f"), "New in this build."],
+["Counting number", "Only a number the speaker says, counting up.", "ok", T(90,95,64,"40%",`style="fill:${A}"`), "New in this build."],
+["New drawing for a line", "A process, change or comparison, drawn fresh for this video.", "ok", `<rect x="14" y="44" width="56" height="42" rx="6" fill="${A}"/><path d="M80 65h24m-8-9 9 9-9 9" stroke="#fff" stroke-width="5" fill="none"/><path d="M112 66l27-24 27 24v32h-54z" fill="#15171f" stroke="#fff" stroke-width="4"/>`, "About one for every 5 seconds, with no upper limit."],
+["Contact card", "Near the end: photo, name, number and a call button slide in.", "part", `<rect x="24" y="42" width="146" height="42" rx="21" fill="#15171fdd"/><circle cx="44" cy="63" r="14" fill="#fff"/><circle cx="150" cy="63" r="12" fill="#2fc55a"/>`+T(103,68,11,"your number","","s"), "Name and number card; needs your details, no photo yet."],
+["Silhouette opening", "The presenter flashes as a white shape and fills in.", "no", `<g style="filter:brightness(9) saturate(0)">${P}</g>`, ""]
+];
+const LABEL = { ok: "In the app", part: "Simpler version", no: "Not built" };
+document.getElementById("moves").innerHTML = MOVES.map(([name, use, s, art, note]) => {
+  const person = s === "no" ? "" : P;
+  return `<div class="card"><svg class="f" viewBox="0 0 180 240">${art}${person}</svg><span class="tag ${s}">${LABEL[s]}</span><h3>${name}</h3><div>${use}</div>${note ? `<small>${note}</small>` : ""}</div>`;
+}).join("");
+</script>
+</body>
+</html>

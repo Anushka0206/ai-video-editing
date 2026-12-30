@@ -1,0 +1,25 @@
+{
+ "name": "card_orbit",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": true,
+ "band": [
+  1090,
+  1440
+ ],
+ "under_face": false,
+ "world": true,
+ "hero": "all",
+ "most": 4,
+ "least": 2,
+ "showpiece": true,
+ "alone": true,
+ "seconds": [
+  2,
+  6
+ ],
+ "use_for": "Flat cards turn around in 3D on a full screen, and each card comes to the front on its word. Use for 2 to 4 things named one after another: services, roles, options. 2 to 4 emphases. Once."
+}

@@ -1,0 +1,24 @@
+{
+ "name": "echo_stack",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "needs": [
+  "matte"
+ ],
+ "hero": "one",
+ "seconds": [
+  1.4,
+  5
+ ],
+ "use_for": "One phrase is stacked three times in tall letters behind the speaker, filled and outlined in turn, sliding against each other. Use for the lesson of the video or a line said with force ('I learned', 'never again', 'pick one'). 1 emphasis of 1 or 2 words. Once."
+}

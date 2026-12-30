@@ -1,0 +1,6 @@
+.cwroom{position:absolute;inset:0;background:var(--paper);transform-origin:50% 40%}
+.cwsofa{position:absolute;left:0;bottom:0;width:1080px;height:700px}
+.cwframe{position:absolute;width:420px;height:340px;background:#fff;border:18px solid var(--ink);box-shadow:0 30px 50px -20px rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.cwframe div{font-family:KitSans;font-weight:800;color:var(--ink);line-height:1.05}
+.cwframe.last{background:var(--accent)}
+.couch_wall .type{color:#fff}

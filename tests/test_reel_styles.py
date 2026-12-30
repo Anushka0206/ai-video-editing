@@ -1,6 +1,6 @@
 from pipeline import looks, scene_director as sd, scene_video as sv
 
-NEW = ("big_behind", "cine_promo", "clean_pop", "earthy", "gold_headline", "gold_script", "pop_words")
+NEW = ("cine_promo", "earthy")  # the owner removed the other five from the app; they stay readable by name in styles_parked
 
 
 def test_the_three_reel_styles_replace_the_four_old_ones():
@@ -9,7 +9,7 @@ def test_the_three_reel_styles_replace_the_four_old_ones():
     for name, look in looks.every().items():
         assert look["calm"] and look["brand"]["captions"] and set(look["only"]) <= set(kit), name
         assert set(look["swap"]) <= set(sv.SWAP) - set(sv.SHAKY), name
-    assert not looks.get("auto_gold_script")["calm"]
+    assert not looks.get("auto_earthy")["calm"]
     assert (sd.KIT / "guide_calm.md").exists()
 
 

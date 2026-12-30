@@ -1,0 +1,20 @@
+{
+ "name": "freeze_frame",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "seconds": [
+  1.6,
+  5
+ ],
+ "use_for": "The picture freezes, shrinks into a white-bordered photo and tilts, like a snapshot taken at that moment, while the voice goes on. Use for 'back then', 'that day', a before moment, or to stop on a face the speaker makes. Once."
+}

@@ -1,0 +1,6 @@
+.avring{position:absolute;box-sizing:border-box;border:10px solid var(--accent);border-radius:50%;opacity:0}
+.avline{position:absolute;left:140px;width:800px;height:8px;border-radius:6px;background:rgba(255,255,255,.25);transform-origin:0 50%}
+.avline i{position:absolute;left:0;top:0;height:8px;width:0;border-radius:6px;background:var(--accent)}
+.avdot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:currentColor;color:#fff}
+.avlab{position:absolute;transform:translateX(-50%);white-space:nowrap;font-family:KitSans;font-weight:800;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+.avatar_timeline .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

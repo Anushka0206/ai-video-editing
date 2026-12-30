@@ -1,0 +1,22 @@
+{
+ "name": "avatar_timeline",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "hero": "all",
+ "most": 4,
+ "seconds": [
+  2.2,
+  6.5
+ ],
+ "use_for": "The speaker shrinks into a round picture and a line of stages runs under it, each stage lighting up when it is said. Use for a story in stages or years: 'in 2020 ... in 2024', 'first ... then ... now'. Give 2 to 4 emphasis spans, one for each stage (a year, a number or 1 or 2 words). Once."
+}

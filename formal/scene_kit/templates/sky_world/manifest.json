@@ -1,0 +1,20 @@
+{
+ "name": "sky_world",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": true,
+ "band": [
+  560,
+  1160
+ ],
+ "under_face": false,
+ "world": true,
+ "seconds": [
+  1.6,
+  5.5
+ ],
+ "use_for": "A bright full-screen sky with clouds drifting by, the sentence floating in it. Use for a dream, a goal, freedom, a big number or 'imagine'. Once."
+}

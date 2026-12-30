@@ -1,0 +1,23 @@
+{
+ "name": "sticker_speaker",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  985,
+  1425
+ ],
+ "under_face": true,
+ "showpiece": true,
+ "needs": [
+  "matte"
+ ],
+ "seconds": [
+  1.3,
+  5
+ ],
+ "use_for": "The speaker becomes a sticker: a white outline runs around them, the room dims and a burst of rays in the accent colour turns behind the head. Use to introduce the speaker, or for a proud, playful 'this is me', 'this is what we do' line. Once."
+}

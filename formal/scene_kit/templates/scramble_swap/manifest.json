@@ -1,0 +1,21 @@
+{
+  "name": "scramble_swap",
+  "use_for": "A dark full-screen type scene: one word scrambles and turns into the next one the moment it is spoken. Use for a change or a flip: before to after, wrong to right, problem to answer ('not motivation, discipline'). Every emphasis is one stage: give 2 or 3 emphasis spans of 1 or 2 words, in the order spoken.",
+  "fullscreen": true,
+  "seconds": [
+    1.4,
+    5
+  ],
+  "band": [
+    1190,
+    1440
+  ],
+  "styles": [
+    "big",
+    "serif"
+  ],
+  "hero": "all",
+  "echo": true,
+  "visual": false,
+  "textfx": true
+}

@@ -1,0 +1,12 @@
+{
+  "name": "giant_word",
+  "use_for": "One giant poster word stands BEHIND the speaker and the picture turns black and white for that moment. Use once or twice in a video, for the hardest command or the one word the talk turns on (stop, never, wrong, the name of the big idea). The first emphasis becomes the giant word: one word, two at most. The other words stay small under the face.",
+  "fullscreen": false,
+  "seconds": [1.1, 4],
+  "band": [985, 1425],
+  "styles": ["big", "serif"],
+  "needs": ["matte"],
+  "hero": "one",
+  "under_face": true,
+  "visual": false
+}

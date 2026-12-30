@@ -1,0 +1,6 @@
+.cinema_screen{background:#0b0607}
+.cnscr{position:absolute;left:60px;top:330px;width:960px;height:680px;border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 55%,#1a0000),color-mix(in srgb,var(--accent) 30%,#000));box-shadow:0 0 180px color-mix(in srgb,var(--accent) 55%,transparent)}
+.cnseats{position:absolute;left:0;right:0;bottom:0;height:560px}
+.cnseats b{position:absolute;width:220px;height:300px;border-radius:110px 110px 30px 30px;background:linear-gradient(180deg,#2a1216 0,#0c0506 26%);box-shadow:0 -4px 0 rgba(255,255,255,.08)}
+.cnseats::after{content:"";position:absolute;left:0;right:0;bottom:0;height:200px;background:#0c0506}
+.cinema_screen .type,.cinema_screen .type .accent{color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.5)}

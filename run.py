@@ -23,7 +23,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from pipeline import ai_director, analyse, archway, compose, edit_mode, fill_templates, make_plan, qc, render, rulebook, scene_theme, scene_video, schema, segment, transcribe
+from pipeline import ai_director, analyse, archway, compose, depth, edit_mode, fill_templates, make_plan, qc, render, rulebook, scene_theme, scene_video, schema, segment, transcribe
 from pipeline.schema import ROOT, read_json, write_json
 
 
@@ -143,6 +143,8 @@ def main():
     rules = schema.load_rules()
     if a.mode == "scenes" and a.look == "archway":  # a style with its own engine; the scene styles are untouched
         return archway.run(a, rules, step, analyse_cached, schema.load_ai, schema.load_env, schema.Timing)
+    if a.mode == "scenes" and a.look == "depth":
+        return depth.run(a, rules, step, analyse_cached, schema.load_ai, schema.load_env, schema.Timing)
     if a.mode == "scenes":
         return scene_video.run(a, rules, step, analyse_cached, schema.load_ai, schema.load_env, schema.Timing)
     if a.encode:

@@ -9,6 +9,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field, ValidationError
 
 from . import looks, broll, graphic, learned, scene_library, scene_visuals
+from . import ready
 from .ai_director import call_api
 from .rulebook import CLAUSE_END, SENTENCE_END, norm
 from .schema import ROOT, WordSpan, read_json
@@ -88,6 +89,7 @@ class SceneCut(BaseModel):
     design: dict = {}  # the look the director chose itself: theme, grade, captions, background
     avoid: list = []  # [first word, tool]: what the review took away, so the refill does not put it back
     effects: list = []  # animated elements the director made up (pipeline/custom.py)
+    ready: list = []  # ready graphics, 3D pieces or the director's own, above the head (pipeline/ready.py)
     analysis: Optional[dict] = None  # what the director understood about the whole video before editing
     warnings: list[str] = []
 
@@ -1017,6 +1019,8 @@ def decide(words, shots, cfg=None, mock=None, call=call_api, picture=None, recen
     best, issues, seen = None, [], list(frames)
     if seen:
         guide += "\n\nThe attached pictures show THIS video, one frame for every two seconds, in order. Each frame is marked with its time and w<number>, the word being said then. For every line, look at its frames (the face, the hands, the light, the free room) before you choose the tool and the place."
+
+    guide += ready.guide(look or "scene")
 
     def ask(text):
         if seen:

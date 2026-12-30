@@ -1,0 +1,5 @@
+.flstage{position:absolute;left:0;width:1080px;height:520px;perspective:900px;perspective-origin:50% 0%;overflow:visible}
+.flplane{position:absolute;left:0;top:0;width:1080px;transform-origin:50% 0;transform:rotateX(52deg);display:flex;flex-direction:column;align-items:center}
+.flrow{font:800 200px/.9 KitSans;letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;color:#fff;text-shadow:0 10px 0 rgba(0,0,0,.45)}
+.flrow.alt{color:var(--accent)}
+.floor_text .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

@@ -1,0 +1,21 @@
+{
+ "name": "couch_wall",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "showpiece": true,
+ "use_for": "A living-room wall above a sofa where framed cards hang up one by one, one frame for each emphasised phrase (2 to 4 spans of 1 or 2 words). Use for memories, personal things, values or lessons the speaker collects.",
+ "fullscreen": true,
+ "seconds": [
+  2,
+  6
+ ],
+ "band": [
+  1220,
+  1440
+ ],
+ "hero": "all",
+ "most": 4
+}

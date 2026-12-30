@@ -1,0 +1,3 @@
+.hw2.oe .disp{position:absolute;left:50%;top:0;margin-left:-2000px;width:4000px;text-align:center;color:var(--accent)}
+.hw2.oe .disp.ghost{color:transparent;-webkit-text-stroke:4px var(--accent);text-shadow:none}
+.outline_echo .type{color:#fff;text-shadow:0 4px 22px rgba(0,0,0,.75)}

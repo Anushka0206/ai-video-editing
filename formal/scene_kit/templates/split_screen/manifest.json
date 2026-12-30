@@ -1,0 +1,21 @@
+{
+ "name": "split_screen",
+ "styles": [
+  "big",
+  "serif"
+ ],
+ "visual": false,
+ "fullscreen": false,
+ "band": [
+  620,
+  900
+ ],
+ "under_face": false,
+ "showpiece": true,
+ "hero": "one",
+ "seconds": [
+  1.8,
+  6
+ ],
+ "use_for": "The frame splits: the top half becomes a colour panel with the key phrase large on it, the speaker talks in the bottom half. Use for a lesson, a rule or a tutorial step that should stay on screen while it is explained. 1 emphasis of 1 to 3 words. Once."
+}
